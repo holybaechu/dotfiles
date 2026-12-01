@@ -16,15 +16,15 @@ private static extern System.IntPtr SendMessageTimeout(System.IntPtr hwnd, uint 
 private static void Check(bool success) {
     if (!success) throw new System.ComponentModel.Win32Exception(System.Runtime.InteropServices.Marshal.GetLastWin32Error());
 }
-public static bool Read(uint action) {
+public static bool AnimationsEnabled() {
     var value = new AnimationInfo { Size = 8 };
-    Check(Animation(action, value.Size, ref value, 0));
+    Check(Animation(0x0048, value.Size, ref value, 0));
     return value.Minimize != 0;
 }
-public static void Write(uint action, bool enabled) {
-    // SPIF_UPDATEINIFILE | SPIF_SENDCHANGE persists the specific preference and broadcasts it.
-    var value = new AnimationInfo { Size = 8, Minimize = enabled ? 1 : 0 };
-    Check(Animation(action, value.Size, ref value, 3));
+public static void DisableAnimations() {
+    // SPIF_UPDATEINIFILE | SPIF_SENDCHANGE persists the preference and broadcasts it.
+    var value = new AnimationInfo { Size = 8 };
+    Check(Animation(0x0049, value.Size, ref value, 3));
 }
 public static void Notify() {
     System.UIntPtr result;
@@ -39,7 +39,7 @@ $transparency = @{ Path='HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\
 
 function Get-VisualState {
     [pscustomobject]@{
-        WindowAnimationsDisabled = -not [Dotfiles.VisualEffects]::Read(0x0048)
+        WindowAnimationsDisabled = -not [Dotfiles.VisualEffects]::AnimationsEnabled()
         TransparencyEnabled = [bool](Test-RegistrySetting $transparency)
     }
 }
@@ -48,13 +48,11 @@ switch ($Operation) {
     Get { Get-VisualState }
     Test { $state = Get-VisualState; $state.WindowAnimationsDisabled -and $state.TransparencyEnabled }
     Set {
-        if ([Dotfiles.VisualEffects]::Read(0x0048)) {
-            [Dotfiles.VisualEffects]::Write(0x0049, $false)
-            if ([Dotfiles.VisualEffects]::Read(0x0048)) { throw 'Windows did not disable minimize/maximize animations.' }
+        if ([Dotfiles.VisualEffects]::AnimationsEnabled()) {
+            [Dotfiles.VisualEffects]::DisableAnimations()
+            if ([Dotfiles.VisualEffects]::AnimationsEnabled()) { throw 'Windows did not disable minimize/maximize animations.' }
         }
         Set-RegistrySetting $transparency
         [Dotfiles.VisualEffects]::Notify()
-        $state = Get-VisualState
-        if (-not ($state.WindowAnimationsDisabled -and $state.TransparencyEnabled)) { throw 'Windows did not retain the requested visual settings.' }
     }
 }

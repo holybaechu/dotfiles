@@ -5,7 +5,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 
-# Native file formats verified with Aside 1.0.1022.1 / runtime 1.26.1024.24.
+# The settings.json format was verified with Aside 1.0.1022.1 and runtime 1.26.1024.24.
 function Read-AsideJson([string]$Path) {
     if (-not (Test-Path -LiteralPath $Path)) { return @{} }
     $data = Get-Content -LiteralPath $Path -Raw | ConvertFrom-Json -AsHashtable
@@ -13,13 +13,7 @@ function Read-AsideJson([string]$Path) {
     return $data
 }
 
-$userData = Join-Path $env:LOCALAPPDATA 'Aside\User Data'
 $accountsPath = Join-Path $env:USERPROFILE '.aside\password-manager\accounts'
-$profiles = @(if (Test-Path -LiteralPath $userData) {
-    Get-ChildItem -LiteralPath $userData -Directory | Where-Object {
-        Test-Path -LiteralPath (Join-Path $_.FullName 'Preferences')
-    }
-})
 $accounts = @(if (Test-Path -LiteralPath $accountsPath) {
     Get-ChildItem -LiteralPath $accountsPath -Directory
 })
@@ -34,9 +28,9 @@ $changes = @(
         }
     }
 )
-$initialized = $profiles.Count -gt 0 -and $accounts.Count -gt 0
+$initialized = $accounts.Count -gt 0
 if ($Operation -eq 'Get') {
-    return @{ Initialized = $initialized; Profiles = $profiles.Count; PasswordAccounts = $accounts.Count; PendingFiles = @($changes | ForEach-Object { $_.Path }) }
+    return @{ Initialized = $initialized; PasswordAccounts = $accounts.Count; PendingFiles = @($changes | ForEach-Object { $_.Path }) }
 }
 if ($Operation -eq 'Test') { return $initialized -and $changes.Count -eq 0 }
 if (-not $initialized) { throw 'Launch Aside and sign in once, then quit Aside and rerun the preferences module.' }
@@ -46,7 +40,6 @@ if (Get-Process -Name Aside, aside-daemon -ErrorAction SilentlyContinue) {
 }
 
 foreach ($change in $changes) {
-    [void][IO.Directory]::CreateDirectory((Split-Path $change.Path))
     $change.Data | ConvertTo-Json -Depth 100 | Set-Content -LiteralPath $change.Path -Encoding utf8NoBOM
 }
 if (-not (& $PSCommandPath -Operation Test)) { throw 'Aside did not retain the requested password-manager settings.' }

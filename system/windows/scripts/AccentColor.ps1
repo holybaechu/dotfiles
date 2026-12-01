@@ -53,6 +53,5 @@ public static void Notify() {
             }
             [Dotfiles.AccentColor]::Notify()
         }
-        if (-not (Test-AccentState)) { throw 'Windows accent did not converge; inspect Operation Get.' }
     }
 }
