@@ -5,7 +5,7 @@
 {{- $powerShellGuid := "{773a475f-cc7c-4bf6-a0a4-987f2adcb069}" -}}
 {{- $schemeName := "Canopy" -}}
 
-{{- /* Match home/dot_config/nvim/colors/canopy.lua; preserve unrelated schemes.
+{{- /* Match home/AppData/Local/nvim/colors/canopy.lua; preserve unrelated schemes.
     Windows Terminal saves hex colors in uppercase. */ -}}
 {{- $scheme := dict
     "name" $schemeName
