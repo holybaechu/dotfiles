@@ -1,10 +1,6 @@
 #requires -Version 7.0
-
-param(
-    [ValidateSet('Get', 'Set')][string]$Operation = 'Get',
-    [bool]$Enabled = $true
-)
-
+[CmdletBinding()]
+param([ValidateSet('Get', 'Test', 'Set')][string]$Operation = 'Test')
 $ErrorActionPreference = 'Stop'
 if (-not ('Dotfiles.Taskbar' -as [type])) {
     Add-Type -Namespace Dotfiles -Name Taskbar -MemberDefinition @'
@@ -29,10 +25,11 @@ $data.hWnd = [Dotfiles.Taskbar]::FindWindow('Shell_TrayWnd', $null)
 if ($data.hWnd -eq [IntPtr]::Zero) { throw 'The Windows taskbar is unavailable in this session.' }
 
 $state = [Dotfiles.Taskbar]::SHAppBarMessage(4, [ref]$data).ToUInt64()
-if ($Operation -eq 'Set' -and [bool]($state -band 1) -ne $Enabled) {
-    $data.lParam = [IntPtr]([long]($state -bxor 1))
+if ($Operation -eq 'Test') { return [bool]($state -band 1) }
+if ($Operation -eq 'Set' -and -not ($state -band 1)) {
+    $data.lParam = [IntPtr]([long]($state -bor 1))
     [void][Dotfiles.Taskbar]::SHAppBarMessage(10, [ref]$data)
     $state = [Dotfiles.Taskbar]::SHAppBarMessage(4, [ref]$data).ToUInt64()
-    if ([bool]($state -band 1) -ne $Enabled) { throw 'Windows did not retain the taskbar auto-hide setting.' }
+    if (-not ($state -band 1)) { throw 'Windows did not retain the taskbar auto-hide setting.' }
 }
 [bool]($state -band 1)

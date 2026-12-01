@@ -1,12 +1,6 @@
 #requires -Version 7.0
-
-param(
-    [ValidateSet('Get', 'Set')][string]$Operation = 'Get',
-    [bool]$HideDesktopIcons = $true,
-    [bool]$ShowHiddenFiles = $true,
-    [bool]$ShowFileExtensions = $true
-)
-
+[CmdletBinding()]
+param([ValidateSet('Get', 'Test', 'Set')][string]$Operation = 'Test')
 $ErrorActionPreference = 'Stop'
 if (-not ('Dotfiles.ExplorerPreferences' -as [type])) {
     Add-Type -Namespace Dotfiles -Name ExplorerPreferences -MemberDefinition @'
@@ -25,10 +19,12 @@ public static extern System.IntPtr SendMessageTimeout(System.IntPtr hwnd, uint m
 
 # SSF_SHOWALLOBJECTS | SSF_SHOWEXTENSIONS | SSF_HIDEICONS.
 $mask = 0x4003
+# Show hidden files (bit 0) and file extensions (bit 1), and hide desktop icons (bit 12).
+$desired = 0x1003
 $state = New-Object 'Dotfiles.ExplorerPreferences+ShellState'
 [Dotfiles.ExplorerPreferences]::SHGetSetSettings([ref]$state, $mask, $false)
+if ($Operation -eq 'Test') { return ($state.Flags -band 0x1003) -eq $desired }
 if ($Operation -eq 'Set') {
-    $desired = ([int]$ShowHiddenFiles) -bor ([int]$ShowFileExtensions -shl 1) -bor ([int]$HideDesktopIcons -shl 12)
     $state.Flags = ($state.Flags -band (-bnot 0x1003)) -bor $desired
     [Dotfiles.ExplorerPreferences]::SHGetSetSettings([ref]$state, $mask, $true)
     $result = [UIntPtr]::Zero

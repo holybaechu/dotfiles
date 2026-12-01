@@ -70,22 +70,12 @@ resources:
   - name: ExplorerPreferences
     type: Microsoft.DSC.Transitional/PowerShellScript
     properties:
-      input:
-        hideDesktopIcons: true
-        showHiddenFiles: true
-        showFileExtensions: true
       getScript: |
-        param($settings)
         & "${WinGetConfigRoot}\scripts\ExplorerPreferences.ps1" -Operation Get
       testScript: |
-        param($settings)
-        $current = & "${WinGetConfigRoot}\scripts\ExplorerPreferences.ps1" -Operation Get
-        $current.HideDesktopIcons -eq $settings.hideDesktopIcons -and
-          $current.ShowHiddenFiles -eq $settings.showHiddenFiles -and
-          $current.ShowFileExtensions -eq $settings.showFileExtensions
+        & "${WinGetConfigRoot}\scripts\ExplorerPreferences.ps1" -Operation Test
       setScript: |
-        param($settings)
-        & "${WinGetConfigRoot}\scripts\ExplorerPreferences.ps1" -Operation Set -HideDesktopIcons $settings.hideDesktopIcons -ShowHiddenFiles $settings.showHiddenFiles -ShowFileExtensions $settings.showFileExtensions
+        & "${WinGetConfigRoot}\scripts\ExplorerPreferences.ps1" -Operation Set
 
   - name: RecycleBinQuickAccess
     type: Microsoft.DSC.Transitional/PowerShellScript
@@ -100,17 +90,12 @@ resources:
   - name: MouseAcceleration
     type: Microsoft.DSC.Transitional/PowerShellScript
     properties:
-      input:
-        enabled: false
       getScript: |
-        param($settings)
         & "${WinGetConfigRoot}\scripts\MouseAcceleration.ps1" -Operation Get
       testScript: |
-        param($settings)
-        (& "${WinGetConfigRoot}\scripts\MouseAcceleration.ps1" -Operation Get) -eq $settings.enabled
+        & "${WinGetConfigRoot}\scripts\MouseAcceleration.ps1" -Operation Test
       setScript: |
-        param($settings)
-        & "${WinGetConfigRoot}\scripts\MouseAcceleration.ps1" -Operation Set -Enabled $settings.enabled
+        & "${WinGetConfigRoot}\scripts\MouseAcceleration.ps1" -Operation Set
 
   - name: VisualEffects
     type: Microsoft.DSC.Transitional/PowerShellScript
@@ -125,17 +110,12 @@ resources:
   - name: WindowShadows
     type: Microsoft.DSC.Transitional/PowerShellScript
     properties:
-      input:
-        enabled: false
       getScript: |
-        param($settings)
         & "${WinGetConfigRoot}\scripts\WindowShadows.ps1" -Operation Get
       testScript: |
-        param($settings)
-        (& "${WinGetConfigRoot}\scripts\WindowShadows.ps1" -Operation Get) -eq $settings.enabled
+        & "${WinGetConfigRoot}\scripts\WindowShadows.ps1" -Operation Test
       setScript: |
-        param($settings)
-        & "${WinGetConfigRoot}\scripts\WindowShadows.ps1" -Operation Set -Enabled $settings.enabled
+        & "${WinGetConfigRoot}\scripts\WindowShadows.ps1" -Operation Set
 
   - name: WindowsAccentColor
     type: Microsoft.DSC.Transitional/PowerShellScript
@@ -150,17 +130,12 @@ resources:
   - name: TaskbarAutoHide
     type: Microsoft.DSC.Transitional/PowerShellScript
     properties:
-      input:
-        enabled: true
       getScript: |
-        param($settings)
         & "${WinGetConfigRoot}\scripts\TaskbarAutoHide.ps1" -Operation Get
       testScript: |
-        param($settings)
-        (& "${WinGetConfigRoot}\scripts\TaskbarAutoHide.ps1" -Operation Get) -eq $settings.enabled
+        & "${WinGetConfigRoot}\scripts\TaskbarAutoHide.ps1" -Operation Test
       setScript: |
-        param($settings)
-        & "${WinGetConfigRoot}\scripts\TaskbarAutoHide.ps1" -Operation Set -Enabled $settings.enabled
+        & "${WinGetConfigRoot}\scripts\TaskbarAutoHide.ps1" -Operation Set
 
   - name: SelectedUserPreferences
     type: Microsoft.DSC.Transitional/PowerShellScript
