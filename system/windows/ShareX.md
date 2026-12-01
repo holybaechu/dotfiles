@@ -1,15 +1,16 @@
 # ShareX
 
-Windows package setup installs ShareX. Its native global hotkeys are managed in
-`home/Documents/ShareX/modify_HotkeysConfig.json`.
+`system/windows/packages.winget` installs ShareX.
+`home/Documents/ShareX/modify_HotkeysConfig.json` replaces ShareX's global
+hotkeys with these:
 
 | Shortcut | Action |
 | --- | --- |
 | Ctrl+Shift+X | Rectangle selection |
 | Ctrl+Shift+S | Upload clipboard contents |
 
-Ctrl+Shift+X avoids the Fn key on keyboards with a secondary Print Screen key.
-Win+Shift+S opens Windows' Snipping Tool.
+Rectangle selection uses Ctrl+Shift+X because some keyboards need the Fn key
+for Print Screen.
 
-Quit ShareX before applying its configuration, then reopen it. Uploader
-credentials and destinations remain in the local ShareX configuration.
+Quit ShareX before you run `chezmoi apply`. Reopen it afterward. Uploader
+credentials and destinations stay in your local ShareX settings.
