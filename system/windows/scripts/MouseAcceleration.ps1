@@ -20,7 +20,6 @@ if (-not [Dotfiles.MouseAcceleration]::SystemParametersInfo(0x0003, 0, $values, 
     throw 'Could not read the Windows mouse acceleration preference.'
 }
 if ($Operation -eq 'Set' -and [bool]$values[2] -ne $Enabled) {
-    # Keep the thresholds and pointer speed; only toggle Enhance pointer precision.
     $values[2] = [int]$Enabled
     # SPI_SETMOUSE with SPIF_UPDATEINIFILE | SPIF_SENDCHANGE persists and applies it.
     if (-not [Dotfiles.MouseAcceleration]::SystemParametersInfo(0x0004, 0, $values, 3)) {

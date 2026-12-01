@@ -6,7 +6,6 @@ vim.api.nvim_create_user_command("PackRestore", function()
   vim.pack.update(nil, { target = "lockfile" })
 end, { desc = "Review and restore plugins to the lockfile revisions" })
 
--- Parser revisions must follow the queries shipped with nvim-treesitter.
 vim.api.nvim_create_autocmd("PackChanged", {
   group = vim.api.nvim_create_augroup("dotfiles_pack_builds", { clear = true }),
   callback = function(event)
@@ -28,6 +27,7 @@ vim.api.nvim_create_autocmd("PackChanged", {
         vim.notify("LuaSnip regex build failed: " .. result.stderr, vim.log.levels.ERROR)
       end
     end
+    -- Parser revisions must follow the queries shipped with nvim-treesitter.
     if event.data.spec.name == "nvim-treesitter" and event.data.kind == "update" then
       vim.schedule(function()
         if not event.data.active then

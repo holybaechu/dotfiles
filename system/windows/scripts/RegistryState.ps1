@@ -1,5 +1,4 @@
 #requires -Version 5.1
-# Shared by the Windows setting resources.
 function Get-RegistryState($Setting) {
     if (Test-Path -LiteralPath $Setting.Path) {
         $key = Get-Item -LiteralPath $Setting.Path -ErrorAction Stop

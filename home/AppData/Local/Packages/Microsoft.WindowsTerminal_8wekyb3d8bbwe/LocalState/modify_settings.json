@@ -36,22 +36,17 @@
 
 {{- /* Manage PowerShell 7, preserving other profiles. */ -}}
 {{- $powerShell := dict "guid" $powerShellGuid "name" "PowerShell 7" "commandline" "pwsh.exe -NoLogo" "startingDirectory" "%USERPROFILE%" "hidden" false -}}
-{{- $profileList := get $profiles "list" | default (list) -}}
-{{- range (list $powerShell) -}}
-    {{- $managed := . -}}
-    {{- $updated := list -}}
-    {{- $found := false -}}
-    {{- range $profileList -}}
-        {{- if eq (get . "guid" | default "" | lower) (get $managed "guid") -}}
-            {{- $updated = append $updated (mergeOverwrite . $managed) -}}
-            {{- $found = true -}}
-        {{- else -}}
-            {{- $updated = append $updated . -}}
-        {{- end -}}
+{{- $profileList := list -}}
+{{- $found := false -}}
+{{- range (get $profiles "list" | default (list)) -}}
+    {{- if eq (get . "guid" | default "" | lower) $powerShellGuid -}}
+        {{- $profileList = append $profileList (mergeOverwrite . $powerShell) -}}
+        {{- $found = true -}}
+    {{- else -}}
+        {{- $profileList = append $profileList . -}}
     {{- end -}}
-    {{- if not $found -}}{{- $updated = append $updated $managed -}}{{- end -}}
-    {{- $profileList = $updated -}}
 {{- end -}}
+{{- if not $found -}}{{- $profileList = append $profileList $powerShell -}}{{- end -}}
 {{- $settings = setValueAtPath "profiles.list" $profileList $settings -}}
 
 {{- /* Restore the tab shortcuts previously disabled for focus mode. */ -}}

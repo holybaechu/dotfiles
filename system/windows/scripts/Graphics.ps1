@@ -9,14 +9,12 @@ $ErrorActionPreference = 'Stop'
 $build = [int](Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion').CurrentBuild
 
 function Set-SwapEffectToken([string]$Value, [string]$Token) {
-    $tokens = @($Value -split ';' | Where-Object { $_ -and $_ -notmatch '^SwapEffectUpgradeEnable=' })
-    if ($Token) { $tokens += $Token }
-    if ($tokens.Count) { ($tokens -join ';') + ';' } else { '' }
+    $tokens = @($Value -split ';' | Where-Object { $_ -and $_ -notmatch '^SwapEffectUpgradeEnable=' }) + $Token
+    ($tokens -join ';') + ';'
 }
 
 function Get-HardwareScheduling {
     $path = Join-Path ([IO.Path]::GetTempPath()) ('dotfiles-dxdiag-' + [guid]::NewGuid().ToString('N') + '.xml')
-    $process = $null
     try {
         $process = Start-Process -FilePath "$env:WINDIR\System32\dxdiag.exe" -ArgumentList '/whql:off', '/x', ('"' + $path + '"') -WindowStyle Hidden -PassThru
         if (-not $process.WaitForExit(30000)) { $process.Kill(); throw 'Graphics capability inventory timed out.' }
@@ -33,7 +31,6 @@ function Get-HardwareScheduling {
         $capable = @($devices | Where-Object Supported)
         @{ Supported = $capable.Count -gt 0; Enabled = $capable.Count -gt 0 -and @($capable | Where-Object { -not $_.Enabled }).Count -eq 0; Devices = $devices }
     } finally {
-        if ($process) { $process.Dispose() }
         if (Test-Path -LiteralPath $path) { Remove-Item -LiteralPath $path -Force }
     }
 }

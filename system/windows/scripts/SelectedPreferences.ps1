@@ -136,12 +136,8 @@ switch ($Operation) {
     Set {
         $failures = [Collections.Generic.List[string]]::new()
         foreach ($setting in $settings) {
-            try {
-                if (Test-RegistrySetting $setting) { continue }
-                if (-not (Test-Path -LiteralPath $setting.Path)) { [void](New-Item -Path $setting.Path -Force -ErrorAction Stop) }
-                [void](New-ItemProperty -LiteralPath $setting.Path -Name $setting.Name -Value $setting.Value -PropertyType $setting.Kind -Force -ErrorAction Stop)
-                if (-not (Test-RegistrySetting $setting)) { throw 'Windows did not retain the requested value.' }
-            } catch { $failures.Add("$($setting.Path)\$($setting.Name): $($_.Exception.Message)") }
+            try { Set-RegistrySetting $setting }
+            catch { $failures.Add("$($setting.Path)\$($setting.Name): $($_.Exception.Message)") }
         }
         try {
             if ($Context -eq 'User') {

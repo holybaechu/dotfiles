@@ -15,7 +15,6 @@ if vim.fn.has("win32") == 1 and not vim.env.CC then
 end
 vim.treesitter.language.register("json", "jsonc")
 
--- Dotfiles and JavaScript/web project languages; extend this list as needed.
 local languages = {
   "bash",
   "css",

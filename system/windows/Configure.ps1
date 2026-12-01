@@ -12,9 +12,9 @@ $ErrorActionPreference = 'Stop'
 # Install replacements before removing apps; preserve each resource's privileges.
 $moduleOrder = @('packages', 'preferences', 'privacy', 'graphics', 'debloat')
 $modules = @(foreach ($pattern in $Module) {
-    $matches = @(Get-ChildItem -LiteralPath $PSScriptRoot -Filter "$pattern.winget" -File)
-    if (-not $matches.Count) { throw "No DSC module matches '$pattern'." }
-    $matches
+    $found = @(Get-ChildItem -LiteralPath $PSScriptRoot -Filter "$pattern.winget" -File)
+    if (-not $found.Count) { throw "No DSC module matches '$pattern'." }
+    $found
 })
 $modules = @($modules | Sort-Object FullName -Unique | Sort-Object @{
     Expression = {

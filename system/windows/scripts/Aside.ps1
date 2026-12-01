@@ -33,9 +33,7 @@ try {
     }
     $tag = "appguid=$appId&appname=Aside&needsadmin=true&usagestats=0"
     $process = Start-Process -FilePath $installer -ArgumentList "--install=$tag", '--silent' -WindowStyle Hidden -Wait -PassThru
-    try {
-        if ($process.ExitCode -ne 0) { throw "Aside installation failed with exit code $($process.ExitCode)." }
-    } finally { $process.Dispose() }
+    if ($process.ExitCode -ne 0) { throw "Aside installation failed with exit code $($process.ExitCode)." }
     if (-not (& $PSCommandPath -Operation Test)) {
         throw 'Aside installer finished without registering the browser. Rerun the packages module after resolving the installer error.'
     }

@@ -23,7 +23,7 @@ if ($Operation -ne 'Set') { return Test-RecycleBinPinned }
 if (Test-RecycleBinPinned) { return }
 
 $recycleBin.Self.InvokeVerb('pintohome')
-# Explorer may update the pin asynchronously. Verify it before reporting success.
+# Explorer may update the pin asynchronously.
 for ($attempt = 0; $attempt -lt 20; $attempt++) {
     if (Test-RecycleBinPinned) { return }
     Start-Sleep -Milliseconds 250
