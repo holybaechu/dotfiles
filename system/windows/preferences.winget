@@ -77,8 +77,10 @@ resources:
         $service.Status -eq 'Stopped' -and $service.StartType -eq 'Disabled'
       setScript: |
         $ErrorActionPreference = 'Stop'
-        Stop-Service -Name DiagTrack
         Set-Service -Name DiagTrack -StartupType Disabled
+        Stop-Service -Name DiagTrack
+        $service = Get-Service -Name DiagTrack
+        if ($service.Status -ne 'Stopped' -or $service.StartType -ne 'Disabled') { throw 'Windows did not keep DiagTrack stopped and disabled.' }
     metadata:
       winget:
         securityContext: elevated
