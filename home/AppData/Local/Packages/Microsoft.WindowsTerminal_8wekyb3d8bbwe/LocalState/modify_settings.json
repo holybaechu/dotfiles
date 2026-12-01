@@ -49,25 +49,6 @@
 {{- if not $found -}}{{- $profileList = append $profileList $powerShell -}}{{- end -}}
 {{- $settings = setValueAtPath "profiles.list" $profileList $settings -}}
 
-{{- /* Restore the tab shortcuts previously disabled for focus mode. */ -}}
-{{- $tabKeys := list "ctrl+shift+t" "ctrl+shift+d" "ctrl+shift+space"
-    "ctrl+tab" "ctrl+shift+tab"
-    "ctrl+shift+1" "ctrl+shift+2" "ctrl+shift+3" "ctrl+shift+4" "ctrl+shift+5"
-    "ctrl+shift+6" "ctrl+shift+7" "ctrl+shift+8" "ctrl+shift+9"
-    "ctrl+alt+1" "ctrl+alt+2" "ctrl+alt+3" "ctrl+alt+4" "ctrl+alt+5"
-    "ctrl+alt+6" "ctrl+alt+7" "ctrl+alt+8" "ctrl+alt+9"
--}}
-{{- $keybindings := list -}}
-{{- range (get $settings "keybindings" | default (list)) -}}
-    {{- if not (and (has (get . "keys") $tabKeys) (eq (get . "id") "unbound")) -}}
-        {{- $keybindings = append $keybindings . -}}
-    {{- end -}}
-{{- end -}}
-{{- $settings = setValueAtPath "keybindings" $keybindings $settings -}}
-{{- $settings = unset $settings "confirmCloseAllTabs" -}}
-{{- $settings = unset $settings "warning.confirmCloseAllTabs" -}}
-{{- $settings = unset $settings "launchMode" -}}
-
 {{- $settings = $settings
     | setValueAtPath "defaultProfile" $powerShellGuid
     | setValueAtPath "theme" "dark"

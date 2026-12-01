@@ -13,7 +13,3 @@ Win+Shift+S opens Windows' Snipping Tool.
 
 Quit ShareX before applying its configuration, then reopen it. Uploader
 credentials and destinations remain in the local ShareX configuration.
-
-When migrating from the old AutoHotkey setup, exit its ShareX script from the
-system tray and uninstall AutoHotkey. Applying the dotfiles removes the old
-`ShareX.ahk` startup script.
