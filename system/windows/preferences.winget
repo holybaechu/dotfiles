@@ -203,14 +203,9 @@ resources:
         [Environment]::GetEnvironmentVariable('POWERSHELL_TELEMETRY_OPTOUT', 'User') -eq '1' -and
           [Environment]::GetEnvironmentVariable('DOTNET_CLI_TELEMETRY_OPTOUT', 'User') -eq '1'
       setScript: |
-        $ErrorActionPreference = 'Stop'
         foreach ($name in @('POWERSHELL_TELEMETRY_OPTOUT', 'DOTNET_CLI_TELEMETRY_OPTOUT')) {
           if ([Environment]::GetEnvironmentVariable($name, 'User') -ne '1') {
             [Environment]::SetEnvironmentVariable($name, '1', 'User')
-          }
-          [Environment]::SetEnvironmentVariable($name, '1', 'Process')
-          if ([Environment]::GetEnvironmentVariable($name, 'User') -ne '1') {
-            throw "Windows did not retain $name."
           }
         }
 
