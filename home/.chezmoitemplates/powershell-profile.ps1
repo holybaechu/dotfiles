@@ -1,4 +1,4 @@
-{{- $content := .content | replaceAllRegex `(?ms)^# >>> chezmoi starship >>>\r?\n.*?^# <<< chezmoi starship <<<\r?\n?` "" | replaceAllRegex `(?ms)^# >>> chezmoi fastfetch >>>\r?\n.*?^# <<< chezmoi fastfetch <<<\r?\n?` "" | replaceAllRegex `(?ms)^# >>> chezmoi (?:nvm|fnm|mise|colors) >>>\r?\n.*?^# <<< chezmoi (?:nvm|fnm|mise|colors) <<<\r?\n?` "" -}}
+{{- $content := .content | replaceAllRegex `(?ms)^# >>> chezmoi (?:mise|starship|colors|fastfetch) >>>\r?\n.*?^# <<< chezmoi (?:mise|starship|colors|fastfetch) <<<\r?\n?` "" -}}
 {{- $content -}}
 {{- if and $content (not (hasSuffix "\n" $content)) }}{{ "\n" }}{{ end -}}
 # >>> chezmoi mise >>>

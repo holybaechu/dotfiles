@@ -13,7 +13,6 @@ require("mini.ai").setup({
 -- Load before cmp so its Enter fallback can use MiniPairs' newline handling.
 require("mini.pairs").setup()
 require("mini.move").setup({
-  -- Alt+h/j/k/l and Alt+Shift+h/j/k/l are desktop window-manager bindings.
   mappings = {
     left = "<leader>mh",
     right = "<leader>ml",

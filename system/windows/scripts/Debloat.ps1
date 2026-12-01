@@ -3,13 +3,10 @@
 [CmdletBinding()]
 param(
     [ValidateSet('Get', 'Test', 'Set')][string]$Operation = 'Test',
-    [ValidateSet('Store', 'Desktop')][string]$AppType
+    [Parameter(Mandatory)][ValidateSet('Store', 'Desktop')][string]$AppType
 )
 
 $ErrorActionPreference = 'Stop'
-if (-not $AppType) {
-    throw 'Run Configure.ps1 -Action Apply -Module debloat from a normal PowerShell window. Direct calls must specify -AppType Store (administrator) or -AppType Desktop (normal user).'
-}
 # Appx needs Windows PowerShell; debloat.winget uses WindowsPowerShellScript.
 if ($AppType -eq 'Store' -and $PSVersionTable.PSEdition -ne 'Desktop') {
     throw 'Run debloating through Configure.ps1 -Module debloat, or Windows PowerShell 5.1.'

@@ -1,17 +1,20 @@
 {{- /* chezmoi:modify-template */ -}}
-{{- $settings := .chezmoi.stdin | default "{}" | fromJsonc -}}
+{{- $original := .chezmoi.stdin | default "{}" -}}
+{{- $settings := $original | fromJsonc -}}
+{{- $before := $settings | toJson -}}
 {{- $powerShellGuid := "{773a475f-cc7c-4bf6-a0a4-987f2adcb069}" -}}
 {{- $schemeName := "Canopy" -}}
 
-{{- /* Match home/dot_config/nvim/colors/canopy.lua; preserve unrelated schemes. */ -}}
+{{- /* Match home/AppData/Local/nvim/colors/canopy.lua; preserve unrelated schemes.
+    Windows Terminal saves hex colors in uppercase. */ -}}
 {{- $scheme := dict
     "name" $schemeName
-    "background" "#11160f" "foreground" "#f0f3e7"
-    "cursorColor" "#7cab3d" "selectionBackground" "#3c502b"
-    "black" "#11160f" "red" "#eea99a" "green" "#bfdc96" "yellow" "#ebc98a"
-    "blue" "#aecddd" "purple" "#cfb9dd" "cyan" "#9bd1bd" "white" "#aab69e"
-    "brightBlack" "#849575" "brightRed" "#eea99a" "brightGreen" "#d0e7b2" "brightYellow" "#ebc98a"
-    "brightBlue" "#aecddd" "brightPurple" "#cfb9dd" "brightCyan" "#9bd1bd" "brightWhite" "#f0f3e7"
+    "background" "#11160F" "foreground" "#F0F3E7"
+    "cursorColor" "#7CAB3D" "selectionBackground" "#3C502B"
+    "black" "#11160F" "red" "#EEA99A" "green" "#BFDC96" "yellow" "#EBC98A"
+    "blue" "#AECDDD" "purple" "#CFB9DD" "cyan" "#9BD1BD" "white" "#AAB69E"
+    "brightBlack" "#849575" "brightRed" "#EEA99A" "brightGreen" "#D0E7B2" "brightYellow" "#EBC98A"
+    "brightBlue" "#AECDDD" "brightPurple" "#CFB9DD" "brightCyan" "#9BD1BD" "brightWhite" "#F0F3E7"
 -}}
 {{- $schemes := list -}}
 {{- range (get $settings "schemes" | default (list)) -}}
@@ -26,7 +29,7 @@
 {{- $defaults := mergeOverwrite (get $profiles "defaults" | default (dict)) (dict
     "colorScheme" $schemeName
     "useAcrylic" true "opacity" 88
-    "unfocusedAppearance" (dict "colorScheme" $schemeName "background" "#11160f"
+    "unfocusedAppearance" (dict "colorScheme" $schemeName "background" "#11160F"
         "useAcrylic" true "opacity" 88)
     "cursorShape" "filledBox" "scrollbarState" "hidden"
     "font" (dict "face" "JetBrainsMono Nerd Font Mono" "size" 12
@@ -36,42 +39,18 @@
 
 {{- /* Manage PowerShell 7, preserving other profiles. */ -}}
 {{- $powerShell := dict "guid" $powerShellGuid "name" "PowerShell 7" "commandline" "pwsh.exe -NoLogo" "startingDirectory" "%USERPROFILE%" "hidden" false -}}
-{{- $profileList := get $profiles "list" | default (list) -}}
-{{- range (list $powerShell) -}}
-    {{- $managed := . -}}
-    {{- $updated := list -}}
-    {{- $found := false -}}
-    {{- range $profileList -}}
-        {{- if eq (get . "guid" | default "" | lower) (get $managed "guid") -}}
-            {{- $updated = append $updated (mergeOverwrite . $managed) -}}
-            {{- $found = true -}}
-        {{- else -}}
-            {{- $updated = append $updated . -}}
-        {{- end -}}
+{{- $profileList := list -}}
+{{- $found := false -}}
+{{- range (get $profiles "list" | default (list)) -}}
+    {{- if eq (get . "guid" | default "" | lower) $powerShellGuid -}}
+        {{- $profileList = append $profileList (mergeOverwrite . $powerShell) -}}
+        {{- $found = true -}}
+    {{- else -}}
+        {{- $profileList = append $profileList . -}}
     {{- end -}}
-    {{- if not $found -}}{{- $updated = append $updated $managed -}}{{- end -}}
-    {{- $profileList = $updated -}}
 {{- end -}}
+{{- if not $found -}}{{- $profileList = append $profileList $powerShell -}}{{- end -}}
 {{- $settings = setValueAtPath "profiles.list" $profileList $settings -}}
-
-{{- /* Restore the tab shortcuts previously disabled for focus mode. */ -}}
-{{- $tabKeys := list "ctrl+shift+t" "ctrl+shift+d" "ctrl+shift+space"
-    "ctrl+tab" "ctrl+shift+tab"
-    "ctrl+shift+1" "ctrl+shift+2" "ctrl+shift+3" "ctrl+shift+4" "ctrl+shift+5"
-    "ctrl+shift+6" "ctrl+shift+7" "ctrl+shift+8" "ctrl+shift+9"
-    "ctrl+alt+1" "ctrl+alt+2" "ctrl+alt+3" "ctrl+alt+4" "ctrl+alt+5"
-    "ctrl+alt+6" "ctrl+alt+7" "ctrl+alt+8" "ctrl+alt+9"
--}}
-{{- $keybindings := list -}}
-{{- range (get $settings "keybindings" | default (list)) -}}
-    {{- if not (and (has (get . "keys") $tabKeys) (eq (get . "id") "unbound")) -}}
-        {{- $keybindings = append $keybindings . -}}
-    {{- end -}}
-{{- end -}}
-{{- $settings = setValueAtPath "keybindings" $keybindings $settings -}}
-{{- $settings = unset $settings "confirmCloseAllTabs" -}}
-{{- $settings = unset $settings "warning.confirmCloseAllTabs" -}}
-{{- $settings = unset $settings "launchMode" -}}
 
 {{- $settings = $settings
     | setValueAtPath "defaultProfile" $powerShellGuid
@@ -79,4 +58,8 @@
     | setValueAtPath "windowingBehavior" "useNew"
     | setValueAtPath (list "compatibility.enableUnfocusedAcrylic") true
 -}}
-{{ $settings | toPrettyJson }}
+{{- if eq ($settings | toJson) $before -}}
+{{- $original -}}
+{{- else -}}
+{{- $settings | toPrettyJson }}
+{{ end -}}

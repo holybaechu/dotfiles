@@ -1,6 +1,12 @@
 {{- /* chezmoi:modify-template */ -}}
-{{- $config := .chezmoi.stdin | fromToml -}}
-{{- $command := joinPath (env "LOCALAPPDATA") "Aside" "CLI" "current" "aside.exe" | replace "/" "\\" -}}
+{{- $original := .chezmoi.stdin -}}
+{{- $config := $original | fromToml -}}
+{{- $before := $config | toJson -}}
+{{- $command := joinPath (env "LOCALAPPDATA") "Aside" "CLI" "current" "aside.exe" -}}
 {{- $config = setValueAtPath (list "mcp_servers" "aside" "command") $command $config -}}
 {{- $config = setValueAtPath (list "mcp_servers" "aside" "args") (list "mcp") $config -}}
+{{- if eq ($config | toJson) $before -}}
+{{- $original -}}
+{{- else -}}
 {{- $config | toToml -}}
+{{- end -}}

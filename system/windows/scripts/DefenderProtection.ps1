@@ -31,7 +31,6 @@ switch ($Operation) {
         if (-not $state.Active) { throw 'Microsoft Defender Antivirus must be active. This resource does not replace another antivirus or enable Defender forcibly.' }
         if (-not $state.PuaEnabled) { Set-MpPreference -PUAProtection Enabled -ErrorAction Stop }
         if ($state.NetworkProtectionSupported) {
-            # Preserve the existing real-time, behavior-monitoring and cloud settings; report unmet prerequisites.
             if (-not $state.NetworkPrerequisitesMet) { throw 'Network protection requires real-time protection, behavior monitoring and cloud-delivered protection. Enable those prerequisites in Windows Security before applying this resource.' }
             if (-not $state.NetworkProtectionEnabled) { Set-MpPreference -EnableNetworkProtection Enabled -ErrorAction Stop }
         }

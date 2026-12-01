@@ -1,7 +1,7 @@
 vim.g.undotree_SetFocusWhenToggle = 1
 
 -- Git for Windows includes GNU diff but normally exposes only its cmd directory.
-if vim.fn.has("win32") == 1 and vim.fn.executable("diff") == 0 then
+if vim.fn.executable("diff") == 0 then
   local git = vim.fn.exepath("git")
   local diff = vim.fs.dirname(vim.fs.dirname(git)) .. "/usr/bin/diff.exe"
   if vim.fn.executable(diff) == 1 then

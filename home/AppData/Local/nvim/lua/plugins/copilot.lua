@@ -7,7 +7,6 @@ require("copilot").setup({
     enabled = true,
     auto_trigger = true,
     keymap = {
-      -- Copilot's default Alt+l and Alt+[/] bindings belong to the window manager.
       accept = "<M-a>",
       accept_word = "<M-w>",
       accept_line = "<M-s>",

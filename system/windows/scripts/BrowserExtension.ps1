@@ -20,10 +20,4 @@ $setting = @{
 }
 if ($Operation -eq 'Get') { return Get-RegistryState $setting }
 if ($Operation -eq 'Test') { return Test-RegistrySetting $setting }
-if (Test-RegistrySetting $setting) { return }
-
-if (-not (Test-Path -LiteralPath $setting.Path)) { [void](New-Item -Path $setting.Path -Force) }
-[void](New-ItemProperty -LiteralPath $setting.Path -Name $setting.Name -Value $setting.Value -PropertyType $setting.Kind -Force)
-if (-not (Test-RegistrySetting $setting)) {
-    throw "Windows did not retain the $Extension extension registration for Aside."
-}
+Set-RegistrySetting $setting

@@ -67,25 +67,33 @@ resources:
       winget:
         securityContext: elevated
 
+  - name: TelemetryService
+    type: Microsoft.DSC.Transitional/PowerShellScript
+    properties:
+      getScript: |
+        Get-Service -Name DiagTrack -ErrorAction Stop | Select-Object Status, StartType
+      testScript: |
+        $service = Get-Service -Name DiagTrack -ErrorAction Stop
+        $service.Status -eq 'Stopped' -and $service.StartType -eq 'Disabled'
+      setScript: |
+        $ErrorActionPreference = 'Stop'
+        Set-Service -Name DiagTrack -StartupType Disabled
+        Stop-Service -Name DiagTrack
+        $service = Get-Service -Name DiagTrack
+        if ($service.Status -ne 'Stopped' -or $service.StartType -ne 'Disabled') { throw 'Windows did not keep DiagTrack stopped and disabled.' }
+    metadata:
+      winget:
+        securityContext: elevated
+
   - name: ExplorerPreferences
     type: Microsoft.DSC.Transitional/PowerShellScript
     properties:
-      input:
-        hideDesktopIcons: true
-        showHiddenFiles: true
-        showFileExtensions: true
       getScript: |
-        param($settings)
         & "${WinGetConfigRoot}\scripts\ExplorerPreferences.ps1" -Operation Get
       testScript: |
-        param($settings)
-        $current = & "${WinGetConfigRoot}\scripts\ExplorerPreferences.ps1" -Operation Get
-        $current.HideDesktopIcons -eq $settings.hideDesktopIcons -and
-          $current.ShowHiddenFiles -eq $settings.showHiddenFiles -and
-          $current.ShowFileExtensions -eq $settings.showFileExtensions
+        & "${WinGetConfigRoot}\scripts\ExplorerPreferences.ps1" -Operation Test
       setScript: |
-        param($settings)
-        & "${WinGetConfigRoot}\scripts\ExplorerPreferences.ps1" -Operation Set -HideDesktopIcons $settings.hideDesktopIcons -ShowHiddenFiles $settings.showHiddenFiles -ShowFileExtensions $settings.showFileExtensions
+        & "${WinGetConfigRoot}\scripts\ExplorerPreferences.ps1" -Operation Set
 
   - name: RecycleBinQuickAccess
     type: Microsoft.DSC.Transitional/PowerShellScript
@@ -100,17 +108,12 @@ resources:
   - name: MouseAcceleration
     type: Microsoft.DSC.Transitional/PowerShellScript
     properties:
-      input:
-        enabled: false
       getScript: |
-        param($settings)
         & "${WinGetConfigRoot}\scripts\MouseAcceleration.ps1" -Operation Get
       testScript: |
-        param($settings)
-        (& "${WinGetConfigRoot}\scripts\MouseAcceleration.ps1" -Operation Get) -eq $settings.enabled
+        & "${WinGetConfigRoot}\scripts\MouseAcceleration.ps1" -Operation Test
       setScript: |
-        param($settings)
-        & "${WinGetConfigRoot}\scripts\MouseAcceleration.ps1" -Operation Set -Enabled $settings.enabled
+        & "${WinGetConfigRoot}\scripts\MouseAcceleration.ps1" -Operation Set
 
   - name: VisualEffects
     type: Microsoft.DSC.Transitional/PowerShellScript
@@ -125,17 +128,12 @@ resources:
   - name: WindowShadows
     type: Microsoft.DSC.Transitional/PowerShellScript
     properties:
-      input:
-        enabled: false
       getScript: |
-        param($settings)
         & "${WinGetConfigRoot}\scripts\WindowShadows.ps1" -Operation Get
       testScript: |
-        param($settings)
-        (& "${WinGetConfigRoot}\scripts\WindowShadows.ps1" -Operation Get) -eq $settings.enabled
+        & "${WinGetConfigRoot}\scripts\WindowShadows.ps1" -Operation Test
       setScript: |
-        param($settings)
-        & "${WinGetConfigRoot}\scripts\WindowShadows.ps1" -Operation Set -Enabled $settings.enabled
+        & "${WinGetConfigRoot}\scripts\WindowShadows.ps1" -Operation Set
 
   - name: WindowsAccentColor
     type: Microsoft.DSC.Transitional/PowerShellScript
@@ -150,17 +148,12 @@ resources:
   - name: TaskbarAutoHide
     type: Microsoft.DSC.Transitional/PowerShellScript
     properties:
-      input:
-        enabled: true
       getScript: |
-        param($settings)
         & "${WinGetConfigRoot}\scripts\TaskbarAutoHide.ps1" -Operation Get
       testScript: |
-        param($settings)
-        (& "${WinGetConfigRoot}\scripts\TaskbarAutoHide.ps1" -Operation Get) -eq $settings.enabled
+        & "${WinGetConfigRoot}\scripts\TaskbarAutoHide.ps1" -Operation Test
       setScript: |
-        param($settings)
-        & "${WinGetConfigRoot}\scripts\TaskbarAutoHide.ps1" -Operation Set -Enabled $settings.enabled
+        & "${WinGetConfigRoot}\scripts\TaskbarAutoHide.ps1" -Operation Set
 
   - name: SelectedUserPreferences
     type: Microsoft.DSC.Transitional/PowerShellScript
@@ -210,14 +203,9 @@ resources:
         [Environment]::GetEnvironmentVariable('POWERSHELL_TELEMETRY_OPTOUT', 'User') -eq '1' -and
           [Environment]::GetEnvironmentVariable('DOTNET_CLI_TELEMETRY_OPTOUT', 'User') -eq '1'
       setScript: |
-        $ErrorActionPreference = 'Stop'
         foreach ($name in @('POWERSHELL_TELEMETRY_OPTOUT', 'DOTNET_CLI_TELEMETRY_OPTOUT')) {
           if ([Environment]::GetEnvironmentVariable($name, 'User') -ne '1') {
             [Environment]::SetEnvironmentVariable($name, '1', 'User')
-          }
-          [Environment]::SetEnvironmentVariable($name, '1', 'Process')
-          if ([Environment]::GetEnvironmentVariable($name, 'User') -ne '1') {
-            throw "Windows did not retain $name."
           }
         }
 

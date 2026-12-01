@@ -1,5 +1,7 @@
 {{- /* chezmoi:modify-template */ -}}
-{{- $config := .chezmoi.stdin | fromToml -}}
+{{- $original := .chezmoi.stdin -}}
+{{- $config := $original | fromToml -}}
+{{- $before := $config | toJson -}}
 {{- $tools := dict
     "node" "lts"
     "chezmoi" "latest"
@@ -17,4 +19,8 @@
 {{- range $name, $tool := $tools -}}
     {{- $config = setValueAtPath (list "tools" $name) $tool $config -}}
 {{- end -}}
+{{- if eq ($config | toJson) $before -}}
+{{- $original -}}
+{{- else -}}
 {{- $config | toToml -}}
+{{- end -}}

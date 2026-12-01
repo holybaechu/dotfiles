@@ -44,6 +44,22 @@ if ($Context -eq 'User') {
         ,@('HKCU:\Software\Microsoft\InputPersonalization', 'RestrictImplicitTextCollection', 1)
         ,@('HKCU:\Software\Microsoft\InputPersonalization\TrainedDataStore', 'HarvestContacts', 0)
         ,@('HKCU:\Software\Microsoft\Personalization\Settings', 'AcceptedPrivacyPolicy', 0)
+        ,@('HKCU:\Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo', 'Enabled', 0)
+        ,@('HKCU:\Software\Microsoft\Windows\CurrentVersion\Privacy', 'TailoredExperiencesWithDiagnosticDataEnabled', 0)
+        ,@($advanced, 'Start_IrisRecommendations', 0)
+        ,@($advanced, 'ShowSyncProviderNotifications', 0)
+        ,@($content, 'SubscribedContent-338388Enabled', 0)
+        ,@($content, 'SubscribedContent-338389Enabled', 0)
+        ,@($content, 'SubscribedContent-353694Enabled', 0)
+        ,@($content, 'SubscribedContent-353696Enabled', 0)
+        ,@($content, 'SubscribedContent-310093Enabled', 0)
+        ,@($content, 'SystemPaneSuggestionsEnabled', 0)
+        ,@($content, 'SoftLandingEnabled', 0)
+        ,@('HKCU:\Software\Microsoft\Windows\CurrentVersion\UserProfileEngagement', 'ScoobeSystemSettingEnabled', 0)
+        ,@('HKCU:\Software\Microsoft\Siuf\Rules', 'NumberOfSIUFInPeriod', 0)
+        ,@('HKCU:\Software\Microsoft\Windows\CurrentVersion\GameDVR', 'AppCaptureEnabled', 0)
+        ,@('HKCU:\System\GameConfigStore', 'GameDVR_Enabled', 0)
+        ,@('HKCU:\Software\Microsoft\GameBar', 'UseNexusForGameBarEnabled', 0)
     )
     if (-not ('Dotfiles.SelectedPreferences' -as [type])) {
         Add-Type -Namespace Dotfiles -Name SelectedPreferences -MemberDefinition @'
@@ -99,7 +115,22 @@ public static void Notify() {
         ,@('HKLM:\SOFTWARE\Policies\Microsoft\InputPersonalization', 'AllowInputPersonalization', 0)
         ,@('HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem', 'LongPathsEnabled', 1)
         ,@('HKLM:\SOFTWARE\Policies\WindowsNotepad', 'DisableAIFeatures', 1)
+        # Diagnostic data off is supported on Enterprise/Education; Pro/Home retain required data.
+        ,@('HKLM:\SOFTWARE\Policies\Microsoft\Windows\DataCollection', 'AllowTelemetry', $(if ($version.EditionID -match 'Enterprise|Education') { 0 } else { 1 }))
+        ,@('HKLM:\SOFTWARE\Policies\Microsoft\Windows\DeliveryOptimization', 'DODownloadMode', 0)
+        ,@('HKLM:\SOFTWARE\Policies\Microsoft\Windows\GameDVR', 'AllowGameDVR', 0)
+        # Device policy also removes the taskbar entry without writing protected TaskbarDa.
+        ,@('HKLM:\SOFTWARE\Policies\Microsoft\Dsh', 'AllowNewsAndInterests', 0)
     )
+    if ($build -gt 26100 -or ($build -eq 26100 -and [int]$version.UBR -ge 3915)) {
+        $rows += ,@('HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsAI', 'DisableAIDataAnalysis', 1)
+    } else { $unsupported += 'The Recall snapshot policy is unsupported on this Windows build; component inventory reports removal separately.' }
+    $windowsAiPolicy = Join-Path $env:SystemRoot 'PolicyDefinitions\WindowsCopilot.admx'
+    if ($version.EditionID -match '^(Professional|Enterprise|Education|IoTEnterprise)' -and
+        (Test-Path -LiteralPath $windowsAiPolicy) -and
+        (Select-String -LiteralPath $windowsAiPolicy -SimpleMatch 'name="DisableClickToDo"' -Quiet)) {
+        $rows += ,@('HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsAI', 'DisableClickToDo', 1)
+    } else { $unsupported += 'The Click to Do policy is unavailable on this Windows build or edition.' }
     # https://learn.microsoft.com/windows/client-management/mdm/policy-csp-windowsai
     $paintSupported = $version.EditionID -match '^(Professional|Enterprise|Education|IoTEnterprise)' -and (
         $build -gt 26100 -or ($build -eq 26100 -and [int]$version.UBR -ge 3360) -or
@@ -109,7 +140,6 @@ public static void Notify() {
             $rows += ,@('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Paint', $name, 1)
         }
     } else { $unsupported += 'The documented Paint AI policies are not supported on this build/edition.' }
-    $unsupported += 'Paint generative erase/background removal has no verified policy in the examined Microsoft policy definitions; these controls are not forced.'
 }
 $settings = @($rows | ForEach-Object { @{ Path=$_[0]; Name=$_[1]; Value=$_[2]; Kind='DWord' } })
 function Get-SelectedState {
@@ -117,16 +147,12 @@ function Get-SelectedState {
     if ($Context -eq 'User') {
         $state.WindowArrangingEnabled = [Dotfiles.SelectedPreferences]::WindowArrangingEnabled()
         $state.StickyShortcutDisabled = ([Dotfiles.SelectedPreferences]::StickyFlags() -band 4) -eq 0
-    } elseif ($Context -eq 'Machine') {
-        $service = Get-Service -Name DiagTrack -ErrorAction Stop
-        $state.DiagTrackDisabled = $service.StartType -eq 'Disabled' -and $service.Status -eq 'Stopped'
     }
     $state
 }
 function Test-SelectedState($State) {
     if (@($State.Settings | Where-Object { -not $_.Matches }).Count) { return $false }
     if ($Context -eq 'User') { return $State.WindowArrangingEnabled -and $State.StickyShortcutDisabled }
-    if ($Context -eq 'Machine') { return $State.DiagTrackDisabled }
     $true
 }
 foreach ($message in $unsupported) { Write-Warning $message }
@@ -136,22 +162,14 @@ switch ($Operation) {
     Set {
         $failures = [Collections.Generic.List[string]]::new()
         foreach ($setting in $settings) {
-            try {
-                if (Test-RegistrySetting $setting) { continue }
-                if (-not (Test-Path -LiteralPath $setting.Path)) { [void](New-Item -Path $setting.Path -Force -ErrorAction Stop) }
-                [void](New-ItemProperty -LiteralPath $setting.Path -Name $setting.Name -Value $setting.Value -PropertyType $setting.Kind -Force -ErrorAction Stop)
-                if (-not (Test-RegistrySetting $setting)) { throw 'Windows did not retain the requested value.' }
-            } catch { $failures.Add("$($setting.Path)\$($setting.Name): $($_.Exception.Message)") }
+            try { Set-RegistrySetting $setting }
+            catch { $failures.Add("$($setting.Path)\$($setting.Name): $($_.Exception.Message)") }
         }
         try {
             if ($Context -eq 'User') {
                 if (-not [Dotfiles.SelectedPreferences]::WindowArrangingEnabled()) { [Dotfiles.SelectedPreferences]::EnableWindowArranging() }
                 if ([Dotfiles.SelectedPreferences]::StickyFlags() -band 4) { [Dotfiles.SelectedPreferences]::DisableStickyShortcut() }
                 [Dotfiles.SelectedPreferences]::Notify()
-            } elseif ($Context -eq 'Machine') {
-                $service = Get-Service -Name DiagTrack -ErrorAction Stop
-                if ($service.StartType -ne 'Disabled') { Set-Service -Name DiagTrack -StartupType Disabled -ErrorAction Stop }
-                if ($service.Status -ne 'Stopped') { Stop-Service -Name DiagTrack -ErrorAction Stop }
             }
             if (-not (Test-SelectedState (Get-SelectedState))) { throw 'Selected preferences did not converge; inspect Operation Get.' }
         } catch { $failures.Add($_.Exception.Message) }

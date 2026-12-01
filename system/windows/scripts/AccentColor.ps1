@@ -36,9 +36,7 @@ switch ($Operation) {
         $changed = $false
         foreach ($setting in $settings) {
             if (Test-RegistrySetting $setting) { continue }
-            if (-not (Test-Path -LiteralPath $setting.Path)) { [void](New-Item -Path $setting.Path -Force -ErrorAction Stop) }
-            [void](New-ItemProperty -LiteralPath $setting.Path -Name $setting.Name -Value $setting.Value -PropertyType $setting.Kind -Force -ErrorAction Stop)
-            if (-not (Test-RegistrySetting $setting)) { throw "Windows did not retain $($setting.Name)." }
+            Set-RegistrySetting $setting
             $changed = $true
         }
         if ($changed) {
@@ -55,6 +53,5 @@ public static void Notify() {
             }
             [Dotfiles.AccentColor]::Notify()
         }
-        if (-not (Test-AccentState)) { throw 'Windows accent did not converge; inspect Operation Get.' }
     }
 }
