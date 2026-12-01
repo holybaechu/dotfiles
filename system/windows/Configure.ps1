@@ -4,13 +4,13 @@
 param(
     [ValidateSet('Test', 'Apply')]
     [string]$Action = 'Test',
-    [ValidateSet('packages', 'preferences', 'privacy', 'graphics', 'debloat')]
+    [ValidateSet('packages', 'preferences', 'graphics', 'debloat')]
     [string[]]$Module
 )
 
 $ErrorActionPreference = 'Stop'
 # Modules run in this order, so replacements install before debloat removes apps.
-$modules = @('packages', 'preferences', 'privacy', 'graphics', 'debloat' | Where-Object { -not $Module -or $_ -in $Module })
+$modules = @('packages', 'preferences', 'graphics', 'debloat' | Where-Object { -not $Module -or $_ -in $Module })
 if ($Action -eq 'Apply' -and 'debloat' -in $modules) {
     $principal = [Security.Principal.WindowsPrincipal]::new([Security.Principal.WindowsIdentity]::GetCurrent())
     if ($principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {

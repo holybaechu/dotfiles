@@ -118,7 +118,7 @@ try {
 
     $step = 'Apply Windows settings'
     Write-Host "==> $step"
-    & $configure -Action Apply -Module preferences, privacy, graphics, debloat
+    & $configure -Action Apply -Module preferences, graphics, debloat
     if ($LASTEXITCODE -ne 0) { throw 'Applying Windows configuration failed.' }
 
 } catch {
