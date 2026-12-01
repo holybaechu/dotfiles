@@ -109,7 +109,6 @@ public static void Notify() {
             $rows += ,@('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Paint', $name, 1)
         }
     } else { $unsupported += 'The documented Paint AI policies are not supported on this build/edition.' }
-    $unsupported += 'Paint generative erase/background removal has no verified policy in the examined Microsoft policy definitions; these controls are not forced.'
 }
 $settings = @($rows | ForEach-Object { @{ Path=$_[0]; Name=$_[1]; Value=$_[2]; Kind='DWord' } })
 function Get-SelectedState {

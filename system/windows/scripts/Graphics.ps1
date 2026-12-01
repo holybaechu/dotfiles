@@ -41,7 +41,7 @@ if ($Context -eq 'User') {
     $actual = Get-RegistryState $setting
     $setting.Value = Set-SwapEffectToken $actual.Value 'SwapEffectUpgradeEnable=1'
     switch ($Operation) {
-        Get { @{ WindowedGamesEnabled = $actual.Value -match '(^|;)SwapEffectUpgradeEnable=1(;|$)'; VariableRefreshRate = 'Unchanged' } }
+        Get { @{ WindowedGamesEnabled = $actual.Value -match '(^|;)SwapEffectUpgradeEnable=1(;|$)' } }
         Test { Test-RegistrySetting $setting }
         Set { Set-RegistrySetting $setting }
     }

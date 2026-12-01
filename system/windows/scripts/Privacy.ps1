@@ -31,7 +31,6 @@ if ($Context -eq 'User') {
         ,@('HKCU:\System\GameConfigStore', 'GameDVR_Enabled', 0)
         ,@('HKCU:\Software\Microsoft\GameBar', 'UseNexusForGameBarEnabled', 0)
     )
-    if ($version.EditionID -like 'Professional*') { $unsupported += 'The broad cloud consumer-content policy is not supported on Windows Pro. User suggestion settings are managed separately; Settings Home Microsoft 365 cards are not guaranteed to disappear.' }
 } else {
     $rows = @(
         # Diagnostic data off is supported on Enterprise/Education; Pro/Home retain required data.
