@@ -116,16 +116,12 @@ function Get-SelectedState {
     if ($Context -eq 'User') {
         $state.WindowArrangingEnabled = [Dotfiles.SelectedPreferences]::WindowArrangingEnabled()
         $state.StickyShortcutDisabled = ([Dotfiles.SelectedPreferences]::StickyFlags() -band 4) -eq 0
-    } elseif ($Context -eq 'Machine') {
-        $service = Get-Service -Name DiagTrack -ErrorAction Stop
-        $state.DiagTrackDisabled = $service.StartType -eq 'Disabled' -and $service.Status -eq 'Stopped'
     }
     $state
 }
 function Test-SelectedState($State) {
     if (@($State.Settings | Where-Object { -not $_.Matches }).Count) { return $false }
     if ($Context -eq 'User') { return $State.WindowArrangingEnabled -and $State.StickyShortcutDisabled }
-    if ($Context -eq 'Machine') { return $State.DiagTrackDisabled }
     $true
 }
 foreach ($message in $unsupported) { Write-Warning $message }
@@ -143,10 +139,6 @@ switch ($Operation) {
                 if (-not [Dotfiles.SelectedPreferences]::WindowArrangingEnabled()) { [Dotfiles.SelectedPreferences]::EnableWindowArranging() }
                 if ([Dotfiles.SelectedPreferences]::StickyFlags() -band 4) { [Dotfiles.SelectedPreferences]::DisableStickyShortcut() }
                 [Dotfiles.SelectedPreferences]::Notify()
-            } elseif ($Context -eq 'Machine') {
-                $service = Get-Service -Name DiagTrack -ErrorAction Stop
-                if ($service.StartType -ne 'Disabled') { Set-Service -Name DiagTrack -StartupType Disabled -ErrorAction Stop }
-                if ($service.Status -ne 'Stopped') { Stop-Service -Name DiagTrack -ErrorAction Stop }
             }
             if (-not (Test-SelectedState (Get-SelectedState))) { throw 'Selected preferences did not converge; inspect Operation Get.' }
         } catch { $failures.Add($_.Exception.Message) }

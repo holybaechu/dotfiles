@@ -67,6 +67,22 @@ resources:
       winget:
         securityContext: elevated
 
+  - name: TelemetryService
+    type: Microsoft.DSC.Transitional/PowerShellScript
+    properties:
+      getScript: |
+        Get-Service -Name DiagTrack -ErrorAction Stop | Select-Object Status, StartType
+      testScript: |
+        $service = Get-Service -Name DiagTrack -ErrorAction Stop
+        $service.Status -eq 'Stopped' -and $service.StartType -eq 'Disabled'
+      setScript: |
+        $ErrorActionPreference = 'Stop'
+        Stop-Service -Name DiagTrack
+        Set-Service -Name DiagTrack -StartupType Disabled
+    metadata:
+      winget:
+        securityContext: elevated
+
   - name: ExplorerPreferences
     type: Microsoft.DSC.Transitional/PowerShellScript
     properties:
