@@ -1,0 +1,15 @@
+[packages.arch]
+pacman = [
+  "niri",
+  "xwayland-satellite",
+  "ghostty",
+  "xdg-terminal-exec",
+  "otf-monaspace",
+  "noto-fonts-cjk",
+  "fcitx5",
+  "fcitx5-hangul",
+  "fcitx5-gtk",
+  "fcitx5-qt",
+  "fcitx5-configtool",
+]
+aur = []
