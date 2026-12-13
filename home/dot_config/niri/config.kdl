@@ -67,8 +67,8 @@ binds {
 
     // --- Apps -----------------------------------------------------------
     Mod+Return hotkey-overlay-title="Terminal" { spawn "ghostty"; }
-    // TODO: launcher / lock
-    // Mod+Space  hotkey-overlay-title="Launcher" { spawn "<launcher>"; }
+    Mod+Space  hotkey-overlay-title="Launcher" { spawn "fuzzel"; }
+    // TODO: lock
     // Mod+Escape hotkey-overlay-title="Lock"     { spawn "<locker>"; }
 
     // --- Focus / move (H J K L) -----------------------------------------

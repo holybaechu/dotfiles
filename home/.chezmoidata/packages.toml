@@ -4,6 +4,7 @@ pacman = [
   "xwayland-satellite",
   "ghostty",
   "xdg-terminal-exec",
+  "fuzzel",
   "otf-monaspace",
   "noto-fonts-cjk",
   "fcitx5",
