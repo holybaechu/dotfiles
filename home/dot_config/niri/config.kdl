@@ -27,6 +27,8 @@ input {
     touchpad {
         tap
         natural-scroll
+        // 0.1x speed; the default is far too fast.
+        scroll-factor 0.1
     }
 }
 
