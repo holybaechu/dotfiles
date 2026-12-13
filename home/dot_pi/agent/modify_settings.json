@@ -1,0 +1,9 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /* Merge managed keys into pi's settings.json, preserving keys pi writes itself (e.g. lastChangelogVersion). */ -}}
+{{- $settings := dict -}}
+{{- if .chezmoi.stdin -}}
+{{-   $settings = fromJson .chezmoi.stdin -}}
+{{- end -}}
+{{- /* Silence the "Anthropic subscription may use paid extra usage" warning. */ -}}
+{{- $settings = setValueAtPath "warnings.anthropicExtraUsage" false $settings -}}
+{{- toPrettyJson $settings -}}
