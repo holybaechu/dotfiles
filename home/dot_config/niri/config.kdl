@@ -60,6 +60,12 @@ spawn-sh-at-startup "VICINAE_OVERRIDES=\"$HOME/.config/vicinae/chezmoi.json\" ex
 // spawn-at-startup "<bar>"
 
 prefer-no-csd
+
+// Don't pop up the "Important Hotkeys" overlay on launch (Mod+Shift+/ still shows it).
+hotkey-overlay {
+    skip-at-startup
+}
+
 screenshot-path "~/Pictures/Screenshots/%Y-%m-%d_%H-%M-%S.png"
 
 window-rule {
