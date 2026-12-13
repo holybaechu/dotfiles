@@ -5,6 +5,7 @@ pacman = [
   "ghostty",
   "xdg-terminal-exec",
   "xdg-utils",
+  "less",
   "neovim",
   "otf-monaspace",
   "noto-fonts-cjk",
