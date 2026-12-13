@@ -51,6 +51,9 @@ environment {
 }
 
 spawn-at-startup "fcitx5" "-d" "--replace"
+// Launcher daemon. The overrides file is chezmoi-managed and wins over
+// whatever the Vicinae settings UI writes to settings.json.
+spawn-sh-at-startup "VICINAE_OVERRIDES=\"$HOME/.config/vicinae/chezmoi.json\" exec vicinae server"
 // TODO: bar
 // spawn-at-startup "<bar>"
 
@@ -67,7 +70,7 @@ binds {
 
     // --- Apps -----------------------------------------------------------
     Mod+Return hotkey-overlay-title="Terminal" { spawn "ghostty"; }
-    Mod+Space  hotkey-overlay-title="Launcher" { spawn "fuzzel"; }
+    Mod+Space  hotkey-overlay-title="Launcher" { spawn "vicinae" "toggle"; }
     // TODO: lock
     // Mod+Escape hotkey-overlay-title="Lock"     { spawn "<locker>"; }
 

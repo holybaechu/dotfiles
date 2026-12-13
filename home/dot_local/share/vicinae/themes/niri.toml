@@ -1,0 +1,19 @@
+# Accent matches niri's focus ring (#7fc8ff); border matches its inactive ring.
+# Everything not set here is derived from these or inherited from vicinae-dark.
+
+[meta]
+name = "Niri"
+description = "Neutral dark with niri's blue accent"
+variant = "dark"
+inherits = "vicinae-dark"
+
+[colors.core]
+accent = "#7fc8ff"
+accent_foreground = "#1e1e1e"
+background = "#1e1e1e"
+foreground = "#d0d0d0"
+secondary_background = "#262626"
+border = "#505050"
+
+[colors.input]
+border_focus = "#7fc8ff"

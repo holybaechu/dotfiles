@@ -4,7 +4,6 @@ pacman = [
   "xwayland-satellite",
   "ghostty",
   "xdg-terminal-exec",
-  "fuzzel",
   "otf-monaspace",
   "noto-fonts-cjk",
   "fcitx5",
@@ -13,4 +12,6 @@ pacman = [
   "fcitx5-qt",
   "fcitx5-configtool",
 ]
-aur = []
+aur = [
+  "vicinae-bin",
+]

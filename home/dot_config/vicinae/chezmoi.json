@@ -1,0 +1,11 @@
+{
+  "telemetry": { "system_info": false },
+  "updates": { "show_notice": false },
+  "tray": { "enabled": false },
+  "consider_preedit": true,
+  "theme": {
+    "light": { "name": "niri" },
+    "dark": { "name": "niri" }
+  },
+  "launcher_window": { "rounding": 8 }
+}
