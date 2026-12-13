@@ -1,3 +1,0 @@
-# Machine-local Git overrides; chezmoi creates this file only when missing.
-# Shared defaults and the 1Password public signing key are in ~/.config/git/config.
-# Private keys remain in 1Password, outside this repository.
