@@ -43,6 +43,8 @@ layout {
 
 environment {
     TERMINAL "ghostty"
+    EDITOR "nvim"
+    VISUAL "nvim"
 
     // fcitx5 (Korean input). GTK uses text-input-v3 natively, so
     // GTK_IM_MODULE is intentionally left unset.
