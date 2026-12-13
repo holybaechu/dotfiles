@@ -1,3 +1,7 @@
 # Follows the desktop's light/dark preference
 # (gsettings org.gnome.desktop.interface color-scheme).
 theme = light:Modus Operandi,dark:Modus Vivendi
+
+# Ghostty binds Ctrl+Enter to fullscreen by default; pass it through to
+# the programs running in the terminal instead.
+keybind = ctrl+enter=unbind
