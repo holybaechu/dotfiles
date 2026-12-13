@@ -18,7 +18,7 @@ pacman = [
   "playerctl",
   "fuse2",
   "greetd",
-  "greetd-tuigreet",
+  "greetd-regreet",
 ]
 aur = [
   "vicinae-bin",
