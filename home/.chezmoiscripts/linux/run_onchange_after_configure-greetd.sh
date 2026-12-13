@@ -1,4 +1,3 @@
-{{ if eq .chezmoi.os "linux" -}}
 #!/bin/bash
 set -euo pipefail
 
@@ -121,4 +120,3 @@ label.dim-label,
 CSS
 
 sudo systemctl enable greetd.service
-{{ end -}}

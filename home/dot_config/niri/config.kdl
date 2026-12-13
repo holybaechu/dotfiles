@@ -27,7 +27,7 @@ input {
     touchpad {
         tap
         natural-scroll
-        // 0.1x speed; the default is far too fast.
+        // The default is far too fast.
         scroll-factor 0.1
     }
 }
@@ -73,7 +73,6 @@ spawn-at-startup "swayosd-server"
 // whatever the Vicinae settings UI writes to settings.json.
 spawn-sh-at-startup "VICINAE_OVERRIDES=\"$HOME/.config/vicinae/chezmoi.json\" exec vicinae server"
 // TODO: bar
-// spawn-at-startup "<bar>"
 
 prefer-no-csd
 
@@ -96,8 +95,7 @@ binds {
     Mod+Return hotkey-overlay-title="Terminal" { spawn "ghostty"; }
     Mod+B      hotkey-overlay-title="Browser"  { spawn "ardia"; }
     Mod+Space  hotkey-overlay-title="Launcher" { spawn "vicinae" "toggle"; }
-    // TODO: lock
-    // Mod+Escape hotkey-overlay-title="Lock"     { spawn "<locker>"; }
+    // TODO: lock on Mod+Escape
 
     // --- Focus / move (H J K L) -----------------------------------------
     // J/K fall through to the next workspace at the top/bottom of a column.

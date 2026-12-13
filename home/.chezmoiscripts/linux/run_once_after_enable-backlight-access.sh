@@ -1,4 +1,3 @@
-{{ if eq .chezmoi.os "linux" -}}
 #!/bin/bash
 set -euo pipefail
 
@@ -8,4 +7,3 @@ set -euo pipefail
 # installed. The group takes effect at the next login.
 sudo usermod -aG video "$USER"
 sudo udevadm trigger --action=add --subsystem-match=backlight
-{{ end -}}

@@ -1,4 +1,3 @@
-{{ if eq .chezmoi.os "linux" -}}
 #!/bin/bash
 set -euo pipefail
 
@@ -7,12 +6,12 @@ set -euo pipefail
 # the launcher entry once it is there.
 appimage="$HOME/Applications/Cider.AppImage"
 icon="$HOME/.local/share/icons/cider.png"
+src=usr/share/icons/hicolor/1024x1024/apps/Cider.png
 [[ -f "$appimage" && ! -f "$icon" ]] || exit 0
 
 chmod +x "$appimage"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-(cd "$tmp" && "$appimage" --appimage-extract usr/share/icons/hicolor/1024x1024/apps/Cider.png >/dev/null)
+(cd "$tmp" && "$appimage" --appimage-extract "$src" >/dev/null)
 mkdir -p "$(dirname "$icon")"
-cp "$tmp/squashfs-root/usr/share/icons/hicolor/1024x1024/apps/Cider.png" "$icon"
-{{ end -}}
+cp "$tmp/squashfs-root/$src" "$icon"
