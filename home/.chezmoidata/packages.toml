@@ -16,6 +16,7 @@ pacman = [
   "fcitx5-configtool",
   "swayosd",
   "playerctl",
+  "fuse2",
 ]
 aur = [
   "vicinae-bin",

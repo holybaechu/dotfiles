@@ -1,0 +1,2 @@
+# Downloaded app binaries are installed by hand, never tracked.
+Applications/*.AppImage
