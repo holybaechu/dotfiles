@@ -1,8 +1,6 @@
 {
   "dark": {
     "panel": "#000000",
-    "surface": "#1e1e1e",
-    "ink": "#ffffff",
     "textPrimary": "#ffffff",
     "textTab": "#ffffff",
     "textSecondary": "#989898",
@@ -11,7 +9,6 @@
     "accent": "#2fafff",
     "formAccent": "#2fafff",
     "onPrimary": "#000000",
-    "border": "#646464",
     "divider": "#303030",
     "panelBorder": "#303030",
     "grain": 0,
@@ -31,12 +28,13 @@
     "tooltipText": "#ffffff",
     "destructive": "#ff5f59",
     "warning": "#d0bc00",
-    "success": "#44bc44"
+    "success": "#44bc44",
+    "field": "#1e1e1e",
+    "fieldBorder": "#646464",
+    "controlBorder": "#646464"
   },
   "light": {
     "panel": "#f2f2f2",
-    "surface": "#ffffff",
-    "ink": "#000000",
     "textPrimary": "#000000",
     "textTab": "#000000",
     "textSecondary": "#595959",
@@ -45,7 +43,6 @@
     "accent": "#0031a9",
     "formAccent": "#0031a9",
     "onPrimary": "#ffffff",
-    "border": "#9f9f9f",
     "divider": "#e0e0e0",
     "panelBorder": "#e0e0e0",
     "grain": 0,
@@ -65,6 +62,9 @@
     "tooltipText": "#000000",
     "destructive": "#a60000",
     "warning": "#6f5500",
-    "success": "#006800"
+    "success": "#006800",
+    "field": "#ffffff",
+    "fieldBorder": "#9f9f9f",
+    "controlBorder": "#9f9f9f"
   }
 }
