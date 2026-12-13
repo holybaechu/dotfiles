@@ -1,0 +1,20 @@
+{{ if eq .chezmoi.os "linux" -}}
+#!/bin/bash
+set -euo pipefail
+
+# Log in through greetd with the tuigreet text greeter, which starts
+# niri-session. niri-session loads the login shell environment, so
+# ~/.config/locale.conf still applies. Only enabled, not started:
+# starting it now would take over tty1 from the running session.
+# Re-runs whenever this file changes.
+sudo tee /etc/greetd/config.toml >/dev/null <<'TOML'
+[terminal]
+vt = 1
+
+[default_session]
+command = "tuigreet --time --remember --remember-session --asterisks --cmd niri-session"
+user = "greeter"
+TOML
+
+sudo systemctl enable greetd.service
+{{ end -}}

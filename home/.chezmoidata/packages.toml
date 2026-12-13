@@ -17,6 +17,8 @@ pacman = [
   "swayosd",
   "playerctl",
   "fuse2",
+  "greetd",
+  "greetd-tuigreet",
 ]
 aur = [
   "vicinae-bin",
