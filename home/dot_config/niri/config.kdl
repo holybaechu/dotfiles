@@ -7,6 +7,14 @@
 //   Super+Ctrl+Shift   move to monitor
 // Directions are always H J K L.
 
+// Laptop panel: 16" 2880x1800 (212 PPI). niri's automatic 1.5 is too small;
+// 1.75 makes it act like 1645x1028. Matched by model so other
+// machines' eDP-1 keep their own scale. The double space before
+// "Unknown" is how niri reports this panel; one space does not match.
+output "Samsung Display Corp. ATNA60HR05-0  Unknown" {
+    scale 1.75
+}
+
 input {
     keyboard {
         xkb {
