@@ -94,9 +94,7 @@ binds {
 
     // --- Apps -----------------------------------------------------------
     Mod+Return hotkey-overlay-title="Terminal" { spawn "ghostty"; }
-    // Chromium needs these flags to take fcitx5 (Korean) input on Wayland;
-    // keep in sync with ~/.local/share/applications/ardia.desktop.
-    Mod+B      hotkey-overlay-title="Browser"  { spawn "ardia" "--enable-wayland-ime" "--wayland-text-input-version=3"; }
+    Mod+B      hotkey-overlay-title="Browser"  { spawn "ardia"; }
     Mod+Space  hotkey-overlay-title="Launcher" { spawn "vicinae" "toggle"; }
     // TODO: lock
     // Mod+Escape hotkey-overlay-title="Lock"     { spawn "<locker>"; }
