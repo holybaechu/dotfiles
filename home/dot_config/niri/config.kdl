@@ -51,9 +51,14 @@ environment {
     // GTK_IM_MODULE is intentionally left unset.
     XMODIFIERS "@im=fcitx"
     QT_IM_MODULES "wayland;fcitx"
+    // Qt reads light/dark from the portal only through this platform
+    // theme; without it Vicinae falls back to its dark theme.
+    QT_QPA_PLATFORMTHEME "xdgdesktopportal"
 }
 
 spawn-at-startup "fcitx5" "-d" "--replace"
+// On-screen overlay for volume and brightness keys.
+spawn-at-startup "swayosd-server"
 // Launcher daemon. The overrides file is chezmoi-managed and wins over
 // whatever the Vicinae settings UI writes to settings.json.
 spawn-sh-at-startup "VICINAE_OVERRIDES=\"$HOME/.config/vicinae/chezmoi.json\" exec vicinae server"
@@ -170,13 +175,14 @@ binds {
     Alt+Print  { screenshot-window; }
 
     // --- Media keys -----------------------------------------------------
-    XF86AudioRaiseVolume  allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05+ -l 1.0"; }
-    XF86AudioLowerVolume  allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05-"; }
-    XF86AudioMute         allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
-    XF86AudioMicMute      allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
+    // swayosd-client changes the level and shows the on-screen overlay.
+    XF86AudioRaiseVolume  allow-when-locked=true { spawn "swayosd-client" "--output-volume" "raise" "--max-volume" "100"; }
+    XF86AudioLowerVolume  allow-when-locked=true { spawn "swayosd-client" "--output-volume" "lower"; }
+    XF86AudioMute         allow-when-locked=true { spawn "swayosd-client" "--output-volume" "mute-toggle"; }
+    XF86AudioMicMute      allow-when-locked=true { spawn "swayosd-client" "--input-volume" "mute-toggle"; }
     XF86AudioPlay         allow-when-locked=true { spawn-sh "playerctl play-pause"; }
     XF86AudioPrev         allow-when-locked=true { spawn-sh "playerctl previous"; }
     XF86AudioNext         allow-when-locked=true { spawn-sh "playerctl next"; }
-    XF86MonBrightnessUp   allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "+5%"; }
-    XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "5%-"; }
+    XF86MonBrightnessUp   allow-when-locked=true { spawn "swayosd-client" "--brightness" "raise"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "swayosd-client" "--brightness" "lower"; }
 }
