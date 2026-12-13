@@ -16,6 +16,7 @@ pacman = [
   "fcitx5-configtool",
   "swayosd",
   "playerctl",
+  "wl-clipboard",
   "fuse2",
   "mise",
   "greetd",
