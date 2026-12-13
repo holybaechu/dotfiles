@@ -1,8 +1,0 @@
-{{ if eq .chezmoi.os "linux" -}}
-#!/bin/bash
-# Open text files in Neovim. Most text/* types (code, config, markdown)
-# are subtypes of text/plain and fall back to its default.
-set -euo pipefail
-
-xdg-mime default org.neovim.nvim.desktop text/plain
-{{ end -}}

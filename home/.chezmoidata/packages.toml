@@ -16,4 +16,5 @@ pacman = [
 ]
 aur = [
   "vicinae-bin",
+  "ardia-nightly-bin",
 ]

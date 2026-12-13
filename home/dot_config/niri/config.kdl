@@ -72,6 +72,7 @@ binds {
 
     // --- Apps -----------------------------------------------------------
     Mod+Return hotkey-overlay-title="Terminal" { spawn "ghostty"; }
+    Mod+B      hotkey-overlay-title="Browser"  { spawn "ardia"; }
     Mod+Space  hotkey-overlay-title="Launcher" { spawn "vicinae" "toggle"; }
     // TODO: lock
     // Mod+Escape hotkey-overlay-title="Lock"     { spawn "<locker>"; }
