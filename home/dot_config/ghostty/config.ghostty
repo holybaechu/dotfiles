@@ -1,0 +1,3 @@
+# Follows the desktop's light/dark preference
+# (gsettings org.gnome.desktop.interface color-scheme).
+theme = light:Modus Operandi,dark:Modus Vivendi

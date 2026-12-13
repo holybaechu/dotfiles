@@ -4,8 +4,8 @@
   "tray": { "enabled": false },
   "consider_preedit": true,
   "theme": {
-    "light": { "name": "niri" },
-    "dark": { "name": "niri" }
+    "light": { "name": "modus-operandi" },
+    "dark": { "name": "modus-vivendi" }
   },
   "launcher_window": { "rounding": 8 }
 }
