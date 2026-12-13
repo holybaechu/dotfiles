@@ -17,6 +17,7 @@ pacman = [
   "swayosd",
   "playerctl",
   "fuse2",
+  "mise",
   "greetd",
   "greetd-regreet",
 ]
