@@ -6,4 +6,11 @@
 {{- end -}}
 {{- /* Silence the "Anthropic subscription may use paid extra usage" warning. */ -}}
 {{- $settings = setValueAtPath "warnings.anthropicExtraUsage" false $settings -}}
+{{- /* Use bun (from mise) for package installs; there is no system npm. */ -}}
+{{- $settings = set $settings "npmCommand" (list "bun") -}}
+{{- $packages := dig "packages" list $settings -}}
+{{- $pstack := "git:github.com/michael-denyer/pstack-claude" -}}
+{{- if not (has $pstack $packages) -}}
+{{-   $settings = set $settings "packages" (append $packages $pstack) -}}
+{{- end -}}
 {{- toPrettyJson $settings -}}
