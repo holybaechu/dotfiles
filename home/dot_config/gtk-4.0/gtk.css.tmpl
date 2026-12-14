@@ -1,0 +1,25 @@
+/* The Modus palette as CSS variables (--modus-<name>) for the GTK4
+   stylesheets of swaync and swayosd. GTK applies prefers-color-scheme
+   only to the theme and to this file. An app's own stylesheet always
+   gets the light block, because neither swaync 0.12.7 nor swayosd 0.3.2
+   passes the setting on. So the light/dark switch lives here and those
+   stylesheets refer to the variables. Colors come from
+   .chezmoidata/modus.toml. */
+
+:root {
+{{- template "vars" dict "colors" .modus.operandi "pad" "  " }}
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+{{- template "vars" dict "colors" .modus.vivendi "pad" "    " }}
+  }
+}
+{{- define "vars" }}
+{{- range $name, $hex := .colors }}
+{{ $.pad }}--modus-{{ $name }}: {{ $hex }};
+{{- end }}
+{{- /* For stylesheets that add their own alpha, as swaync does. */}}
+{{- $dim := index .colors "bg-dim" }}
+{{ .pad }}--modus-bg-dim-rgb: {{ int (print "0x" (substr 1 3 $dim)) }}, {{ int (print "0x" (substr 3 5 $dim)) }}, {{ int (print "0x" (substr 5 7 $dim)) }};
+{{- end }}
