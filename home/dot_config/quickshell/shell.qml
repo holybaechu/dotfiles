@@ -15,6 +15,8 @@ ShellRoot {
         Background {}
     }
 
+    Polkit {}
+
     IpcHandler {
         target: "bar"
 

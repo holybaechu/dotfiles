@@ -3,6 +3,8 @@ set -euo pipefail
 
 # System policies, because the profile folder has a random name that
 # chezmoi can't target. Firefox installs the extensions from AMO on next start.
+# Tridactyl's internal UUID is pinned so the start page URL is the same
+# on every machine; Firefox picks it up only before it assigns one itself.
 sudo install -d /etc/firefox/policies
 sudo tee /etc/firefox/policies/policies.json >/dev/null <<'JSON'
 {
@@ -31,6 +33,9 @@ sudo tee /etc/firefox/policies/policies.json >/dev/null <<'JSON'
       }
     },
     "Preferences": {
+      "browser.startup.homepage": { "Value": "moz-extension://5a8c2a8b-03fd-4b74-a2e2-b4f2bd22d223/static/newtab.html", "Status": "default" },
+      "browser.startup.page": { "Value": 1, "Status": "default" },
+      "extensions.webextensions.uuids": { "Value": "{\"tridactyl.vim@cmcaine.co.uk\":\"5a8c2a8b-03fd-4b74-a2e2-b4f2bd22d223\"}", "Status": "default" },
       "browser.newtabpage.activity-stream.showSponsored": { "Value": false, "Status": "default" },
       "browser.newtabpage.activity-stream.showSponsoredTopSites": { "Value": false, "Status": "default" },
       "toolkit.legacyUserProfileCustomizations.stylesheets": { "Value": true, "Status": "default" },
