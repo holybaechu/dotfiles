@@ -1,5 +1,4 @@
 [tools]
 bun = "latest"
-claude = "latest"
 gh = "latest"
 pi = "latest"
