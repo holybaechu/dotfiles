@@ -68,4 +68,5 @@ aur = [
   "vicinae-bin",
   # Lets Tridactyl open nvim, run shell commands and read tridactylrc.
   "firefox-tridactyl-native-bin",
+  "1password",
 ]
