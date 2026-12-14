@@ -1,0 +1,30 @@
+/* Modus Operandi / Vivendi over swayosd's stock stylesheet. swayosd
+   always loads /etc/xdg/swayosd/style.css first and this file on top,
+   so only the overrides live here. The --modus-* variables come from
+   ~/.config/gtk-4.0/gtk.css, the one stylesheet where GTK follows the
+   light/dark setting. */
+
+/* Opaque with a border and 8px corners, like swaync's notifications,
+   instead of the stock translucent pill. */
+window#osd {
+  border-radius: 8px;
+  border: 1px solid var(--modus-border);
+  background: var(--modus-bg-main);
+  font-family: "Monaspace Neon";
+}
+
+window#osd image,
+window#osd label {
+  color: var(--modus-fg-main);
+}
+
+window#osd trough,
+window#osd segment {
+  background: var(--modus-bg-active);
+}
+
+/* The level in the accent, as the bar marks the focused workspace. */
+window#osd progress,
+window#osd segment.active {
+  background: var(--modus-blue);
+}
