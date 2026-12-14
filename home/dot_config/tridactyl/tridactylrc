@@ -3,18 +3,6 @@ sanitise tridactyllocal tridactylsync
 
 colourscheme dark
 
-" Firefox now keeps profiles in ~/.config/mozilla, where Tridactyl doesn't
-" look, so guiset can't find userChrome.css. Absent until Firefox has made
-" its profile; run chezmoi apply again after the first launch.
-{{- with glob (joinPath .chezmoi.homeDir ".config/mozilla/firefox/*.default-release") }}
-set profiledir {{ first . }}
-{{- end }}
-
-" Toolbar shows on Ctrl+L, so the domain and padlock are a key away.
-" Tabs: b to search them, gt/gT to cycle. Takes effect after a restart.
-guiset_quiet navbar autohide
-guiset_quiet tabs autohide
-
 " Pages can't grab focus into a text box on load; keys keep working.
 set allowautofocus false
 
