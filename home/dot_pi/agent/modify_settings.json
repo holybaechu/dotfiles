@@ -15,4 +15,9 @@
 {{-   end -}}
 {{- end -}}
 {{- $settings = set $settings "packages" $packages -}}
-{{- toPrettyJson $settings -}}
+{{- /* Re-encoding sorts the keys, while pi keeps its own order. Keep pi's file as is when nothing changed, so it never shows a diff. */ -}}
+{{- if and .chezmoi.stdin (eq (toJson $settings) (toJson (fromJson .chezmoi.stdin))) -}}
+{{-   .chezmoi.stdin -}}
+{{- else -}}
+{{-   toPrettyJson $settings -}}
+{{- end -}}
