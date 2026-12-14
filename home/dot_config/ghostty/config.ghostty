@@ -2,6 +2,20 @@
 # (gsettings org.gnome.desktop.interface color-scheme).
 theme = light:Modus Operandi,dark:Modus Vivendi
 
+# Same face as the Quickshell bar. Korean falls back to Noto Sans CJK.
+font-family = Monaspace Neon
+
+# Room for niri's rounded corners, which clip the window edge.
+window-padding-x = 8
+window-padding-y = 6
+window-padding-balance = true
+window-padding-color = extend
+
+mouse-hide-while-typing = true
+shell-integration-features = sudo
+# Don't flash the cell size over the terminal on every niri resize.
+resize-overlay = never
+
 # Ghostty binds Ctrl+Enter to fullscreen by default; pass it through to
 # the programs running in the terminal instead.
 keybind = ctrl+enter=unbind
