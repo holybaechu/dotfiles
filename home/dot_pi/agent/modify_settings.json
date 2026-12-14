@@ -9,7 +9,7 @@
 {{- /* Use bun (from mise) for package installs; there is no system npm. */ -}}
 {{- $settings = set $settings "npmCommand" (list "bun") -}}
 {{- $packages := dig "packages" list $settings -}}
-{{- range $pkg := list "git:github.com/michael-denyer/pstack-claude" "git:github.com/holybaechu/pi-shellmode" -}}
+{{- range $pkg := list "git:github.com/michael-denyer/pstack-claude" "git:github.com/holybaechu/pi-shellmode" "npm:pi-goal-x" -}}
 {{-   if not (has $pkg $packages) -}}
 {{-     $packages = append $packages $pkg -}}
 {{-   end -}}
