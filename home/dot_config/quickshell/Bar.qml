@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
+import Quickshell.Bluetooth
 import Quickshell.Networking
 import Quickshell.Services.Pipewire
 import Quickshell.Services.SystemTray
@@ -176,6 +177,17 @@ PanelWindow {
             value: network?.name ?? ""
             valueColor: network || wired ? Theme.color.fg : Theme.color.red
             onClicked: Quickshell.execDetached(["ghostty", "-e", "nmtui"])
+        }
+
+        Stat {
+            readonly property var adapter: Bluetooth.defaultAdapter
+            readonly property var device: Bluetooth.devices.values.find(d => d.connected) ?? null
+
+            visible: adapter !== null
+            // bluetooth_off, bluetooth_connect, bluetooth
+            icon: !adapter?.enabled ? "\u{f00b2}" : device ? "\u{f00b1}" : "\u{f00af}"
+            value: device?.name ?? ""
+            onClicked: Quickshell.execDetached(["ghostty", "-e", "bluetui"])
         }
 
         Stat {
