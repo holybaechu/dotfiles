@@ -13,3 +13,8 @@ set searchurls.gh https://github.com/search?q=%s&type=code
 set searchurls.mdn https://developer.mozilla.org/en-US/search?q=%s
 set searchurls.aw https://wiki.archlinux.org/index.php?search=%s
 set searchurls.aur https://aur.archlinux.org/packages?K=%s
+
+" Hints: outline hintable elements, but don't tint them.
+set hintstyles.bg none
+set hintstyles.fg none
+set hintstyles.outline all
