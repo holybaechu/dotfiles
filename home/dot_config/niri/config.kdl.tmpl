@@ -115,6 +115,8 @@ binds {
     // --- Apps -----------------------------------------------------------
     Mod+Return hotkey-overlay-title="Terminal" { spawn "ghostty"; }
     Mod+B      hotkey-overlay-title="Browser"  { spawn "ardia"; }
+    // Alt: Shift already means "move" in this scheme.
+    Mod+Alt+B  hotkey-overlay-title="Bluetooth" { spawn "ghostty" "-e" "bluetui"; }
     Mod+Space  hotkey-overlay-title="Launcher" { spawn "vicinae" "toggle"; }
     Mod+N       hotkey-overlay-title="Notifications"        { spawn "swaync-client" "--toggle-panel"; }
     Mod+Shift+N hotkey-overlay-title="Toggle Do Not Disturb" { spawn "swaync-client" "--toggle-dnd"; }
