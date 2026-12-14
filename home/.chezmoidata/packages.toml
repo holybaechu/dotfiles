@@ -21,6 +21,8 @@ pacman = [
   "mise",
   "greetd",
   "greetd-regreet",
+  "networkmanager",
+  "iwd",
 ]
 aur = [
   "vicinae-bin",
