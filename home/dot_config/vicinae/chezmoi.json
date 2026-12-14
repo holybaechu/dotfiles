@@ -7,5 +7,6 @@
     "light": { "name": "modus-operandi" },
     "dark": { "name": "modus-vivendi" }
   },
-  "launcher_window": { "rounding": 8 }
+  "launcher_window": { "rounding": 8 },
+  "font": { "normal": { "family": "Monaspace Neon" } }
 }
