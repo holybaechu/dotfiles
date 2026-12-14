@@ -16,6 +16,13 @@ for root in "$HOME/.config/mozilla/firefox" "$HOME/.mozilla/firefox"; do
   border: none !important;
 }
 
+/* The address bar isn't clipped by the toolbox, so collapse it as well. */
+:root:not([customizing]) #navigator-toolbox:not(:focus-within) :is(#nav-bar, #urlbar) {
+  max-height: 0 !important;
+  min-height: 0 !important;
+  opacity: 0 !important;
+}
+
 #navigator-toolbox::after {
   display: none !important;
 }
