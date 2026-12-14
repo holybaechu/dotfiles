@@ -1,0 +1,16 @@
+[user]
+	email = holybaechu@gmail.com
+	name = holybaechu
+# gh comes from mise, and its install path changes on every upgrade.
+# The empty helper clears any system-wide helper before adding gh.
+[credential "https://github.com"]
+	helper =
+	helper = !mise exec gh -- gh auth git-credential
+[credential "https://gist.github.com"]
+	helper =
+	helper = !mise exec gh -- gh auth git-credential
+[filter "lfs"]
+	process = git-lfs filter-process
+	required = true
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
