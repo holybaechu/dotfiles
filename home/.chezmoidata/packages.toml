@@ -31,6 +31,7 @@ pacman = [
   "iwd",
   "git",
   "git-lfs",
+  "openssh",
   "btop",
   "fzf",
   "zoxide",
