@@ -1,6 +1,9 @@
 [user]
 	email = holybaechu@gmail.com
 	name = holybaechu
+	# Public half of the 1Password "GitHub" key; the private half never
+	# leaves 1Password, which signs through op-ssh-sign.
+	signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIElBovQr2C2OsG3vfo9PGGDa35luN1yUWunc656P0SVu
 # gh comes from mise, and its install path changes on every upgrade.
 # The empty helper clears any system-wide helper before adding gh.
 [credential "https://github.com"]
@@ -49,6 +52,15 @@
 	sort = -committerdate
 [commit]
 	verbose = true
+	gpgsign = true
+[tag]
+	gpgsign = true
+[gpg]
+	format = ssh
+[gpg "ssh"]
+	program = /opt/1Password/op-ssh-sign
+	# Lets git log --show-signature verify your own signatures.
+	allowedSignersFile = ~/.config/git/allowed_signers
 [help]
 	autocorrect = prompt
 [alias]
