@@ -3,6 +3,11 @@ sanitise tridactyllocal tridactylsync
 
 colourscheme dark
 
+" Toolbar shows on Ctrl+L, so the domain and padlock are a key away.
+" Tabs: b to search them, gt/gT to cycle. Takes effect after a restart.
+guiset_quiet navbar autohide
+guiset_quiet tabs autohide
+
 " Pages can't grab focus into a text box on load; keys keep working.
 set allowautofocus false
 
