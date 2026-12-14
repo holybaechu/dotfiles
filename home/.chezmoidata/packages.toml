@@ -52,6 +52,7 @@ pacman = [
   "libpulse",
   "bluez",
   "bluez-utils",
+  "bluetui",
   "cups",
   "cups-pk-helper",
   "system-config-printer",
