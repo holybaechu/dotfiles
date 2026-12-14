@@ -32,8 +32,14 @@ input {
     }
 }
 
+cursor {
+    hide-when-typing
+}
+
 layout {
-    gaps 16
+    // Tight gaps leave more room for code; the shadow and rounded
+    // corners below keep windows visually separate.
+    gaps 8
     center-focused-column "never"
     preset-column-widths {
         proportion 0.33333
@@ -41,8 +47,11 @@ layout {
         proportion 0.66667
     }
     default-column-width { proportion 0.5; }
+    // Quickshell draws the backdrop (Background.qml) so it follows the
+    // light/dark setting, which niri's own background-color cannot.
+    background-color "transparent"
     focus-ring {
-        width 4
+        width 2
         // Modus Vivendi blue / border
         active-color "#2fafff"
         inactive-color "#646464"
@@ -50,6 +59,19 @@ layout {
     border {
         off
     }
+    shadow {
+        on
+        softness 20
+        spread 0
+        offset x=0 y=4
+        color "#00000040"
+    }
+}
+
+// Rounded corners matching the 8px radius of Vicinae and swaync.
+window-rule {
+    geometry-corner-radius 8
+    clip-to-geometry true
 }
 
 environment {
@@ -72,7 +94,10 @@ spawn-at-startup "swayosd-server"
 // Launcher daemon. The overrides file is chezmoi-managed and wins over
 // whatever the Vicinae settings UI writes to settings.json.
 spawn-sh-at-startup "VICINAE_OVERRIDES=\"$HOME/.config/vicinae/chezmoi.json\" exec vicinae server"
-// TODO: bar
+// No spawn for swaync: D-Bus starts it on the first notification or
+// swaync-client call.
+// The bar (Quickshell) runs as the quickshell.service systemd user unit
+// so it restarts on a crash; see ~/.config/systemd/user.
 
 prefer-no-csd
 
@@ -90,6 +115,8 @@ binds {
     Mod+Return hotkey-overlay-title="Terminal" { spawn "ghostty"; }
     Mod+B      hotkey-overlay-title="Browser"  { spawn "ardia"; }
     Mod+Space  hotkey-overlay-title="Launcher" { spawn "vicinae" "toggle"; }
+    Mod+N       hotkey-overlay-title="Notifications"        { spawn "swaync-client" "--toggle-panel"; }
+    Mod+Shift+N hotkey-overlay-title="Toggle Do Not Disturb" { spawn "swaync-client" "--toggle-dnd"; }
     // TODO: lock on Mod+Escape
 
     // --- Focus / move (H J K L) -----------------------------------------

@@ -1,0 +1,13 @@
+[Unit]
+Description=Quickshell desktop shell
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/qs
+Environment=QT_QPA_PLATFORMTHEME=xdgdesktopportal
+Environment=QS_ICON_THEME=Adwaita
+Restart=on-failure
+
+[Install]
+WantedBy=graphical-session.target

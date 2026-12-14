@@ -1,0 +1,37 @@
+/* Modus Operandi / Vivendi over swaync's stock stylesheet. A user
+   style.css replaces the stock one, so import it and override only the
+   colors. GTK picks the block from the desktop color-scheme setting. */
+@import url("file:///etc/xdg/swaync/style.css");
+
+:root {
+  --cc-bg: #ffffff;
+  --noti-bg: 242, 242, 242;
+  --noti-bg-alpha: 1;
+  --noti-bg-darker: #e0e0e0;
+  --noti-bg-hover: #e0e0e0;
+  --noti-bg-focus: #c4c4c4;
+  --noti-close-bg: #e0e0e0;
+  --noti-close-bg-hover: #c4c4c4;
+  --noti-border-color: #9f9f9f;
+  --text-color: #000000;
+  --text-color-disabled: #595959;
+  --bg-selected: #0031a9;
+  --border-radius: 8px;
+  --notification-shadow: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --cc-bg: #000000;
+    --noti-bg: 30, 30, 30;
+    --noti-bg-darker: #303030;
+    --noti-bg-hover: #303030;
+    --noti-bg-focus: #535353;
+    --noti-close-bg: #303030;
+    --noti-close-bg-hover: #535353;
+    --noti-border-color: #646464;
+    --text-color: #ffffff;
+    --text-color-disabled: #989898;
+    --bg-selected: #2fafff;
+  }
+}
