@@ -62,8 +62,10 @@ pacman = [
   "docker",
   "docker-buildx",
   "docker-compose",
+  "firefox",
 ]
 aur = [
   "vicinae-bin",
-  "ardia-nightly-bin",
+  # Lets Tridactyl open nvim, run shell commands and read tridactylrc.
+  "firefox-tridactyl-native-bin",
 ]
