@@ -108,6 +108,7 @@ clue.setup({
         { mode = "n", keys = '"' },
         { mode = "x", keys = '"' },
         { mode = "i", keys = "<C-r>" },
+        { mode = "i", keys = "<C-x>" },
         { mode = "n", keys = "<C-w>" },
     },
     clues = {
@@ -138,7 +139,10 @@ for _, lang in ipairs(ts.get_available()) do ts_available[lang] = true end
 
 local function ts_start(buf, lang)
     if not pcall(vim.treesitter.start, buf, lang) then return end
-    vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+    -- Without indent queries (qmljs, diff) the indentexpr flattens lines.
+    if vim.treesitter.query.get(lang, "indents") then
+        vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+    end
 end
 
 vim.api.nvim_create_autocmd("FileType", {
@@ -147,7 +151,10 @@ vim.api.nvim_create_autocmd("FileType", {
         if not lang then return end
         if vim.treesitter.language.add(lang) then
             ts_start(ev.buf, lang)
-        elseif ts_available[lang] then
+        elseif ts_available[lang] and vim.fn.executable("tree-sitter") == 1 then
+            -- Only try once per session, so a failed build doesn't repeat
+            -- on every buffer.
+            ts_available[lang] = nil
             ts.install(lang):await(function()
                 if vim.api.nvim_buf_is_valid(ev.buf) then ts_start(ev.buf, lang) end
             end)
@@ -211,7 +218,7 @@ map("x", ">", ">gv")
 map("n", "<Leader><Leader>", pick("files"), "Find file")
 map("n", "<Leader>f", pick("files"), "Find file")
 map("n", "<Leader>/", pick("grep_live"), "Grep")
-map("n", "<Leader>*", pick("grep", { pattern = vim.fn.expand("<cword>") }), "Grep word")
+map("n", "<Leader>*", function() MiniPick.builtin.grep({ pattern = vim.fn.expand("<cword>") }) end, "Grep word")
 map("n", "<Leader>b", pick("buffers"), "Buffers")
 map("n", "<Leader>r", pick("resume"), "Resume picker")
 map("n", "<Leader>h", pick("help"), "Help")
@@ -230,7 +237,9 @@ map("n", "<Leader>gg", function()
     vim.cmd.startinsert()
 end, "Lazygit")
 map("n", "<Leader>gh", extra("git_hunks"), "Hunks")
-map("n", "<Leader>gc", extra("git_commits", { path = "%" }), "File commits")
+map("n", "<Leader>gc", function()
+    MiniExtra.pickers.git_commits({ path = vim.api.nvim_buf_get_name(0) })
+end, "File commits")
 map("n", "<Leader>gd", function() MiniDiff.toggle_overlay(0) end, "Diff overlay")
 map("n", "<Leader>gb", "<Cmd>vertical Git blame -- %<CR>", "Blame")
 
