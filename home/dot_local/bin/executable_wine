@@ -1,0 +1,18 @@
+#!/bin/bash
+set -euo pipefail
+
+# Shadows /usr/bin/wine so every prefix follows niri's scale.
+# xwayland-satellite gives X11 clients the panel's raw pixels and winex11
+# ignores Xft.dpi, so each prefix's registry is the only place to set it.
+prefix=${WINEPREFIX:-$HOME/.wine}
+scale=$(niri msg -j focused-output 2>/dev/null | grep -o '"scale":[0-9.]*' | cut -d: -f2) || true
+
+# Always write: wineserver keeps the live registry in memory, so the
+# .reg files on disk can't tell whether the value is already set.
+if [ -n "$scale" ] && [ -d "$prefix" ]; then
+    dpi=$(awk -v s="$scale" 'BEGIN { printf "%d", 96 * s + 0.5 }')
+    /usr/bin/wine reg add 'HKCU\Control Panel\Desktop' /v LogPixels /t REG_DWORD /d "$dpi" /f >/dev/null 2>&1
+    /usr/bin/wine reg add 'HKLM\System\CurrentControlSet\Hardware Profiles\Current\Software\Fonts' /v LogPixels /t REG_DWORD /d "$dpi" /f >/dev/null 2>&1
+fi
+
+exec /usr/bin/wine "$@"

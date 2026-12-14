@@ -1,5 +1,9 @@
 set -g fish_greeting
 
+# Outside is-interactive: niri-session imports this login shell's PATH
+# into the session, so the ~/.local/bin/wine wrapper wins in launchers too.
+fish_add_path -g ~/.local/bin
+
 if status is-interactive
     alias grep='grep --color=auto'
     mise activate fish | source
