@@ -83,11 +83,6 @@ hotkey-overlay {
 
 screenshot-path "~/Pictures/Screenshots/%Y-%m-%d_%H-%M-%S.png"
 
-window-rule {
-    match app-id=r#"firefox$"# title="^Picture-in-Picture$"
-    open-floating true
-}
-
 binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
 
