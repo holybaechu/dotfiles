@@ -1,2 +1,0 @@
-# 1Password's "Start at login" writes this; 1password.service already starts it.
-.config/autostart/com.onepassword.OnePassword.desktop
