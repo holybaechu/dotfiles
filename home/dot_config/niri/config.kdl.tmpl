@@ -118,6 +118,11 @@ binds {
     Mod+Space  hotkey-overlay-title="Launcher" { spawn "vicinae" "toggle"; }
     Mod+N       hotkey-overlay-title="Notifications"        { spawn "swaync-client" "--toggle-panel"; }
     Mod+Shift+N hotkey-overlay-title="Toggle Do Not Disturb" { spawn "swaync-client" "--toggle-dnd"; }
+    // Vicinae views by deeplink; toggle=true closes the view when it is
+    // already open, so the same key dismisses it.
+    Mod+P      hotkey-overlay-title="Clipboard History" { spawn "vicinae" "vicinae://launch/clipboard/history?toggle=true"; }
+    Mod+Period hotkey-overlay-title="Emoji"             { spawn "vicinae" "vicinae://launch/core/search-emojis?toggle=true"; }
+    Mod+Slash  hotkey-overlay-title="Find Window"       { spawn "vicinae" "vicinae://launch/wm/switch-windows?toggle=true"; }
     // TODO: lock on Mod+Escape
 
     // --- Focus / move (H J K L) -----------------------------------------
@@ -131,6 +136,12 @@ binds {
     Mod+Shift+J { move-window-down-or-to-workspace-down; }
     Mod+Shift+K { move-window-up-or-to-workspace-up; }
     Mod+Shift+L { move-column-right; }
+
+    // Home/End jump to the ends of the column strip.
+    Mod+Home       { focus-column-first; }
+    Mod+End        { focus-column-last; }
+    Mod+Shift+Home { move-column-to-first; }
+    Mod+Shift+End  { move-column-to-last; }
 
     // --- Monitors -------------------------------------------------------
     Mod+Ctrl+H { focus-monitor-left; }
@@ -201,6 +212,10 @@ binds {
     Mod+Shift+P { power-off-monitors; }
     Mod+Shift+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
 
+    // Mod+S does the same without a Print key; Ctrl means the monitor,
+    // as in the monitor binds above.
+    Mod+S      { screenshot; }
+    Mod+Ctrl+S { screenshot-screen; }
     Print      { screenshot; }
     Ctrl+Print { screenshot-screen; }
     Alt+Print  { screenshot-window; }
