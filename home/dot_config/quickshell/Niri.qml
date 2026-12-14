@@ -31,6 +31,12 @@ Singleton {
         return Object.values(windows).filter(w => w.workspaceId === workspaceId);
     }
 
+    // xembedsniproxy's container windows are invisible (see the niri
+    // window rule), so they shouldn't count as windows in the bar.
+    function isHidden(w) {
+        return w.app_id === "xembedsniproxy";
+    }
+
     function toWorkspace(w) {
         return {
             id: w.id,
@@ -85,11 +91,13 @@ Singleton {
                 } : {}),
             WindowsChanged: e => {
                 const next = {};
-                for (const w of e.windows)
+                for (const w of e.windows.filter(w => !isHidden(w)))
                     next[w.id] = toWindow(w);
                 windows = next;
             },
             WindowOpenedOrChanged: e => {
+                if (isHidden(e.window))
+                    return;
                 const win = toWindow(e.window);
                 if (win.isFocused)
                     mapWindows(() => ({

@@ -72,4 +72,8 @@ aur = [
   # Lets Tridactyl open nvim, run shell commands and read tridactylrc.
   "firefox-tridactyl-native-bin",
   "1password",
+  "kakaotalk",
+  # Wine only has an XEmbed tray; this moves its icons into the
+  # StatusNotifierItem tray the Quickshell bar shows.
+  "xembedsniproxy",
 ]

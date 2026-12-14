@@ -1,0 +1,16 @@
+[Unit]
+Description=KakaoTalk (Wine)
+PartOf=graphical-session.target
+# Wine draws an XEmbed tray icon; without the proxy up first the icon is lost.
+Wants=xembedsniproxy.service
+After=graphical-session.target xembedsniproxy.service
+
+[Service]
+Environment=WINEPREFIX=%h/.local/share/kakaotalk
+# The ~/.local/bin wrapper sets the prefix DPI from niri's scale.
+# -bystartup starts hidden in the tray.
+ExecStart=%h/.local/bin/wine "C:\\Program Files (x86)\\Kakao\\KakaoTalk\\KakaoTalk.exe" -bystartup
+Restart=on-failure
+
+[Install]
+WantedBy=graphical-session.target
