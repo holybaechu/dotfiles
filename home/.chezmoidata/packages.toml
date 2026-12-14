@@ -6,6 +6,7 @@ pacman = [
   "xdg-terminal-exec",
   "xdg-utils",
   "less",
+  "fish",
   "neovim",
   "otf-monaspace",
   "noto-fonts-cjk",
