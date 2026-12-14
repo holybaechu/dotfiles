@@ -117,4 +117,18 @@ label.dim-label,
 }
 CSS
 
+# Arch's stock greetd PAM file plus pam_gnome_keyring, which unlocks the
+# login keyring with the password typed into ReGreet.
+sudo tee /etc/pam.d/greetd >/dev/null <<'PAM'
+#%PAM-1.0
+
+auth       required     pam_securetty.so
+auth       requisite    pam_nologin.so
+auth       include      system-local-login
+auth       optional     pam_gnome_keyring.so
+account    include      system-local-login
+session    include      system-local-login
+session    optional     pam_gnome_keyring.so auto_start
+PAM
+
 sudo systemctl enable greetd.service
