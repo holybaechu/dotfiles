@@ -1,0 +1,35 @@
+pragma Singleton
+
+import QtQuick
+import Quickshell
+
+Singleton {
+    readonly property bool dark: Qt.styleHints.colorScheme === Qt.ColorScheme.Dark
+
+    // Colors come from .chezmoidata/modus.toml.
+    readonly property var operandi: {{ template "palette" .modus.operandi }}
+    readonly property var vivendi: {{ template "palette" .modus.vivendi }}
+    readonly property var color: dark ? vivendi : operandi
+
+    readonly property string font: "Monaspace Neon"
+    readonly property int fontSize: 13
+    // Nerd Font Material Design glyphs (ttf-nerd-fonts-symbols-mono).
+    readonly property string iconFont: "Symbols Nerd Font Mono"
+    readonly property int iconSize: 15
+    readonly property int barHeight: 26
+    readonly property int gap: 12
+}
+{{- define "palette" -}}
+({
+            bg: "{{ index . "bg-main" }}",
+            bgDim: "{{ index . "bg-dim" }}",
+            bgActive: "{{ index . "bg-active" }}",
+            fg: "{{ index . "fg-main" }}",
+            fgDim: "{{ index . "fg-dim" }}",
+            border: "{{ index . "border" }}",
+            accent: "{{ index . "blue" }}",
+            red: "{{ index . "red" }}",
+            yellow: "{{ index . "yellow" }}",
+            green: "{{ index . "green" }}"
+        })
+{{- end }}

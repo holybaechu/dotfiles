@@ -1,0 +1,30 @@
+# Modus Operandi (light) and Vivendi (dark) colors, from Protesilaos
+# Stavrou's modus-themes.el. Keys are the official palette names so a
+# value can be checked against upstream at a glance. Only the colors the
+# desktop templates use are listed.
+
+[modus.operandi]
+bg-main = "#ffffff"
+bg-dim = "#f2f2f2"
+bg-active = "#c4c4c4"
+bg-inactive = "#e0e0e0"
+fg-main = "#000000"
+fg-dim = "#595959"
+border = "#9f9f9f"
+red = "#a60000"
+green = "#006800"
+yellow = "#6f5500"
+blue = "#0031a9"
+
+[modus.vivendi]
+bg-main = "#000000"
+bg-dim = "#1e1e1e"
+bg-active = "#535353"
+bg-inactive = "#303030"
+fg-main = "#ffffff"
+fg-dim = "#989898"
+border = "#646464"
+red = "#ff5f59"
+green = "#44bc44"
+yellow = "#d0bc00"
+blue = "#2fafff"
