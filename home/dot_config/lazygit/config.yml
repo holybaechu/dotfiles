@@ -1,0 +1,10 @@
+# Colors stay on lazygit's ANSI defaults, so Ghostty's Modus palette
+# paints them in both light and dark mode.
+gui:
+  border: rounded
+  nerdFontsVersion: "3"
+git:
+  diffRenderers:
+    # delta can't query the terminal from inside lazygit, so lazygit
+    # passes its own answer. --navigate from .gitconfig needs less.
+    - command: delta --{{colorScheme}} --paging=never --navigate=false
