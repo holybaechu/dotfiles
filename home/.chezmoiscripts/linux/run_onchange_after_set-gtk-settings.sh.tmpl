@@ -5,7 +5,6 @@ set -euo pipefail
 # niri manages windows from the keyboard.
 gsettings set org.gnome.desktop.wm.preferences button-layout ':'
 
-# Same face as Ghostty and the bar, for UI text and monospace alike.
 gsettings set org.gnome.desktop.interface font-name '{{ .font }} 11'
 gsettings set org.gnome.desktop.interface monospace-font-name '{{ .font }} 11'
 

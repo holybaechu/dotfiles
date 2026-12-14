@@ -91,7 +91,6 @@ require("mini.pick").setup({ window = { config = { border = "rounded" } } })
 vim.ui.select = MiniPick.ui_select
 require("mini.files").setup({ windows = { preview = true } })
 
--- Shows the keys that can follow a prefix, like which-key.
 local clue = require("mini.clue")
 clue.setup({
     triggers = {
@@ -247,7 +246,6 @@ map("n", "<Leader>gb", "<Cmd>vertical Git blame -- %<CR>", "Blame")
 vim.api.nvim_create_autocmd("TextYankPost", {
     callback = function() vim.hl.on_yank() end,
 })
--- Close lazygit's tab as soon as it quits.
 vim.api.nvim_create_autocmd("TermClose", {
     pattern = "term://*lazygit",
     callback = function(ev) vim.api.nvim_buf_delete(ev.buf, { force = true }) end,

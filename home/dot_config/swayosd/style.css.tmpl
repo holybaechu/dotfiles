@@ -4,8 +4,6 @@
    ~/.config/gtk-4.0/gtk.css, the one stylesheet where GTK follows the
    light/dark setting. */
 
-/* Opaque with a border and 8px corners, like swaync's notifications,
-   instead of the stock translucent pill. */
 window#osd {
   border-radius: 8px;
   border: 1px solid var(--modus-border);
@@ -23,7 +21,6 @@ window#osd segment {
   background: var(--modus-bg-active);
 }
 
-/* The level in the accent, as the bar marks the focused workspace. */
 window#osd progress,
 window#osd segment.active {
   background: var(--modus-blue);

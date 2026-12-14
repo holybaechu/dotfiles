@@ -1,12 +1,10 @@
-# Follows the desktop's light/dark preference
-# (gsettings org.gnome.desktop.interface color-scheme).
 theme = light:Modus Operandi,dark:Modus Vivendi
 # Modus Operandi maps bright white and bright black to the same gray
 # (#595959), so TUIs that draw white on dark gray (bluetui's selected
 # row) turn invisible. Raise any pair that close until it reads.
 minimum-contrast = 3
 
-# Same face as the Quickshell bar. Korean falls back to Noto Sans CJK.
+# Korean falls back to Noto Sans CJK.
 font-family = {{ .font }}
 
 # Room for niri's rounded corners, which clip the window edge.
@@ -17,7 +15,6 @@ window-padding-color = extend
 
 mouse-hide-while-typing = true
 shell-integration-features = sudo
-# Don't flash the cell size over the terminal on every niri resize.
 resize-overlay = never
 
 # Ghostty binds Ctrl+Enter to fullscreen by default; pass it through to

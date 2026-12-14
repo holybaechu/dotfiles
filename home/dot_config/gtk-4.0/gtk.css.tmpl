@@ -3,8 +3,7 @@
    only to the theme and to this file. An app's own stylesheet always
    gets the light block, because neither swaync 0.12.7 nor swayosd 0.3.2
    passes the setting on. So the light/dark switch lives here and those
-   stylesheets refer to the variables. Colors come from
-   .chezmoidata/modus.toml. */
+   stylesheets refer to the variables. */
 
 :root {
 {{- template "vars" dict "colors" .modus.operandi "pad" "  " }}

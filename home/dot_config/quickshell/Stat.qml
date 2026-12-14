@@ -16,7 +16,6 @@ MouseArea {
 
         spacing: 5
 
-        // Dim like the old text label, unless the stat is in a warning color.
         Label {
             anchors.verticalCenter: parent.verticalCenter
             text: root.icon

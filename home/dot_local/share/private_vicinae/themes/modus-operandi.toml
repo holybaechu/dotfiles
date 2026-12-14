@@ -1,6 +1,3 @@
-# Modus Operandi (light), from Protesilaos Stavrou's Modus themes.
-# Unset colors are derived from these or inherited from vicinae-light.
-
 [meta]
 name = "Modus Operandi"
 description = "Modus light: WCAG AAA contrast"

@@ -7,7 +7,6 @@ set -euo pipefail
 # starts niri-session, which loads the login shell environment, so
 # ~/.config/locale.conf still applies. Only enabled, not started:
 # starting it now would take over tty1 from the running session.
-# Re-runs whenever this file changes.
 sudo tee /etc/greetd/config.toml >/dev/null <<'TOML'
 [terminal]
 vt = 1
@@ -20,7 +19,6 @@ TOML
 # niri for the greeter only. ReGreet quits after it starts the session,
 # then niri quits so greetd can hand over the VT.
 sudo tee /etc/greetd/niri.kdl >/dev/null <<'KDL'
-// Same panel scale as ~/.config/niri/config.kdl.
 output "Samsung Display Corp. ATNA60HR05-0  Unknown" {
     scale 1.75
 }

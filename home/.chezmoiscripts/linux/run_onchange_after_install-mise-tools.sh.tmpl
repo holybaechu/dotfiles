@@ -1,8 +1,6 @@
 #!/bin/bash
 set -euo pipefail
 
-# Install the tools listed in ~/.config/mise/config.toml. mise itself
-# comes from pacman in install-packages. Re-runs whenever that config
-# changes:
+# Re-runs whenever ~/.config/mise/config.toml changes:
 # config hash: {{ include "dot_config/mise/config.toml" | sha256sum }}
 mise install --yes

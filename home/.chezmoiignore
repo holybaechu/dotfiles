@@ -1,4 +1,3 @@
-# Downloaded app binaries are installed by hand, never tracked.
 Applications/*.AppImage
 {{ if ne .chezmoi.os "linux" }}
 .chezmoiscripts/linux/**

@@ -1,6 +1,3 @@
-# Modus Vivendi (dark), from Protesilaos Stavrou's Modus themes.
-# Unset colors are derived from these or inherited from vicinae-dark.
-
 [meta]
 name = "Modus Vivendi"
 description = "Modus dark: WCAG AAA contrast"

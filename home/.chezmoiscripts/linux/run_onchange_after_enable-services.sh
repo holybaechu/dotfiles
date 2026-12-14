@@ -1,11 +1,8 @@
 #!/bin/bash
 set -euo pipefail
 
-# Services for packages in install-packages. ufw only loads rules while
-# /etc/ufw/ufw.conf has ENABLED=yes, which `ufw enable` sets; --force
-# skips its confirmation prompt. The docker group lets docker run without
-# sudo; it takes effect at the next login.
-# Re-runs whenever this file changes.
+# ufw only loads rules while /etc/ufw/ufw.conf has ENABLED=yes, which
+# `ufw enable` sets. The docker group takes effect at the next login.
 sudo systemctl enable --now \
   bluetooth.service \
   cups.service \

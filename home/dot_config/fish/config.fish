@@ -4,8 +4,6 @@ if status is-interactive
     alias grep='grep --color=auto'
     mise activate fish | source
 
-    # Abbreviations expand in place, so history and other shells see
-    # the real command.
     abbr -a g git
     abbr -a gs git status -sb
     abbr -a ga git add

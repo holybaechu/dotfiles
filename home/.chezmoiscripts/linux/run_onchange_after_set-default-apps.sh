@@ -1,7 +1,6 @@
 #!/bin/bash
 set -euo pipefail
 
-# Browser: http(s) links and HTML files.
 xdg-settings set default-web-browser ardia.desktop
 
 # Editor: most text/* types (code, config, markdown) are subtypes of

@@ -1,5 +1,3 @@
-// niri config — https://yalter.github.io/niri/Configuration:-Introduction
-//
 // Keybinding scheme: the modifier says WHAT, the key says WHERE.
 //   Super              focus
 //   Super+Shift        move
@@ -19,7 +17,6 @@ input {
     keyboard {
         xkb {
             layout "us"
-            // Right Alt sends Hangul, which toggles Korean in fcitx5.
             options "korean:ralt_hangul"
         }
         numlock
@@ -27,7 +24,6 @@ input {
     touchpad {
         tap
         natural-scroll
-        // The default is far too fast.
         scroll-factor 0.1
     }
 }
@@ -37,8 +33,6 @@ cursor {
 }
 
 layout {
-    // Tight gaps leave more room for code; the shadow and rounded
-    // corners below keep windows visually separate.
     gaps 8
     center-focused-column "never"
     preset-column-widths {
@@ -69,7 +63,6 @@ layout {
     }
 }
 
-// Rounded corners matching the 8px radius of Vicinae and swaync.
 window-rule {
     geometry-corner-radius 8
     clip-to-geometry true
@@ -90,7 +83,6 @@ environment {
 }
 
 spawn-at-startup "fcitx5" "-d" "--replace"
-// On-screen overlay for volume and brightness keys.
 spawn-at-startup "swayosd-server"
 // Launcher daemon. The overrides file is chezmoi-managed and wins over
 // whatever the Vicinae settings UI writes to settings.json.
@@ -102,7 +94,6 @@ spawn-sh-at-startup "VICINAE_OVERRIDES=\"$HOME/.config/vicinae/chezmoi.json\" ex
 
 prefer-no-csd
 
-// Don't pop up the "Important Hotkeys" overlay on launch (Mod+Shift+/ still shows it).
 hotkey-overlay {
     skip-at-startup
 }
@@ -125,10 +116,8 @@ binds {
     Mod+P      hotkey-overlay-title="Clipboard History" { spawn "vicinae" "vicinae://launch/clipboard/history?toggle=true"; }
     Mod+Period hotkey-overlay-title="Emoji"             { spawn "vicinae" "vicinae://launch/core/search-emojis?toggle=true"; }
     Mod+Slash  hotkey-overlay-title="Find Window"       { spawn "vicinae" "vicinae://launch/wm/switch-windows?toggle=true"; }
-    // TODO: lock on Mod+Escape
 
     // --- Focus / move (H J K L) -----------------------------------------
-    // J/K fall through to the next workspace at the top/bottom of a column.
     Mod+H { focus-column-left; }
     Mod+J { focus-window-or-workspace-down; }
     Mod+K { focus-window-or-workspace-up; }
@@ -139,7 +128,6 @@ binds {
     Mod+Shift+K { move-window-up-or-to-workspace-up; }
     Mod+Shift+L { move-column-right; }
 
-    // Home/End jump to the ends of the column strip.
     Mod+Home       { focus-column-first; }
     Mod+End        { focus-column-last; }
     Mod+Shift+Home { move-column-to-first; }
@@ -223,7 +211,6 @@ binds {
     Alt+Print  { screenshot-window; }
 
     // --- Media keys -----------------------------------------------------
-    // swayosd-client changes the level and shows the on-screen overlay.
     XF86AudioRaiseVolume  allow-when-locked=true { spawn "swayosd-client" "--output-volume" "raise" "--max-volume" "100"; }
     XF86AudioLowerVolume  allow-when-locked=true { spawn "swayosd-client" "--output-volume" "lower"; }
     XF86AudioMute         allow-when-locked=true { spawn "swayosd-client" "--output-volume" "mute-toggle"; }
