@@ -1,0 +1,3 @@
+# Colors from the terminal palette, so Ghostty's Modus theme paints
+# them in both light and dark mode.
+--theme=ansi
