@@ -97,7 +97,8 @@ environment {
     QT_QPA_PLATFORMTHEME "xdgdesktopportal"
 }
 
-spawn-at-startup "fcitx5" "-d" "--replace"
+// fcitx5 starts from its XDG autostart entry. Spawning it here as well
+// races that copy, and the loser can leave no working input method.
 spawn-at-startup "swayosd-server"
 // Launcher daemon. The overrides file is chezmoi-managed and wins over
 // whatever the Vicinae settings UI writes to settings.json.
