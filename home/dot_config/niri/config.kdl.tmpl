@@ -116,6 +116,8 @@ binds {
 
     // --- Apps -----------------------------------------------------------
     Mod+Return hotkey-overlay-title="Terminal" { spawn "ghostty"; }
+    // herdr is a mise shim, which niri's PATH does not include.
+    Mod+Shift+Return hotkey-overlay-title="Terminal (herdr)" { spawn "ghostty" "-e" "{{ .chezmoi.homeDir }}/.local/share/mise/shims/herdr"; }
     Mod+B      hotkey-overlay-title="Browser"  { spawn "firefox"; }
     // Alt: Shift already means "move" in this scheme.
     Mod+Alt+B  hotkey-overlay-title="Bluetooth" { spawn "ghostty" "-e" "bluetui"; }
