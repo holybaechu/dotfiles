@@ -88,10 +88,6 @@ environment {
     EDITOR "nvim"
     VISUAL "nvim"
 
-    // fcitx5 (Korean input). GTK uses text-input-v3 natively, so
-    // GTK_IM_MODULE is intentionally left unset.
-    XMODIFIERS "@im=fcitx"
-    QT_IM_MODULES "wayland;fcitx"
     // Qt reads light/dark from the portal only through this platform
     // theme; without it Vicinae falls back to its dark theme.
     QT_QPA_PLATFORMTHEME "xdgdesktopportal"
