@@ -6,12 +6,26 @@
 {{- $settings = setValueAtPath "warnings.anthropicExtraUsage" false $settings -}}
 {{- /* Use bun (from mise) for package installs; there is no system npm. */ -}}
 {{- $settings = set $settings "npmCommand" (list "bun") -}}
-{{- $packages := dig "packages" list $settings -}}
-{{- range $pkg := list "git:github.com/michael-denyer/pstack-claude" "git:github.com/holybaechu/pi-shellmode" "npm:pi-goal-x" -}}
-{{-   if not (has $pkg $packages) -}}
-{{-     $packages = append $packages $pkg -}}
+{{- /* Pinned, so `pi update` leaves them alone. Bump a ref here to update. */ -}}
+{{- $pinned := list
+      "git:github.com/michael-denyer/pstack-claude@843f044e93e711ab78a4dbbf617570ca0873f676"
+      "git:github.com/holybaechu/pi-shellmode@7bf76b06224f1ff8416cc3309c2f3bb813a7ef2c"
+      "npm:pi-goal-x@0.36.4" -}}
+{{- /* Drop any existing entry for a pinned package, with or without a ref, then add the pinned spec. */ -}}
+{{- $packages := list -}}
+{{- range $entry := dig "packages" list $settings -}}
+{{-   $managed := false -}}
+{{-   range $spec := $pinned -}}
+{{-     $source := regexReplaceAll "@[^@/]+$" $spec "" -}}
+{{-     if and (kindIs "string" $entry) (or (eq $entry $source) (hasPrefix (printf "%s@" $source) $entry)) -}}
+{{-       $managed = true -}}
+{{-     end -}}
+{{-   end -}}
+{{-   if not $managed -}}
+{{-     $packages = append $packages $entry -}}
 {{-   end -}}
 {{- end -}}
+{{- $packages = concat $packages $pinned -}}
 {{- $settings = set $settings "packages" $packages -}}
 {{- /* Re-encoding sorts the keys, while pi keeps its own order. Keep pi's file as is when nothing changed, so it never shows a diff. */ -}}
 {{- if and .chezmoi.stdin (eq (toJson $settings) (toJson (fromJson .chezmoi.stdin))) -}}
