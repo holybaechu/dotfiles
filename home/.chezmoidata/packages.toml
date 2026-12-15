@@ -48,6 +48,15 @@ pacman = [
   "ripgrep",
   "git-delta",
   "lazygit",
+  "yazi",
+  # Yazi previews: video thumbnails, archives, JSON, PDFs, SVGs, and
+  # the image formats Ghostty can't decode itself.
+  "ffmpeg",
+  "7zip",
+  "jq",
+  "poppler",
+  "resvg",
+  "imagemagick",
   "man-db",
   "man-pages",
   "chezmoi",

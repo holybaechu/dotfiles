@@ -37,6 +37,14 @@
       "rev": "194492ac65136f5ad94e1815624cc8c2c59851c1",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter",
       "version": "'main'"
+    },
+    "plenary.nvim": {
+      "rev": "74b06c6c75e4eeb3108ec01852001636d85a932b",
+      "src": "https://github.com/nvim-lua/plenary.nvim"
+    },
+    "yazi.nvim": {
+      "rev": "86a4b3624796e962552bbb4ff0a25c0c5fd83d7a",
+      "src": "https://github.com/mikavilpas/yazi.nvim"
     }
   }
 }

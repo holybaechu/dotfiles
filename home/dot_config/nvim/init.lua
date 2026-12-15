@@ -28,6 +28,8 @@ vim.pack.add({
     gh("neovim/nvim-lspconfig"),
     gh("mason-org/mason-lspconfig.nvim"),
     gh("stevearc/conform.nvim"),
+    gh("nvim-lua/plenary.nvim"),
+    gh("mikavilpas/yazi.nvim"),
 }, { confirm = false })
 
 -- Look ----------------------------------------------------------------------
@@ -89,7 +91,9 @@ require("mini.ai").setup()
 require("mini.extra").setup()
 require("mini.pick").setup({ window = { config = { border = "rounded" } } })
 vim.ui.select = MiniPick.ui_select
-require("mini.files").setup({ windows = { preview = true } })
+-- Yazi also opens for `nvim <dir>`, so netrw never loads.
+vim.g.loaded_netrwPlugin = 1
+require("yazi").setup({ open_for_directories = true })
 
 local clue = require("mini.clue")
 clue.setup({
@@ -224,10 +228,8 @@ map("n", "<Leader>h", pick("help"), "Help")
 map("n", "<Leader>o", extra("oldfiles"), "Recent files")
 map("n", "<Leader>d", extra("diagnostic"), "Diagnostics")
 map("n", "<Leader>k", extra("keymaps"), "Keymaps")
-map("n", "<Leader>e", function()
-    local path = vim.api.nvim_buf_get_name(0)
-    MiniFiles.open(vim.uv.fs_stat(path) and path or nil)
-end, "Explorer")
+map("n", "<Leader>e", "<Cmd>Yazi<CR>", "Explorer")
+map("n", "<Leader>E", "<Cmd>Yazi cwd<CR>", "Explorer (cwd)")
 map({ "n", "x" }, "<Leader>=", function() require("conform").format({ async = true }) end, "Format")
 map("n", "<Leader>q", "<Cmd>bdelete<CR>", "Close buffer")
 
