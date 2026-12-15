@@ -1,5 +1,6 @@
 [tools]
 bun = "latest"
 gh = "latest"
+herdr = "latest"
 java = "lts"
 pi = "latest"
