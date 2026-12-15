@@ -1,4 +1,5 @@
 [tools]
 bun = "latest"
 gh = "latest"
+java = "lts"
 pi = "latest"
