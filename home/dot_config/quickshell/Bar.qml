@@ -122,7 +122,7 @@ PanelWindow {
         id: clockLabel
 
         anchors.centerIn: parent
-        text: Qt.locale("en_US").toString(clock.date, "ddd MM-dd  HH:mm")
+        text: clock.date.toLocaleString(Qt.locale(), Locale.ShortFormat)
     }
 
     RowLayout {
