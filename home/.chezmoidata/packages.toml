@@ -18,8 +18,6 @@ pacman = [
   "fcitx5-gtk",
   "fcitx5-qt",
   "fcitx5-configtool",
-  # Gives Xwayland the Hangul key; see kakaotalk.service.
-  "xorg-setxkbmap",
   "swayosd",
   "swaync",
   "quickshell",
