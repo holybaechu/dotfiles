@@ -1,5 +1,7 @@
 [packages.arch]
 pacman = [
+  # From the CachyOS repo; Arch's linux stays installed as the fallback.
+  "linux-cachyos",
   "niri",
   "xwayland-satellite",
   "ghostty",
@@ -30,6 +32,9 @@ pacman = [
   "networkmanager",
   "iwd",
   "git",
+  # From the CachyOS repo; yay builds the AUR list below with base-devel.
+  "yay",
+  "base-devel",
   "git-lfs",
   "openssh",
   # The Secret Service 1Password keeps its 2FA "remember me" token in.
