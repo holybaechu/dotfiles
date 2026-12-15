@@ -90,4 +90,6 @@ aur = [
   # Wine only has an XEmbed tray; this moves its icons into the
   # StatusNotifierItem tray the Quickshell bar shows.
   "xembedsniproxy",
+  # Drag and drop for Yazi, which as a terminal app can't do it itself.
+  "ripdrag",
 ]

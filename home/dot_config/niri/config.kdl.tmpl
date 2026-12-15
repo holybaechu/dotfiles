@@ -67,6 +67,13 @@ window-rule {
     clip-to-geometry true
 }
 
+// ripdrag is a throwaway drag source/target Yazi opens; tiling it would
+// push a new column into the strip.
+window-rule {
+    match app-id="^it\\.catboy\\.ripdrag$"
+    open-floating true
+}
+
 // xembedsniproxy keeps one 32x32 container window per tray icon mapped
 // so it can forward clicks. It asks X to keep it unmanaged and fully
 // transparent, but xwayland-satellite hands it to niri as a normal
