@@ -7,6 +7,10 @@ After=graphical-session.target xembedsniproxy.service
 
 [Service]
 Environment=WINEPREFIX=%h/.local/share/kakaotalk
+# Xwayland under xwayland-satellite ignores niri's xkb options, so Right
+# Alt stays Alt_R and the Hangul key never reaches fcitx5 over XIM.
+# The leading "-" still starts KakaoTalk if this fails.
+ExecStartPre=-/usr/bin/setxkbmap -layout us -option korean:ralt_hangul
 # The ~/.local/bin wrapper sets the prefix DPI from niri's scale.
 # -bystartup starts hidden in the tray.
 ExecStart=%h/.local/bin/wine "C:\\Program Files (x86)\\Kakao\\KakaoTalk\\KakaoTalk.exe" -bystartup
