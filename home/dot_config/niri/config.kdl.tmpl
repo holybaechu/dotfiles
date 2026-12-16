@@ -87,7 +87,7 @@ environment {
 // fcitx5 starts from its XDG autostart entry. Spawning it here as well
 // races that copy, and the loser can leave no working input method.
 spawn-at-startup "swayosd-server"
-// Launcher daemon. The overrides file is chezmoi-managed and wins over
+// The Vicinae overrides file is chezmoi-managed and wins over
 // whatever the Vicinae settings UI writes to settings.json.
 spawn-sh-at-startup "VICINAE_OVERRIDES=\"$HOME/.config/vicinae/chezmoi.json\" exec vicinae server"
 // No spawn for swaync: D-Bus starts it on the first notification or
@@ -106,7 +106,6 @@ screenshot-path "~/Pictures/Screenshots/%Y-%m-%d_%H-%M-%S.png"
 binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
 
-    // --- Apps -----------------------------------------------------------
     Mod+Return hotkey-overlay-title="Terminal" { spawn "ghostty"; }
     // herdr is a mise shim, which niri's PATH does not include.
     Mod+Shift+Return hotkey-overlay-title="Terminal (herdr)" { spawn "ghostty" "-e" "{{ .chezmoi.homeDir }}/.local/share/mise/shims/herdr"; }
@@ -123,7 +122,6 @@ binds {
     Mod+Period hotkey-overlay-title="Emoji"             { spawn "vicinae" "vicinae://launch/core/search-emojis?toggle=true"; }
     Mod+Slash  hotkey-overlay-title="Find Window"       { spawn "vicinae" "vicinae://launch/wm/switch-windows?toggle=true"; }
 
-    // --- Focus / move (H J K L) -----------------------------------------
     Mod+H { focus-column-left; }
     Mod+J { focus-window-or-workspace-down; }
     Mod+K { focus-window-or-workspace-up; }
@@ -139,7 +137,6 @@ binds {
     Mod+Shift+Home { move-column-to-first; }
     Mod+Shift+End  { move-column-to-last; }
 
-    // --- Monitors -------------------------------------------------------
     Mod+Ctrl+H { focus-monitor-left; }
     Mod+Ctrl+J { focus-monitor-down; }
     Mod+Ctrl+K { focus-monitor-up; }
@@ -150,7 +147,6 @@ binds {
     Mod+Ctrl+Shift+K { move-column-to-monitor-up; }
     Mod+Ctrl+Shift+L { move-column-to-monitor-right; }
 
-    // --- Workspaces -----------------------------------------------------
     Mod+U       { focus-workspace-down; }
     Mod+I       { focus-workspace-up; }
     Mod+Shift+U { move-column-to-workspace-down; }
@@ -163,7 +159,6 @@ binds {
     Mod+Shift+{{ $n }} { move-column-to-workspace {{ $n }}; }
 {{- end }}
 
-    // --- Layout ---------------------------------------------------------
     Mod+R       { switch-preset-column-width; }
     Mod+Shift+R { switch-preset-window-height; }
     Mod+F       { maximize-column; }
@@ -182,28 +177,23 @@ binds {
     Mod+Shift+Minus { set-window-height "-10%"; }
     Mod+Shift+Equal { set-window-height "+10%"; }
 
-    // --- Mouse ----------------------------------------------------------
     Mod+WheelScrollDown       cooldown-ms=150 { focus-column-right; }
     Mod+WheelScrollUp         cooldown-ms=150 { focus-column-left; }
     Mod+Shift+WheelScrollDown cooldown-ms=150 { focus-workspace-down; }
     Mod+Shift+WheelScrollUp   cooldown-ms=150 { focus-workspace-up; }
 
-    // --- Window / session -----------------------------------------------
     Mod+Q repeat=false { close-window; }
     Mod+O repeat=false { toggle-overview; }
     Mod+Shift+E { quit; }
     Mod+Shift+P { power-off-monitors; }
     Mod+Shift+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
 
-    // Mod+S does the same without a Print key; Ctrl means the monitor,
-    // as in the monitor binds above.
     Mod+S      { screenshot; }
     Mod+Ctrl+S { screenshot-screen; }
     Print      { screenshot; }
     Ctrl+Print { screenshot-screen; }
     Alt+Print  { screenshot-window; }
 
-    // --- Media keys -----------------------------------------------------
     XF86AudioRaiseVolume  allow-when-locked=true { spawn "swayosd-client" "--output-volume" "raise" "--max-volume" "100"; }
     XF86AudioLowerVolume  allow-when-locked=true { spawn "swayosd-client" "--output-volume" "lower"; }
     XF86AudioMute         allow-when-locked=true { spawn "swayosd-client" "--output-volume" "mute-toggle"; }
