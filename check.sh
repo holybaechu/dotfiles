@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Render the chezmoi target state and lint what can be linted.
+# Usage: ./check.sh [render-dir]   (render-dir is kept for before/after diffs)
+set -euo pipefail
+cd "$(dirname "$0")"
+
+out=${1:-$(mktemp -d)}
+rm -rf "$out" && mkdir -p "$out"
+chezmoi archive --format tar 2>/dev/null | tar -x -C "$out"
+
+fail=0
+run() { if ! "$@"; then echo "FAIL: $*" >&2; fail=1; fi; }
+
+scripts=$(find "$out/.chezmoiscripts" -type f)
+echo "shell scripts: $(wc -w <<<"$scripts")"
+for f in $scripts "$out/.local/bin/wine"; do
+  run bash -n "$f"
+  run mise exec aqua:koalaman/shellcheck -- shellcheck -S warning "$f"
+done
+
+fish_files=$(find "$out/.config/fish" -name '*.fish')
+echo "fish files: $(wc -w <<<"$fish_files")"
+for f in $fish_files; do run fish -n "$f"; done
+
+run niri validate -c "$out/.config/niri/config.kdl"
+nvim_err=$(XDG_CONFIG_HOME="$out/.config" nvim --headless +qa 2>&1)
+[[ -z $nvim_err ]] || { echo "FAIL: nvim startup: $nvim_err" >&2; fail=1; }
+
+echo "rendered: $out"
+exit $fail
