@@ -81,7 +81,6 @@ vim.diagnostic.config({
 
 -- mini.nvim: one plugin, many small modules ---------------------------------
 require("mini.icons").setup()
-MiniIcons.mock_nvim_web_devicons()
 require("mini.statusline").setup()
 require("mini.git").setup()
 require("mini.diff").setup({ view = { style = "sign" } })
@@ -168,13 +167,11 @@ vim.api.nvim_create_autocmd("FileType", {
 -- Completion ----------------------------------------------------------------
 -- <C-Space> opens, <C-n>/<C-p> move, <C-y> accepts, <Tab> jumps in snippets.
 require("blink.cmp").setup({
-    keymap = { preset = "default" },
     completion = {
         documentation = { auto_show = true, auto_show_delay_ms = 200 },
         menu = { draw = { treesitter = { "lsp" } } },
     },
     signature = { enabled = true },
-    sources = { default = { "lsp", "path", "snippets", "buffer" } },
 })
 
 -- LSP and formatting ----------------------------------------------------------
@@ -184,7 +181,6 @@ require("blink.cmp").setup({
 require("mason").setup({ ui = { border = "rounded" } })
 require("mason-lspconfig").setup()
 require("conform").setup({
-    formatters_by_ft = {},
     format_on_save = { timeout_ms = 1000, lsp_format = "fallback" },
 })
 
@@ -193,8 +189,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
         local map = function(lhs, rhs, desc)
             vim.keymap.set("n", lhs, rhs, { buffer = ev.buf, desc = desc })
         end
-        -- Neovim already maps K, grn (rename), gra (action), grr
-        -- (references), gri (implementation) and gO (symbols).
+        -- Neovim already maps K, gO and the gr* keys (:h lsp-defaults).
         map("gd", vim.lsp.buf.definition, "Go to definition")
         map("<Leader>ls", function() MiniExtra.pickers.lsp({ scope = "document_symbol" }) end, "Symbols")
         map("<Leader>lS", function() MiniExtra.pickers.lsp({ scope = "workspace_symbol" }) end, "Workspace symbols")
