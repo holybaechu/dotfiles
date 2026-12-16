@@ -2,5 +2,5 @@
 set -euo pipefail
 
 # Re-runs whenever ~/.config/mise/config.toml changes:
-# config hash: {{ include "dot_config/mise/config.toml" | sha256sum }}
+# config hash: {{ include (joinPath .chezmoi.workingTree "mise/config.toml") | sha256sum }}
 mise install --yes
