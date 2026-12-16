@@ -1,10 +1,6 @@
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
--- Plugins -------------------------------------------------------------------
--- vim.pack installs these on first start and pins them in
--- nvim-pack-lock.json. :lua vim.pack.update() upgrades them.
-
 -- Rebuild parsers whenever nvim-treesitter itself changes. Must exist
 -- before vim.pack.add so it also fires on the first install.
 vim.api.nvim_create_autocmd("PackChanged", {
@@ -32,13 +28,11 @@ vim.pack.add({
     gh("mikavilpas/yazi.nvim"),
 }, { confirm = false })
 
--- Look ----------------------------------------------------------------------
 -- "modus" picks Operandi or Vivendi from 'background', which Neovim detects
 -- from the terminal (and updates when Ghostty switches theme).
 require("modus-themes").setup({})
 vim.cmd.colorscheme("modus")
 
--- Options -------------------------------------------------------------------
 local o = vim.o
 o.number = true
 o.relativenumber = true
@@ -79,7 +73,6 @@ vim.diagnostic.config({
     float = { source = "if_many" },
 })
 
--- mini.nvim: one plugin, many small modules ---------------------------------
 require("mini.icons").setup()
 require("mini.statusline").setup()
 require("mini.git").setup()
@@ -127,9 +120,6 @@ clue.setup({
     window = { delay = 300, config = { width = "auto" } },
 })
 
--- Treesitter ----------------------------------------------------------------
--- Parsers for the languages this repo itself uses are installed up front;
--- any other filetype installs its parser the first time it is opened.
 local ts = require("nvim-treesitter")
 ts.install({
     "bash", "css", "diff", "fish", "gitcommit", "json", "kdl", "lua",
@@ -154,8 +144,6 @@ vim.api.nvim_create_autocmd("FileType", {
         if vim.treesitter.language.add(lang) then
             ts_start(ev.buf, lang)
         elseif ts_available[lang] then
-            -- Only try once per session, so a failed build doesn't repeat
-            -- on every buffer.
             ts_available[lang] = nil
             ts.install(lang):await(function()
                 if vim.api.nvim_buf_is_valid(ev.buf) then ts_start(ev.buf, lang) end
@@ -164,8 +152,6 @@ vim.api.nvim_create_autocmd("FileType", {
     end,
 })
 
--- Completion ----------------------------------------------------------------
--- <C-Space> opens, <C-n>/<C-p> move, <C-y> accepts, <Tab> jumps in snippets.
 require("blink.cmp").setup({
     completion = {
         documentation = { auto_show = true, auto_show_delay_ms = 200 },
@@ -174,10 +160,8 @@ require("blink.cmp").setup({
     signature = { enabled = true },
 })
 
--- LSP and formatting ----------------------------------------------------------
--- No language is set up yet. Install a server with :Mason and
--- mason-lspconfig enables it; nvim-lspconfig supplies its defaults.
--- Formatters go in formatters_by_ft; without one, the LSP formats.
+-- mason-lspconfig enables every server installed with :Mason;
+-- nvim-lspconfig supplies its defaults.
 require("mason").setup({ ui = { border = "rounded" } })
 require("mason-lspconfig").setup()
 require("conform").setup({
@@ -199,7 +183,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
     end,
 })
 
--- Keymaps -------------------------------------------------------------------
 local map = function(mode, lhs, rhs, desc) vim.keymap.set(mode, lhs, rhs, { desc = desc }) end
 local pick = function(name, opts) return function() MiniPick.builtin[name](opts) end end
 local extra = function(name, opts) return function() MiniExtra.pickers[name](opts) end end
@@ -239,7 +222,6 @@ end, "File commits")
 map("n", "<Leader>gd", function() MiniDiff.toggle_overlay(0) end, "Diff overlay")
 map("n", "<Leader>gb", "<Cmd>vertical Git blame -- %<CR>", "Blame")
 
--- Autocommands ----------------------------------------------------------------
 vim.api.nvim_create_autocmd("TextYankPost", {
     callback = function() vim.hl.on_yank() end,
 })
@@ -247,7 +229,6 @@ vim.api.nvim_create_autocmd("TermClose", {
     pattern = "term://*lazygit",
     callback = function(ev) vim.api.nvim_buf_delete(ev.buf, { force = true }) end,
 })
--- Reopen files at the last cursor position.
 vim.api.nvim_create_autocmd("BufReadPost", {
     callback = function(ev)
         local mark = vim.api.nvim_buf_get_mark(ev.buf, '"')
