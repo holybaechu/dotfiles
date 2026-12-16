@@ -180,6 +180,14 @@ PanelWindow {
         }
 
         Stat {
+            // lan_disconnect, lan_connect, vpn
+            icon: !Tailscale.connected ? "\u{f0319}" : Tailscale.exitNode ? "\u{f0582}" : "\u{f0318}"
+            value: Tailscale.exitNode?.HostName ?? ""
+            valueColor: Tailscale.connected ? Theme.color.fg : Theme.color.red
+            onClicked: Quickshell.execDetached(["ghostty", "-e", "tsui"])
+        }
+
+        Stat {
             readonly property var adapter: Bluetooth.defaultAdapter
             readonly property var device: Bluetooth.devices.values.find(d => d.connected) ?? null
 
