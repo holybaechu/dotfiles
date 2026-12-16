@@ -33,13 +33,6 @@ cursor {
 
 layout {
     gaps 8
-    center-focused-column "never"
-    preset-column-widths {
-        proportion 0.33333
-        proportion 0.5
-        proportion 0.66667
-    }
-    default-column-width { proportion 0.5; }
     // Quickshell draws the backdrop (Background.qml) so it follows the
     // light/dark setting, which niri's own background-color cannot.
     background-color "transparent"
@@ -49,9 +42,6 @@ layout {
         // light/dark, so the ring keeps the Vivendi values in both.
         active-color "{{ .modus.vivendi.blue }}"
         inactive-color "{{ .modus.vivendi.border }}"
-    }
-    border {
-        off
     }
     shadow {
         on
@@ -85,7 +75,6 @@ window-rule {
     default-floating-position x=0 y=0 relative-to="bottom-right"
     opacity 0.0
     focus-ring { off; }
-    border { off; }
     shadow { off; }
 }
 
