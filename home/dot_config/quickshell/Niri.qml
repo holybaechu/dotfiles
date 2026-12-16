@@ -30,8 +30,6 @@ Singleton {
         return Object.values(windows).filter(w => w.workspaceId === workspaceId);
     }
 
-    // xembedsniproxy's container windows are invisible (see the niri
-    // window rule), so they shouldn't count as windows in the bar.
     function isHidden(w) {
         return w.app_id === "xembedsniproxy";
     }
