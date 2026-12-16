@@ -1,0 +1,26 @@
+[meta]
+name = "Modus Vivendi"
+description = "Modus dark: WCAG AAA contrast"
+variant = "dark"
+inherits = "vicinae-dark"
+{{ with .modus.vivendi }}
+[colors.core]
+accent = "{{ .blue }}"
+accent_foreground = "{{ index . "bg-main" }}"
+background = "{{ index . "bg-main" }}"
+foreground = "{{ index . "fg-main" }}"
+secondary_background = "{{ index . "bg-dim" }}"
+border = "{{ .border }}"
+
+[colors.text]
+muted = "{{ index . "fg-dim" }}"
+danger = "{{ .red }}"
+success = "{{ .green }}"
+
+[colors.list.item.selection]
+background = "{{ index . "bg-active" }}"
+foreground = "{{ index . "fg-main" }}"
+
+[colors.input]
+border_focus = "{{ .blue }}"
+{{- end }}
