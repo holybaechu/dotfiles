@@ -1,5 +1,4 @@
 gui:
-  border: rounded
   nerdFontsVersion: "3"
 git:
   diffRenderers:
