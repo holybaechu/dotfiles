@@ -25,5 +25,11 @@ run niri validate -c "$out/.config/niri/config.kdl"
 nvim_err=$(XDG_CONFIG_HOME="$out/.config" nvim --headless +qa 2>&1)
 [[ -z $nvim_err ]] || { echo "FAIL: nvim startup: $nvim_err" >&2; fail=1; }
 
+# chezmoi runs before-scripts in name order; these must precede the install.
+for s in add-cachyos-repos.sh configure-cachyos-kernel.sh; do
+  [[ -e "$out/.chezmoiscripts/linux/$s" && "$s" < install-packages.sh ]] ||
+    { echo "FAIL: $s must exist and sort before install-packages.sh" >&2; fail=1; }
+done
+
 echo "rendered: $out"
 exit $fail
