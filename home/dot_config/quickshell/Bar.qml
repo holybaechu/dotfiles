@@ -193,7 +193,6 @@ PanelWindow {
         Stat {
             readonly property PwNode sink: Pipewire.defaultAudioSink
             readonly property bool muted: sink?.audio?.muted ?? false
-
             readonly property real volume: sink?.audio?.volume ?? 0
 
             // volume_off, _low, _medium, _high
@@ -217,6 +216,11 @@ PanelWindow {
             readonly property bool charging: battery.state === UPowerDeviceState.Charging
             readonly property bool discharging: battery.state === UPowerDeviceState.Discharging
 
+            // Index = percent / 10. battery_outline, _10 … _90, battery;
+            // battery_charging_outline, _10 … _100.
+            readonly property var levelIcons: ["\u{f008e}", "\u{f007a}", "\u{f007b}", "\u{f007c}", "\u{f007d}", "\u{f007e}", "\u{f007f}", "\u{f0080}", "\u{f0081}", "\u{f0082}", "\u{f0079}"]
+            readonly property var chargingIcons: ["\u{f089f}", "\u{f089c}", "\u{f0086}", "\u{f0087}", "\u{f0088}", "\u{f089d}", "\u{f0089}", "\u{f089e}", "\u{f008a}", "\u{f008b}", "\u{f0085}"]
+
             function duration(seconds) {
                 const minutes = Math.round(seconds / 60);
                 return `${Math.floor(minutes / 60)}h ${minutes % 60}m`;
@@ -224,10 +228,6 @@ PanelWindow {
 
             visible: battery.isLaptopBattery
             acceptedButtons: Qt.NoButton
-            // Index = percent / 10. battery_outline, _10 … _90, battery;
-            // battery_charging_outline, _10 … _100.
-            readonly property var levelIcons: ["\u{f008e}", "\u{f007a}", "\u{f007b}", "\u{f007c}", "\u{f007d}", "\u{f007e}", "\u{f007f}", "\u{f0080}", "\u{f0081}", "\u{f0082}", "\u{f0079}"]
-            readonly property var chargingIcons: ["\u{f089f}", "\u{f089c}", "\u{f0086}", "\u{f0087}", "\u{f0088}", "\u{f089d}", "\u{f0089}", "\u{f089e}", "\u{f008a}", "\u{f008b}", "\u{f0085}"]
 
             icon: (charging ? chargingIcons : levelIcons)[Math.round(percent / 10)]
             value: `${percent}%${discharging && battery.timeToEmpty > 0 ? " " + duration(battery.timeToEmpty) : ""}`
