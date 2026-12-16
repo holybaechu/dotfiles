@@ -65,8 +65,6 @@ pacman = [
   "pipewire-jack",
   "pipewire-pulse",
   "wireplumber",
-  "gst-plugin-pipewire",
-  "libpulse",
   "bluez",
   "bluez-utils",
   "bluetui",
