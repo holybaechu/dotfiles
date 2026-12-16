@@ -1,4 +1,3 @@
-import QtQuick
 import Quickshell
 import Quickshell.Io
 
@@ -24,8 +23,7 @@ ShellRoot {
             return JSON.stringify({
                 dark: Theme.dark,
                 workspaces: Niri.workspaces,
-                windows: Niri.windows,
-                focusedWindow: Niri.focusedWindow
+                windows: Niri.windows
             });
         }
     }

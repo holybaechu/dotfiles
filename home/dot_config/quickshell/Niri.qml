@@ -11,7 +11,6 @@ Singleton {
 
     property var workspaces: []
     property var windows: ({})
-    readonly property var focusedWindow: Object.values(windows).find(w => w.isFocused) ?? null
 
     function focusWorkspace(id) {
         request.createObject(root, {
@@ -41,7 +40,6 @@ Singleton {
         return {
             id: w.id,
             idx: w.idx,
-            name: w.name,
             output: w.output,
             isActive: w.is_active,
             isFocused: w.is_focused,
@@ -55,21 +53,12 @@ Singleton {
             id: w.id,
             title: w.title ?? "",
             appId: w.app_id ?? "",
-            workspaceId: w.workspace_id,
-            isFocused: w.is_focused,
-            isUrgent: w.is_urgent
+            workspaceId: w.workspace_id
         };
     }
 
     function mapWorkspaces(f) {
         workspaces = workspaces.map(w => Object.assign({}, w, f(w)));
-    }
-
-    function mapWindows(f) {
-        const next = {};
-        for (const w of Object.values(windows))
-            next[w.id] = Object.assign({}, w, f(w));
-        windows = next;
     }
 
     readonly property var reducers: ({
@@ -99,10 +88,6 @@ Singleton {
                 if (isHidden(e.window))
                     return;
                 const win = toWindow(e.window);
-                if (win.isFocused)
-                    mapWindows(() => ({
-                                isFocused: false
-                            }));
                 windows = Object.assign({}, windows, {
                     [win.id]: win
                 });
@@ -111,13 +96,7 @@ Singleton {
                 const next = Object.assign({}, windows);
                 delete next[e.id];
                 windows = next;
-            },
-            WindowFocusChanged: e => mapWindows(w => ({
-                        isFocused: w.id === e.id
-                    })),
-            WindowUrgencyChanged: e => mapWindows(w => w.id === e.id ? {
-                    isUrgent: e.urgent
-                } : {})
+            }
         })
 
     function apply(line) {
