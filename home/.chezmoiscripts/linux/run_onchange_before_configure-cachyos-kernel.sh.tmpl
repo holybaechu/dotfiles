@@ -10,19 +10,19 @@ PRESETS=('default')
 default_uki="/boot/EFI/Linux/cachyos.efi"
 PRESET
 
-# Limine's cmdline overrides the one built into the UKI, so take it from
-# /etc/kernel/cmdline to keep one source for both entries.
-cmdline=$(</etc/kernel/cmdline)
-sudo tee /boot/EFI/BOOT/limine.conf >/dev/null <<CONF
+# Limine's cmdline overrides the one built into the UKI, so copy
+# /etc/kernel/cmdline into both entries. Rendering it here, not reading
+# it at run time, makes this script rerun when the cmdline changes.
+sudo tee /boot/EFI/BOOT/limine.conf >/dev/null <<'CONF'
 timeout: 5
 
 /CachyOS (linux-cachyos)
     protocol: efi
     path: boot():/EFI/Linux/cachyos.efi
-    cmdline: $cmdline
+    cmdline: {{ include "/etc/kernel/cmdline" | trim }}
 
 /Arch Linux (linux)
     protocol: efi
     path: boot():/EFI/Linux/arch-linux.efi
-    cmdline: $cmdline
+    cmdline: {{ include "/etc/kernel/cmdline" | trim }}
 CONF
