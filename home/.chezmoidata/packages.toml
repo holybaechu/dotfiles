@@ -74,6 +74,7 @@ pacman = [
   "ghostscript",
   "power-profiles-daemon",
   "ufw",
+  "tailscale",
   "docker",
   "docker-buildx",
   "docker-compose",
@@ -90,4 +91,6 @@ aur = [
   "xembedsniproxy",
   # Drag and drop for Yazi, which as a terminal app can't do it itself.
   "ripdrag",
+  # TUI for tailscaled: peers, exit nodes, up/down.
+  "tsui",
 ]
