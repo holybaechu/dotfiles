@@ -8,7 +8,6 @@ for root in "$HOME/.config/mozilla/firefox" "$HOME/.mozilla/firefox"; do
   sed -n 's/^Default=//p' "$root/installs.ini" | sort -u | while read -r profile; do
     mkdir -p "$root/$profile/chrome"
     cat >"$root/$profile/chrome/userChrome.css" <<'CSS'
-/* Toolbar and tabs stay fully hidden until the address bar has focus (Ctrl+L). */
 :root:not([customizing]) #navigator-toolbox:not(:focus-within) {
   max-height: 0 !important;
   min-height: 0 !important;

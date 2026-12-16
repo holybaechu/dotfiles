@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # System policies, because the profile folder has a random name that
-# chezmoi can't target. Firefox installs the extensions from AMO on next start.
+# chezmoi can't target.
 # Tridactyl's internal UUID is pinned so the start page URL is the same
 # on every machine; Firefox picks it up only before it assigns one itself.
 # #start makes the URL differ from the new tab URL; Firefox focuses the

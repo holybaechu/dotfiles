@@ -1,11 +1,8 @@
 #!/bin/bash
 set -euo pipefail
 
-# Log in through greetd with ReGreet, a GTK4 greeter. greetd runs it
-# inside a minimal niri, so the login screen gets the same output scale
-# as the desktop. ReGreet lists niri from /usr/share/wayland-sessions and
-# starts niri-session, which loads the login shell environment, so
-# ~/.config/locale.conf still applies. Only enabled, not started:
+# greetd runs ReGreet inside a minimal niri, so the login screen gets
+# the same output scale as the desktop. Only enabled, not started:
 # starting it now would take over tty1 from the running session.
 sudo tee /etc/greetd/config.toml >/dev/null <<'TOML'
 [terminal]
@@ -16,7 +13,7 @@ command = "niri -c /etc/greetd/niri.kdl"
 user = "greeter"
 TOML
 
-# niri for the greeter only. ReGreet quits after it starts the session,
+# ReGreet quits after it starts the session,
 # then niri quits so greetd can hand over the VT.
 sudo tee /etc/greetd/niri.kdl >/dev/null <<'KDL'
 output "Samsung Display Corp. ATNA60HR05-0  Unknown" {
@@ -61,7 +58,6 @@ greeting_msg = ""
 format = "%a %-d %b  %H:%M"
 TOML
 
-# Modus Vivendi, to match the niri focus ring and Ghostty.
 sudo tee /etc/greetd/regreet.css >/dev/null <<'CSS'
 @define-color window_bg_color #000000;
 @define-color window_fg_color #ffffff;

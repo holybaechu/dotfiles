@@ -2,8 +2,6 @@
 set -euo pipefail
 
 # Cider Primer is a manual download, so the AppImage isn't in this repo.
-# Drop it at ~/Applications/Cider.AppImage; this pulls its icon out for
-# the launcher entry once it is there.
 appimage="$HOME/Applications/Cider.AppImage"
 icon="$HOME/.local/share/icons/cider.png"
 src=usr/share/icons/hicolor/1024x1024/apps/Cider.png
