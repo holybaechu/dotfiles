@@ -153,7 +153,7 @@ vim.api.nvim_create_autocmd("FileType", {
         if not lang then return end
         if vim.treesitter.language.add(lang) then
             ts_start(ev.buf, lang)
-        elseif ts_available[lang] and vim.fn.executable("tree-sitter") == 1 then
+        elseif ts_available[lang] then
             -- Only try once per session, so a failed build doesn't repeat
             -- on every buffer.
             ts_available[lang] = nil
