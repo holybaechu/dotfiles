@@ -30,7 +30,7 @@ Singleton {
         return Object.values(windows).filter(w => w.workspaceId === workspaceId);
     }
 
-    function isHidden(w) {
+    function isTrayProxy(w) {
         return w.app_id === "xembedsniproxy";
     }
 
@@ -78,12 +78,12 @@ Singleton {
                 } : {}),
             WindowsChanged: e => {
                 const next = {};
-                for (const w of e.windows.filter(w => !isHidden(w)))
+                for (const w of e.windows.filter(w => !isTrayProxy(w)))
                     next[w.id] = toWindow(w);
                 windows = next;
             },
             WindowOpenedOrChanged: e => {
-                if (isHidden(e.window))
+                if (isTrayProxy(e.window))
                     return;
                 const win = toWindow(e.window);
                 windows = Object.assign({}, windows, {

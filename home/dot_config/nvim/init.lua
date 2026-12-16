@@ -126,8 +126,8 @@ ts.install({
     "markdown", "markdown_inline", "qmljs", "query", "regex", "toml",
     "vim", "vimdoc", "yaml",
 })
-local ts_available = {}
-for _, lang in ipairs(ts.get_available()) do ts_available[lang] = true end
+local ts_untried = {}
+for _, lang in ipairs(ts.get_available()) do ts_untried[lang] = true end
 
 local function ts_start(buf, lang)
     if not pcall(vim.treesitter.start, buf, lang) then return end
@@ -143,8 +143,8 @@ vim.api.nvim_create_autocmd("FileType", {
         if not lang then return end
         if vim.treesitter.language.add(lang) then
             ts_start(ev.buf, lang)
-        elseif ts_available[lang] then
-            ts_available[lang] = nil
+        elseif ts_untried[lang] then
+            ts_untried[lang] = nil
             ts.install(lang):await(function()
                 if vim.api.nvim_buf_is_valid(ev.buf) then ts_start(ev.buf, lang) end
             end)
