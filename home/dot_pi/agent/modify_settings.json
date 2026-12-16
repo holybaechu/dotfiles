@@ -11,10 +11,18 @@
 {{- $settings = set $settings "npmCommand" (list "bun") -}}
 {{- /* Pinned, so `pi update` leaves them alone. Bump a ref here to update. */ -}}
 {{- $pinned := list
-      "git:github.com/michael-denyer/pstack-claude@843f044e93e711ab78a4dbbf617570ca0873f676"
-      "git:github.com/holybaechu/pi-shellmode@086ab7745fc26b2fd583c1e68c25b5a4a41f2535"
+      "npm:@holybaechu/pi-jobs@0.1.0"
+      "npm:@holybaechu/pi-loop@0.1.0"
+      "npm:@holybaechu/pi-palimpsest@0.1.0"
+      "npm:@holybaechu/pi-pstack@0.1.0"
+      "npm:@holybaechu/pi-shellmode@0.2.0"
+      "npm:pi-subagents@0.90.0"
+      "npm:@juicesharp/rpiv-ask-user-question@2.16.0"
       "npm:pi-goal-x@0.36.4" -}}
-{{- $sources := list -}}
+{{- /* Sources to drop from pi's file when it still lists them. */ -}}
+{{- $sources := list
+      "git:github.com/michael-denyer/pstack-claude"
+      "git:github.com/holybaechu/pi-shellmode" -}}
 {{- range $spec := $pinned -}}
 {{-   $sources = append $sources (regexReplaceAll "@[^@/]+$" $spec "") -}}
 {{- end -}}
