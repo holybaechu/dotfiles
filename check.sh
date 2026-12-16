@@ -6,7 +6,7 @@ cd "$(dirname "$0")"
 
 out=${1:-$(mktemp -d)}
 rm -rf "$out" && mkdir -p "$out"
-chezmoi archive --format tar 2>/dev/null | tar -x -C "$out"
+chezmoi --source "$PWD" archive --format tar 2>/dev/null | tar -x -C "$out"
 
 fail=0
 run() { if ! "$@"; then echo "FAIL: $*" >&2; fail=1; fi; }
