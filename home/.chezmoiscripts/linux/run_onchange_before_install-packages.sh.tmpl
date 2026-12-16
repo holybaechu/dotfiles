@@ -6,9 +6,7 @@ sudo pacman -S --needed --noconfirm \
   {{ . | quote }} \
 {{- end }}
 
-{{ if .packages.arch.aur -}}
 yay -S --needed --noconfirm \
 {{- range .packages.arch.aur }}
   {{ . | quote }} \
-{{- end }}
 {{- end }}
