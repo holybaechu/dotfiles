@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Render the chezmoi target state and lint what can be linted.
 # Usage: ./check.sh [render-dir]   (render-dir is kept for before/after diffs)
 set -euo pipefail
 cd "$(dirname "$0")"

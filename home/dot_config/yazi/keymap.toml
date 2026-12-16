@@ -1,12 +1,10 @@
-# Yazi runs in a terminal, so ripdrag opens a small window that holds the
-# drag. %s is the selection, or the hovered file when nothing is selected.
+# %s is the selection, or the hovered file when nothing is selected.
 [[mgr.prepend_keymap]]
 on = "<C-n>"
 run = 'shell -- ripdrag --and-exit --all --no-click %s'
 desc = "Drag files out"
 
-# ripdrag prints dropped paths one per line; copy them into the current
-# directory without overwriting anything already there.
+# ripdrag prints dropped paths one per line.
 [[mgr.prepend_keymap]]
 on = "<C-t>"
 run = 'shell -- ripdrag --target --and-exit | xargs -r -d "\n" cp -r --update=none -t .'
