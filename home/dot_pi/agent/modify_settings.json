@@ -7,6 +7,21 @@
 {{- $settings = setValueAtPath "subagents.agentOverrides.delegate.inheritSkills" true $settings -}}
 {{- $settings = setValueAtPath "subagents.agentOverrides.delegate.inheritGlobalContext" true $settings -}}
 {{- $settings = setValueAtPath "subagents.agentOverrides.delegate.tools" "inherit" $settings -}}
+{{- /* pi-pstack's model per role, by the labels poteto-mode uses. A list is a panel. */ -}}
+{{- $pstackModels := dict
+      "feature, refactoring" "claude-opus-5-5:high"
+      "bug-fix" "claude-opus-5-5:high"
+      "perf-issue" "claude-opus-5-5:high"
+      "hillclimb" "claude-opus-5-5:high"
+      "judgment and prose" "claude-opus-5-5:high"
+      "strongest judgment" "claude-fable-5-2"
+      "arena runners" (list "claude-opus-5-5:medium" "claude-fable-5-2:medium" "google-ai-ultra/gemini-4-neon:medium")
+      "arena cross-judge pool" (list "google-ai-ultra/gemini-4-neon:medium" "openai-codex/gpt-6.2-sol:medium" "claude-opus-5-5:medium")
+      "swarm workers" "claude-opus-5-5:medium"
+      "interrogate reviewers" (list "claude-opus-5-5:medium" "claude-fable-5-2:medium" "google-ai-ultra/gemini-4-neon:medium")
+      "thermos reviewers" "claude-opus-5-5"
+      "no-comments reviewer" "claude-opus-5-5" -}}
+{{- $settings = set $settings "pstack" (dict "models" $pstackModels) -}}
 {{- /* Use bun (from mise) for package installs; there is no system npm. */ -}}
 {{- $settings = set $settings "npmCommand" (list "bun") -}}
 {{- /* Pinned, so `pi update` leaves them alone. Bump a ref here to update. */ -}}
@@ -14,7 +29,7 @@
       "npm:@holybaechu/pi-jobs@0.1.0"
       "npm:@holybaechu/pi-loop@0.1.0"
       "npm:@holybaechu/pi-palimpsest@0.1.0"
-      "npm:@holybaechu/pi-pstack@0.1.0"
+      "npm:@holybaechu/pi-pstack@0.2.0"
       "npm:@holybaechu/pi-shellmode@0.2.0"
       "npm:pi-subagents@0.90.0"
       "npm:@juicesharp/rpiv-ask-user-question@2.16.0"
