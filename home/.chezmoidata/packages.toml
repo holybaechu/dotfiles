@@ -81,13 +81,11 @@ pacman = [
   "docker",
   "docker-buildx",
   "docker-compose",
-  "firefox",
-  # The browser browser-use starts and drives over CDP; Firefox has no CDP.
-  "chromium",
+  # From the CachyOS repo. Chromium-based, so browser-use can drive it over CDP.
+  "helium-browser-bin",
 ]
 aur = [
   "vicinae-bin",
-  "firefox-tridactyl-native-bin",
   "1password",
   "kakaotalk",
   # Wine only has an XEmbed tray; this moves its icons into the

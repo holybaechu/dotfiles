@@ -1,4 +1,5 @@
 Applications/*.AppImage
 {{ if ne .chezmoi.os "linux" }}
 .chezmoiscripts/linux/**
+.config/chromium
 {{ end }}
