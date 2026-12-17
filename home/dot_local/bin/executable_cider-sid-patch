@@ -1,9 +1,11 @@
 #!/usr/bin/node
-// Launches Cider with Sid's GPU memory watchdog relaxed, until Cider ships a fix.
-// Sid stops its worker after one GPU memory reading arrives 750 ms late, and
-// stopping it mid-generation deadlocks the renderer. This rewrites the two
-// watchdog limits in Sid's bundle as Cider loads it, over a private DevTools
-// pipe (no network port). Patches that no longer match are skipped.
+// Launches Cider with two Sid fixes patched into its bundle, until Cider ships them.
+// 1. Sid stops its worker after one GPU memory reading arrives 750 ms late, and
+//    stopping it mid-generation deadlocks the renderer. Relax the watchdog.
+// 2. LiteRT syncs with the CPU after every decoded token, which keeps Chromium's
+//    GPU main thread busy and stalls Cider's UI. Sync every few tokens instead.
+// Patches apply as Cider loads each file, over a private DevTools pipe (no
+// network port). Patches that no longer match are skipped and logged.
 'use strict';
 const { spawn } = require('node:child_process');
 const fs = require('node:fs');
@@ -11,10 +13,20 @@ const path = require('node:path');
 
 const APPIMAGE = path.join(process.env.HOME, 'Applications/Cider.AppImage');
 const LOG = path.join(process.env.XDG_STATE_HOME || path.join(process.env.HOME, '.local/state'), 'cider-sid-patch.log');
-const PATCHES = [
-  ['staleMs:750', 'staleMs:1e4'],
-  ['missedToTrip:2', 'missedToTrip:40'],
-];
+const DECODE_STEPS_PER_SYNC = Number(process.env.SID_DECODE_STEPS_PER_SYNC || 4);
+const PATCHES = {
+  'gemma-': [
+    ['staleMs:750', 'staleMs:1e4'],
+    ['missedToTrip:2', 'missedToTrip:40'],
+  ],
+  'sid.worker-': [
+    ['e.maxNumTokens!==void 0&&i.setMaxNumTokens(e.maxNumTokens),',
+     'e.maxNumTokens!==void 0&&i.setMaxNumTokens(e.maxNumTokens),(()=>{try{let c=i.getBackendConfigGpuArtisan();' +
+     `c.num_decode_steps_per_sync=${DECODE_STEPS_PER_SYNC};i.setBackendConfigGpuArtisan(c);` +
+     'console.log("[cider-sid-patch] num_decode_steps_per_sync",i.getBackendConfigGpuArtisan().num_decode_steps_per_sync)}' +
+     'catch(x){console.warn("[cider-sid-patch] backend config not set",String(x))}})(),'],
+  ],
+};
 
 fs.mkdirSync(path.dirname(LOG), { recursive: true });
 const logFile = fs.createWriteStream(LOG, { flags: 'w' });
@@ -37,11 +49,13 @@ function send(method, params = {}, sessionId) {
 }
 
 async function onAttached({ sessionId, targetInfo }) {
-  if (targetInfo.type === 'page') {
-    await send('Fetch.enable', { patterns: [{ urlPattern: '*/assets/gemma-*.js', requestStage: 'Response' }] }, sessionId);
-    log('watching page', targetInfo.url.split('?')[0]);
+  // Nested auto-attach reaches Sid's worker, whose console reports whether the sync patch took.
+  if (targetInfo.type === 'page' || targetInfo.type === 'worker') {
+    await send('Target.setAutoAttach', { autoAttach: true, waitForDebuggerOnStart: true, flatten: true }, sessionId);
   }
   await send('Runtime.runIfWaitingForDebugger', {}, sessionId);
+  // Runtime.enable doesn't answer while the target waits for the debugger, so it comes after the resume.
+  if (targetInfo.type === 'worker') send('Runtime.enable', {}, sessionId);
 }
 
 async function onPaused({ requestId, request, responseStatusCode, responseHeaders }, sessionId) {
@@ -49,9 +63,10 @@ async function onPaused({ requestId, request, responseStatusCode, responseHeader
   try {
     const { result } = await send('Fetch.getResponseBody', { requestId }, sessionId);
     let src = result.base64Encoded ? Buffer.from(result.body, 'base64').toString() : result.body;
-    for (const [from, to] of PATCHES) {
-      if (src.includes(from)) { src = src.replaceAll(from, to); log('patched', name, from, '->', to); }
-      else log('not found, skipped', name, from);
+    const prefix = Object.keys(PATCHES).find(p => name.startsWith(p));
+    for (const [from, to] of PATCHES[prefix] || []) {
+      if (src.includes(from)) { src = src.replaceAll(from, to); log('patched', name, from.slice(0, 40)); }
+      else log('not found, skipped', name, from.slice(0, 40));
     }
     await send('Fetch.fulfillRequest', {
       requestId, responseCode: responseStatusCode || 200,
@@ -74,8 +89,15 @@ fromCider.on('data', chunk => {
     if (msg.id && pending.has(msg.id)) { pending.get(msg.id)(msg); pending.delete(msg.id); }
     else if (msg.method === 'Target.attachedToTarget') onAttached(msg.params).catch(e => log('attach error', e));
     else if (msg.method === 'Fetch.requestPaused') onPaused(msg.params, msg.sessionId);
+    else if (msg.method === 'Runtime.consoleAPICalled') {
+      const text = msg.params.args.map(a => a.value ?? a.description ?? '').join(' ');
+      if (text.startsWith('[cider-sid-patch]') || text.startsWith('[Sid]')) log('console', text.slice(0, 300));
+    }
   }
 });
 
+// Fetch on the browser target sees every request, including worker scripts the page never fetches itself.
+const patterns = Object.keys(PATCHES).map(p => ({ urlPattern: `*/assets/${p}*.js`, requestStage: 'Response' }));
+send('Fetch.enable', { patterns }).then(r => log('fetch', r.error ? JSON.stringify(r.error) : 'on'));
 send('Target.setAutoAttach', { autoAttach: true, waitForDebuggerOnStart: true, flatten: true })
   .then(r => log('auto-attach', r.error ? JSON.stringify(r.error) : 'on'));
