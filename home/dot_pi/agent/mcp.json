@@ -4,7 +4,10 @@
     "exa": {
       "url": "https://mcp.exa.ai/mcp",
       "description": "Exa web search, page content fetching, and code/documentation context",
-      "exposure": "direct"
+      "exposure": "direct",
+      "headers": {
+        "x-api-key": "!cat \"$HOME/.config/exa/api-key\""
+      }
     }
   }
 }
