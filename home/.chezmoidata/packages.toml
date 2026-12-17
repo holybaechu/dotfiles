@@ -73,6 +73,11 @@ pacman = [
   "system-config-printer",
   "ghostscript",
   "power-profiles-daemon",
+  # Vulkan for the Arc iGPU. Chromium apps need it for WebGPU, so
+  # without it Cider's Sid only finds SwiftShader and has no GPU to run on.
+  "vulkan-intel",
+  # Runs ~/.local/bin/cider-sid-patch, which launches Cider.
+  "nodejs",
   "ufw",
   "tailscale",
   "docker",
