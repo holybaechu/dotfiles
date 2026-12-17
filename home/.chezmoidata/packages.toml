@@ -14,6 +14,8 @@ pacman = [
   "tree-sitter-cli",
   "otf-monaspace",
   "noto-fonts-cjk",
+  # Color emoji, such as the 🐴 browser-use puts in its tabs' titles.
+  "noto-fonts-emoji",
   "ttf-nerd-fonts-symbols-mono",
   "fcitx5",
   "fcitx5-hangul",

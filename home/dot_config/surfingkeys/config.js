@@ -1,6 +1,13 @@
 // Surfingkeys reads this through "Load settings from" on its settings page,
 // which needs "Allow access to file URLs" on the extension.
 
+// Off in the tabs browser-use drives, where it would take the agent's keys
+// as commands and blur the inputs it focuses. Those tabs cancel this event
+// (agent_tab_helpers.py in browser-use's agent workspace).
+if (!window.dispatchEvent(new CustomEvent("browser-use:agent-tab", { cancelable: true }))) {
+  settings.blocklistPattern = /.*/;
+}
+
 // Pages can't grab focus into a text box when it appears either, not only
 // on load; keys keep working.
 settings.enableAutoFocus = false;
