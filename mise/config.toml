@@ -6,3 +6,7 @@ herdr = "latest"
 java = "lts"
 npm = "latest"
 pi = "latest"
+# The pypi backend installs Python tools with it.
+uv = "latest"
+# browser-use breaks APIs between releases and asks for an exact pin.
+"pypi:browser-use" = "1.0.12"

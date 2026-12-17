@@ -82,6 +82,8 @@ pacman = [
   "docker-buildx",
   "docker-compose",
   "firefox",
+  # The browser browser-use starts and drives over CDP; Firefox has no CDP.
+  "chromium",
 ]
 aur = [
   "vicinae-bin",

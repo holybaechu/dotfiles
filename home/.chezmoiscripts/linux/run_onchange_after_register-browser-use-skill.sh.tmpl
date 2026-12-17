@@ -1,0 +1,9 @@
+#!/bin/bash
+set -euo pipefail
+
+# Writes browser-use's agent skill to ~/.agents/skills, which Pi reads, and
+# to every other agent it finds. Re-runs when mise's config changes, so the
+# skill follows the pinned CLI version. The name sorts after install-mise-tools
+# so the CLI is installed first.
+# config hash: {{ include (joinPath .chezmoi.workingTree "mise/config.toml") | sha256sum }}
+mise exec -- browser-use skill install
