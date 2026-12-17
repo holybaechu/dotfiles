@@ -27,10 +27,10 @@
 {{- /* Pinned, so `pi update` leaves them alone. Bump a ref here to update. */ -}}
 {{- $pinned := list
       "npm:@holybaechu/pi-jobs@0.2.0"
-      "npm:@holybaechu/pi-loop@0.1.0"
-      "npm:@holybaechu/pi-palimpsest@0.1.0"
-      "npm:@holybaechu/pi-pstack@0.2.1"
-      "npm:@holybaechu/pi-shellmode@0.2.1"
+      "npm:@holybaechu/pi-loop@0.1.1"
+      "npm:@holybaechu/pi-palimpsest@0.1.1"
+      "npm:@holybaechu/pi-pstack@0.4.0"
+      "npm:@holybaechu/pi-shellmode@0.2.3"
       "npm:pi-subagents@0.90.0"
       "npm:@juicesharp/rpiv-ask-user-question@2.16.0"
       "npm:pi-goal-x@0.36.4" -}}
