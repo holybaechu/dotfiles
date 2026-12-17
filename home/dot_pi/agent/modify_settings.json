@@ -26,7 +26,7 @@
 {{- $settings = set $settings "npmCommand" (list "bun") -}}
 {{- /* Pinned, so `pi update` leaves them alone. Bump a ref here to update. */ -}}
 {{- $pinned := list
-      "npm:@holybaechu/pi-jobs@0.1.1"
+      "npm:@holybaechu/pi-jobs@0.2.0"
       "npm:@holybaechu/pi-loop@0.1.0"
       "npm:@holybaechu/pi-palimpsest@0.1.0"
       "npm:@holybaechu/pi-pstack@0.2.1"
