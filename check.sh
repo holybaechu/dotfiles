@@ -12,7 +12,7 @@ run() { if ! "$@"; then echo "FAIL: $*" >&2; fail=1; fi; }
 
 scripts=$(find "$out/.chezmoiscripts" -type f)
 echo "shell scripts: $(wc -w <<<"$scripts")"
-for f in $scripts "$out/.local/bin/wine"; do
+for f in $scripts "$out/.local/bin/wine" "$out/.local/bin/spotify"; do
   run bash -n "$f"
   run mise exec aqua:koalaman/shellcheck -- shellcheck -S warning "$f"
 done

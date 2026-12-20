@@ -1,0 +1,11 @@
+#!/bin/bash
+set -euo pipefail
+
+# Spotify's desktop entry runs this. spotify-launcher replaces Spotify with
+# a stock copy when it updates, which drops Spicetify's patches, so update
+# first and patch again if Spicetify's unpacked xpui.spa is back.
+spotify-launcher --no-exec
+if [[ -e $HOME/.local/share/spotify-launcher/install/usr/share/spotify/Apps/xpui.spa ]]; then
+  spicetify -q -n backup apply
+fi
+exec spotify-launcher --skip-update "$@"

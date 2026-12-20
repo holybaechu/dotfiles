@@ -91,6 +91,7 @@ pacman = [
   "slirp4netns",
   # From the CachyOS repo. Chromium-based, so browser-use can drive it over CDP.
   "helium-browser-bin",
+  "spotify-launcher",
 ]
 aur = [
   "vicinae-bin",
@@ -102,4 +103,5 @@ aur = [
   "ripdrag",
   "tsui",
   "docker-rootless-extras",
+  "spicetify-cli",
 ]
