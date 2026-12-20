@@ -55,6 +55,8 @@ pacman = [
   # the image formats Ghostty can't decode itself.
   "ffmpeg",
   "7zip",
+  # unar: Yazi extracts archives with it.
+  "unarchiver",
   "jq",
   "poppler",
   "resvg",
