@@ -83,6 +83,10 @@ pacman = [
   "docker",
   "docker-buildx",
   "docker-compose",
+  # Rootless Docker for the bench: its bridges stay in their own network
+  # namespace, so Chromium does not abort requests with ERR_NETWORK_CHANGED.
+  "rootlesskit",
+  "slirp4netns",
   # From the CachyOS repo. Chromium-based, so browser-use can drive it over CDP.
   "helium-browser-bin",
 ]
@@ -95,4 +99,5 @@ aur = [
   "xembedsniproxy",
   "ripdrag",
   "tsui",
+  "docker-rootless-extras",
 ]
