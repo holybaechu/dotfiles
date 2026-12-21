@@ -1,0 +1,37 @@
+# ego lite's Linux beta only ships a .deb, so this repackages it for pacman.
+# Its apt repo is private, so the source is the beta's Google Drive folder:
+# https://drive.google.com/drive/folders/15VsTk8wesXx5QvnQgyYsOajxVhLZI6TA
+pkgname=ego-lite
+pkgver=0.6.6.20
+pkgrel=1
+pkgdesc="Chromium-based browser that AI agents drive through ego-browser"
+arch=(x86_64)
+url="https://lite.ego.app/"
+license=(LicenseRef-proprietary)
+depends=(alsa-lib at-spi2-core gtk3 libcups libxcomposite libxdamage libxkbcommon
+  libxrandr mesa nspr nss pango ttf-liberation xdg-utils)
+options=(!strip !debug)
+_driveid=1BCpQrOLnZ1TK8p_N3-1nY0zncA8B_Lbt
+source=("$pkgname-$pkgver.deb::https://drive.usercontent.google.com/download?id=$_driveid&export=download&confirm=t")
+noextract=("$pkgname-$pkgver.deb")
+sha256sums=('76cdf3edf3303b10094e1db3f1bb42458e2001c6c3d8bf7df121912043049cac')
+
+package() {
+  bsdtar -xOf "$pkgname-$pkgver.deb" data.tar.xz | bsdtar -xf - -C "$pkgdir"
+  local opt="$pkgdir/opt/citrolabs/ego-lite"
+
+  # The apt repo's update cron job, Debian's AppArmor profile, and GNOME's
+  # default-app list don't apply on Arch.
+  rm -r "$pkgdir/etc" "$opt/cron" "$opt/apparmor.d" "$opt/default-app-block" \
+    "$pkgdir/usr/share/gnome-control-center"
+  chmod 4755 "$opt/chrome-sandbox"
+
+  # The deb's postinst does these with xdg-icon-resource and update-alternatives.
+  local size
+  for size in 16 24 32 48 64 128 256; do
+    install -Dm644 "$opt/product_logo_$size.png" \
+      "$pkgdir/usr/share/icons/hicolor/${size}x$size/apps/ego-lite.png"
+  done
+  ln -s /opt/citrolabs/ego-lite/ego-browser "$pkgdir/usr/bin/ego-browser"
+  ln -s /opt/citrolabs/ego-lite/ego-browser-mcp "$pkgdir/usr/bin/ego-browser-mcp"
+}

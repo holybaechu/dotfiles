@@ -14,7 +14,7 @@ pacman = [
   "tree-sitter-cli",
   "otf-monaspace",
   "noto-fonts-cjk",
-  # Color emoji, such as the 🐴 browser-use puts in its tabs' titles.
+  # Color emoji.
   "noto-fonts-emoji",
   "ttf-nerd-fonts-symbols-mono",
   "fcitx5",
@@ -89,8 +89,6 @@ pacman = [
   # namespace, so Chromium does not abort requests with ERR_NETWORK_CHANGED.
   "rootlesskit",
   "slirp4netns",
-  # From the CachyOS repo. Chromium-based, so browser-use can drive it over CDP.
-  "helium-browser-bin",
   "spotify-launcher",
 ]
 aur = [

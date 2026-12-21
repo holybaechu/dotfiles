@@ -1,0 +1,11 @@
+#!/bin/bash
+set -euo pipefail
+
+# Builds ego lite from its .deb and installs it; see the PKGBUILD. Re-runs
+# when the PKGBUILD changes, as it does for each new beta.
+# PKGBUILD hash: {{ include (joinPath .chezmoi.workingTree "pkgbuilds/ego-lite/PKGBUILD") | sha256sum }}
+build=$(mktemp -d)
+trap 'rm -rf "$build"' EXIT
+cp {{ joinPath .chezmoi.workingTree "pkgbuilds/ego-lite/PKGBUILD" | quote }} "$build"
+cd "$build"
+makepkg --syncdeps --install --needed --noconfirm
