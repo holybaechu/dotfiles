@@ -4,23 +4,25 @@
 {{-   $settings = fromJson .chezmoi.stdin -}}
 {{- end -}}
 {{- $settings = setValueAtPath "warnings.anthropicExtraUsage" false $settings -}}
+{{- $settings = set $settings "defaultProvider" "anthropic" -}}
+{{- $settings = set $settings "defaultModel" "claude-opus-5-6" -}}
 {{- $settings = setValueAtPath "subagents.agentOverrides.delegate.inheritSkills" true $settings -}}
 {{- $settings = setValueAtPath "subagents.agentOverrides.delegate.inheritGlobalContext" true $settings -}}
 {{- $settings = setValueAtPath "subagents.agentOverrides.delegate.tools" "inherit" $settings -}}
 {{- /* pi-pstack's model per role, by the labels poteto-mode uses. A list is a panel. */ -}}
 {{- $pstackModels := dict
-      "feature, refactoring" "claude-opus-5-5:high"
-      "bug-fix" "claude-opus-5-5:high"
-      "perf-issue" "claude-opus-5-5:high"
-      "hillclimb" "claude-opus-5-5:high"
-      "judgment and prose" "claude-opus-5-5:high"
+      "feature, refactoring" "claude-opus-5-6:high"
+      "bug-fix" "claude-opus-5-6:high"
+      "perf-issue" "claude-opus-5-6:high"
+      "hillclimb" "claude-opus-5-6:high"
+      "judgment and prose" "claude-opus-5-6:high"
       "strongest judgment" "claude-fable-5-2"
-      "arena runners" (list "claude-opus-5-5:medium" "claude-fable-5-2:medium" "google-ai-ultra/gemini-4-neon:medium")
-      "arena cross-judge pool" (list "google-ai-ultra/gemini-4-neon:medium" "openai-codex/gpt-6.2-sol:medium" "claude-opus-5-5:medium")
-      "swarm workers" "claude-opus-5-5:medium"
-      "interrogate reviewers" (list "claude-opus-5-5:medium" "claude-fable-5-2:medium" "google-ai-ultra/gemini-4-neon:medium")
-      "thermos reviewers" "claude-opus-5-5"
-      "no-comments reviewer" "claude-opus-5-5" -}}
+      "arena runners" (list "claude-opus-5-6:medium" "claude-fable-5-2:medium" "google-ai-ultra/gemini-4-neon:medium")
+      "arena cross-judge pool" (list "google-ai-ultra/gemini-4-neon:medium" "openai-codex/gpt-6.2-sol:medium" "claude-opus-5-6:medium")
+      "swarm workers" "claude-opus-5-6:medium"
+      "interrogate reviewers" (list "claude-opus-5-6:medium" "claude-fable-5-2:medium" "google-ai-ultra/gemini-4-neon:medium")
+      "thermos reviewers" "claude-opus-5-6"
+      "no-comments reviewer" "claude-opus-5-6" -}}
 {{- $settings = set $settings "pstack" (dict "models" $pstackModels) -}}
 {{- /* Use bun (from mise) for package installs; there is no system npm. */ -}}
 {{- $settings = set $settings "npmCommand" (list "bun") -}}
