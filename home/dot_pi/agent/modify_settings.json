@@ -28,7 +28,7 @@
 {{- $pinned := list
       "npm:@holybaechu/pi-jobs@0.2.1"
       "npm:@holybaechu/pi-loop@0.1.1"
-      "npm:@holybaechu/pi-palimpsest@0.1.1"
+      "npm:@holybaechu/pi-palimpsest@0.2.0"
       "npm:@holybaechu/pi-pstack@0.4.0"
       "npm:@holybaechu/pi-shellmode@1.0.0"
       "npm:pi-subagents@0.91.0"
