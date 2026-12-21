@@ -89,6 +89,7 @@ pacman = [
   # namespace, so Chromium does not abort requests with ERR_NETWORK_CHANGED.
   "rootlesskit",
   "slirp4netns",
+  "helium-browser-bin",
   "spotify-launcher",
 ]
 aur = [
