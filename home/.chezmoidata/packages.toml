@@ -80,6 +80,13 @@ pacman = [
   # Vulkan for the Arc iGPU. Chromium apps need it for WebGPU, so
   # without it Cider's Sid only finds SwiftShader and has no GPU to run on.
   "vulkan-intel",
+  # Discord Phoenix plays GIFs and videos through the system's GStreamer:
+  # good demuxes MP4, va decodes on the GPU with intel-media-driver.
+  "intel-media-driver",
+  "gst-plugin-va",
+  "gst-plugins-base",
+  "gst-plugins-good",
+  "gst-plugins-bad",
   "ufw",
   "tailscale",
   "dnscrypt-proxy",
