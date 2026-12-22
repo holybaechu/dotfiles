@@ -7,6 +7,7 @@ set -euo pipefail
 extensions=(
   gfbliohnnapiefjpjlpjnehglfpaknnc # Surfingkeys
   aeblfdkhhhdcdjpifhhbdiojplfjncoa # 1Password
+  mnjggcdmjocbbbhaepdhchncahnbgone # SponsorBlock
 )
 # Helium leaves out the browser version when it asks the Web Store for them,
 # and the store then answers that there's nothing to install, so the URL

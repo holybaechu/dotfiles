@@ -5,8 +5,9 @@ set -euo pipefail
 # /usr/share/chromium/extensions folder, but not this policy folder.
 # Chromium 160 has dropped Manifest V2, so uBlock Origin can't run here and
 # its MV3 version, uBlock Origin Lite, takes its place.
-# Surfingkeys comes in through the shared folder, and is blocked: it would
-# take the agent's keys as commands.
+# Surfingkeys and SponsorBlock come in through the shared folder, and are
+# blocked: Surfingkeys would take the agent's keys as commands, and
+# SponsorBlock is only wanted in Helium.
 sudo install -d /etc/ego-lite/policies/managed
 sudo tee /etc/ego-lite/policies/managed/extensions.json >/dev/null <<'JSON'
 {
@@ -14,7 +15,10 @@ sudo tee /etc/ego-lite/policies/managed/extensions.json >/dev/null <<'JSON'
     "aeblfdkhhhdcdjpifhhbdiojplfjncoa;https://clients2.google.com/service/update2/crx",
     "ddkjiahejlhfcafbddmgiahcphecmpfh;https://clients2.google.com/service/update2/crx"
   ],
-  "ExtensionInstallBlocklist": ["gfbliohnnapiefjpjlpjnehglfpaknnc"]
+  "ExtensionInstallBlocklist": [
+    "gfbliohnnapiefjpjlpjnehglfpaknnc",
+    "mnjggcdmjocbbbhaepdhchncahnbgone"
+  ]
 }
 JSON
 
