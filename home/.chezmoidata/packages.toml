@@ -83,6 +83,13 @@ pacman = [
   # Vulkan for the Arc iGPU. Chromium apps need it for WebGPU, so
   # without it Cider's Sid only finds SwiftShader and has no GPU to run on.
   "vulkan-intel",
+  # The same for 32-bit games. Named here because pacman would otherwise
+  # pick any vendor's driver to satisfy Steam.
+  "lib32-vulkan-intel",
+  "steam",
+  # Proton with a native PipeWire audio driver and low-latency DXVK, for
+  # rhythm games. Pick it per game in Steam's compatibility settings.
+  "proton-cachyos-slr",
   # Discord Phoenix plays GIFs and videos through the system's GStreamer:
   # good demuxes MP4, va decodes on the GPU with intel-media-driver.
   "intel-media-driver",

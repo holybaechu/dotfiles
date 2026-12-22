@@ -11,6 +11,8 @@
 // "Unknown" is how niri reports this panel; one space does not match.
 output "Samsung Display Corp. ATNA60HR05-0  Unknown" {
     scale 1.75
+    // Only while a window with the variable-refresh-rate rule is visible.
+    variable-refresh-rate on-demand=true
 }
 
 input {
@@ -55,6 +57,12 @@ layout {
 window-rule {
     geometry-corner-radius {{ .radius }}
     clip-to-geometry true
+}
+
+// Proton games.
+window-rule {
+    match app-id="^steam_app_"
+    variable-refresh-rate true
 }
 
 // ripdrag is a throwaway drag source/target Yazi opens; tiling it would
