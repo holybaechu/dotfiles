@@ -112,4 +112,5 @@ aur = [
   "tsui",
   "docker-rootless-extras",
   "spicetify-cli",
+  "discord-phoenix",
 ]
