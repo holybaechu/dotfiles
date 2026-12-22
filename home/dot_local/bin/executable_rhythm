@@ -1,0 +1,59 @@
+#!/bin/bash
+set -euo pipefail
+
+# Runs a game with low-latency audio, the performance power profile and
+# first call on the CPU, and undoes all of it when the game exits. Steam
+# launch options:
+#   ~/.local/bin/rhythm %command%
+# RHYTHM_QUANTUM is the audio buffer in frames at 48 kHz.
+quantum=${RHYTHM_QUANTUM:-128}
+
+# Containers and terminals, where heavy jobs run. "idle" lets them use only
+# the CPU time nothing else wants; busy ones made the game miss audio
+# deadlines.
+mapfile -t background < <(
+  systemctl --user list-units --plain --no-legend --state=running \
+    docker.service 'app-*ghostty*.scope' | awk '{ print $1 }'
+)
+background_weight() {
+  local unit
+  for unit in "${background[@]}"; do
+    systemctl --user set-property --runtime "$unit" CPUWeight="$1" 2>/dev/null || true
+  done
+}
+
+restore() {
+  pw-metadata -n settings 0 clock.force-quantum 0 >/dev/null || true
+  background_weight ""
+}
+trap restore EXIT
+
+if [[ $(pactl get-default-sink 2>/dev/null) == bluez_output.* ]]; then
+  # The codec and the headset add the delay, so a small buffer can't help.
+  notify-send "Bluetooth audio" "Its delay is too long for rhythm games. Use wired headphones or the speakers." || true
+else
+  # Forced for the whole graph, because games rarely ask for less than 10 ms.
+  pw-metadata -n settings 0 clock.force-quantum "$quantum" >/dev/null || true
+fi
+background_weight idle
+
+# Only proton-cachyos reads this; other Protons ignore it.
+export PROTON_DXVK_LOWLATENCY=${PROTON_DXVK_LOWLATENCY:-1}
+
+# Lets Proton find PipeASIO, for games whose prefix has it registered.
+export WINEDLLPATH=$HOME/.local/lib/wine${WINEDLLPATH:+:$WINEDLLPATH}
+
+# Steam moves the game into a group of its own shortly after starting it.
+# Give that group most of the CPU when others compete for it.
+if [[ -n ${SteamAppId:-} ]]; then
+  for _ in {1..30}; do
+    sleep 1
+    scope=$(systemctl --user list-units --plain --no-legend --state=running \
+      "app-steam-app$SteamAppId-*.scope" | awk '{ print $1; exit }')
+    [[ -n $scope ]] || continue
+    systemctl --user set-property --runtime "$scope" CPUWeight=10000 || true
+    break
+  done &
+fi
+
+powerprofilesctl launch --profile performance --reason "Rhythm game" -- "$@"

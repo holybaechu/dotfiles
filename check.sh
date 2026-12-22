@@ -12,7 +12,7 @@ run() { if ! "$@"; then echo "FAIL: $*" >&2; fail=1; fi; }
 
 scripts=$(find "$out/.chezmoiscripts" -type f)
 echo "shell scripts: $(wc -w <<<"$scripts")"
-for f in $scripts "$out/.local/bin/wine" "$out/.local/bin/spotify"; do
+for f in $scripts "$out/.local/bin/wine" "$out/.local/bin/spotify" "$out/.local/bin/rhythm" "$out/.local/bin/pipewire-alsa-fix"; do
   run bash -n "$f"
   run mise exec aqua:koalaman/shellcheck -- shellcheck -S warning "$f"
 done
@@ -26,7 +26,7 @@ nvim_err=$(XDG_CONFIG_HOME="$out/.config" nvim --headless +qa 2>&1)
 [[ -z $nvim_err ]] || { echo "FAIL: nvim startup: $nvim_err" >&2; fail=1; }
 
 # chezmoi runs before-scripts in name order; these must precede the install.
-for s in add-cachyos-repos.sh configure-cachyos-kernel.sh; do
+for s in add-cachyos-repos.sh configure-cachyos-kernel.sh enable-multilib.sh; do
   [[ -e "$out/.chezmoiscripts/linux/$s" && "$s" < install-packages.sh ]] ||
     { echo "FAIL: $s must exist and sort before install-packages.sh" >&2; fail=1; }
 done
