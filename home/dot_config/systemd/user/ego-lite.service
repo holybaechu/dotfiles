@@ -1,0 +1,12 @@
+[Unit]
+Description=ego lite browser
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+# Starts in the tray without a window, ready for agents.
+ExecStart=/usr/bin/ego-lite --no-startup-window
+Restart=on-failure
+
+[Install]
+WantedBy=graphical-session.target
