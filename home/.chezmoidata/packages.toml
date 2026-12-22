@@ -82,6 +82,7 @@ pacman = [
   "vulkan-intel",
   "ufw",
   "tailscale",
+  "dnscrypt-proxy",
   "docker",
   "docker-buildx",
   "docker-compose",
@@ -95,6 +96,7 @@ pacman = [
 aur = [
   "vicinae-bin",
   "1password",
+  "1password-cli",
   "kakaotalk",
   # Wine only has an XEmbed tray; this moves its icons into the
   # StatusNotifierItem tray the Quickshell bar shows.
