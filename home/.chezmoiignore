@@ -2,4 +2,5 @@ Applications/*.AppImage
 {{ if ne .chezmoi.os "linux" }}
 .chezmoiscripts/linux/**
 .config/chromium
+.config/CitroLabs
 {{ end }}
