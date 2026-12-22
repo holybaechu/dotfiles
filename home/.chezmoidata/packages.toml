@@ -83,7 +83,6 @@ pacman = [
   "ufw",
   "tailscale",
   "dnscrypt-proxy",
-  "dnscrypt-proxy",
   "docker",
   "docker-buildx",
   "docker-compose",
