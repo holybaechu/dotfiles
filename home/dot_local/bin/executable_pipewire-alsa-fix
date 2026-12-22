@@ -1,0 +1,35 @@
+#!/bin/bash
+set -euo pipefail
+
+# Runs before PipeWire starts. If the patched ALSA plugin was built for this
+# PipeWire version, uses it and lowers the headroom of the laptop's outputs,
+# which is only safe with the patch. Otherwise PipeWire keeps its own plugin
+# and the headroom in 51-sof-headroom.conf.
+#
+# The sound firmware fetches 4 ms (192 frames) at once when the output starts.
+# start-delay queues extra silence to cover that, only at the start, so the
+# headroom can be lower. With DJMAX at a quantum of 64, a headroom of 64 had no
+# dropouts in 20 minutes, 48 had one, and 16 had several a minute.
+# Changes only apply once the output is reopened.
+env=$XDG_RUNTIME_DIR/pipewire-alsa-fix.env
+conf=${XDG_CONFIG_HOME:-$HOME/.config}/wireplumber/wireplumber.conf.d/52-sof-headroom-patched.conf
+rm -f "$env" "$conf"
+
+version=$(pipewire --version | awk '/^Linked/ { print $NF }')
+lib=$HOME/.local/lib/pipewire-alsa-fix/$version
+[[ -n $version && -f $lib/alsa/libspa-alsa.so ]] || exit 0
+
+echo "SPA_PLUGIN_DIR=$lib:/usr/lib/spa-0.2" >"$env"
+cat >"$conf" <<'C'
+# Written by ~/.local/bin/pipewire-alsa-fix each time PipeWire starts.
+monitor.alsa.rules = [
+  {
+    matches = [ { node.name = "~alsa_output.*sof_sdw.*Headphones.*" } ]
+    actions = { update-props = { api.alsa.headroom = 64 api.alsa.start-delay = 128 } }
+  }
+  {
+    matches = [ { node.name = "~alsa_output.*sof_sdw.*Speaker.*" } ]
+    actions = { update-props = { api.alsa.headroom = 128 } }
+  }
+]
+C

@@ -69,6 +69,9 @@ pacman = [
   "pipewire-jack",
   "pipewire-pulse",
   "wireplumber",
+  # Gives PipeWire realtime priority. Without it audio drops out whenever
+  # the CPU is busy.
+  "rtkit",
   "bluez",
   "bluez-utils",
   "bluetui",
