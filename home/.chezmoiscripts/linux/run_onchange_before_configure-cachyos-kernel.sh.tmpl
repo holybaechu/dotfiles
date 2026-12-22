@@ -1,6 +1,22 @@
 #!/bin/bash
 set -euo pipefail
 
+# Writing these files for a different boot setup could leave it unbootable.
+die() {
+  echo "configure-cachyos-kernel: $1" >&2
+  echo "This script expects Limine at /boot/EFI/BOOT, UKIs in /boot/EFI/Linux, and /etc/kernel/cmdline. It changed nothing." >&2
+  exit 1
+}
+{{- $cmdline := "" }}
+{{- if stat "/etc/kernel/cmdline" }}
+{{-   $cmdline = include "/etc/kernel/cmdline" | trim }}
+{{- end }}
+{{- if not $cmdline }}
+die "/etc/kernel/cmdline is missing or empty"
+{{- end }}
+sudo grep -qi limine /boot/EFI/BOOT/BOOTX64.EFI || die "/boot/EFI/BOOT/BOOTX64.EFI is not Limine"
+sudo test -s /boot/EFI/Linux/arch-linux.efi || die "/boot/EFI/Linux/arch-linux.efi, the fallback kernel, is missing"
+
 # The name sorts before install-packages: mkinitcpio only writes
 # its own preset (an initramfs, not a UKI) when none exists yet.
 sudo tee /etc/mkinitcpio.d/linux-cachyos.preset >/dev/null <<'PRESET'
@@ -18,10 +34,10 @@ timeout: 5
 /CachyOS (linux-cachyos)
     protocol: efi
     path: boot():/EFI/Linux/cachyos.efi
-    cmdline: {{ include "/etc/kernel/cmdline" | trim }}
+    cmdline: {{ $cmdline }}
 
 /Arch Linux (linux)
     protocol: efi
     path: boot():/EFI/Linux/arch-linux.efi
-    cmdline: {{ include "/etc/kernel/cmdline" | trim }}
+    cmdline: {{ $cmdline }}
 CONF
