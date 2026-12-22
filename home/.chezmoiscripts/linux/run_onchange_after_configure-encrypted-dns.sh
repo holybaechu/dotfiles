@@ -7,10 +7,9 @@ set -euo pipefail
 sudo tee /etc/dnscrypt-proxy/dnscrypt-proxy.toml >/dev/null <<'TOML'
 listen_addresses = ['127.0.0.1:53']
 server_names = [
-  'dnscry.pt-doh-seoul02-ipv4',
-  'dnscry.pt-seoul02-ipv4',
-  'adguard-dns-unfiltered',
   'adguard-dns-unfiltered-doh',
+  'adguard-dns-unfiltered',
+  'dnscry.pt-seoul02-ipv4',
 ]
 timeout = 3000
 # Plain DNS, used only to find the resolver list and DoH hosts.
