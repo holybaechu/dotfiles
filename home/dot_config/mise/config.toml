@@ -4,7 +4,11 @@ claude = "latest"
 gh = "latest"
 herdr = "latest"
 java = "lts"
+# Without it, mise's node shim hides the helper frida's install script calls.
+node = "lts"
 npm = "latest"
+# frida downloads its native binding in an install script, which mise skips by default.
+"npm:rea-agents" = { version = "latest", allow_builds = ["frida"] }
 pi = "latest"
 # The pypi backend installs Python tools with it.
 uv = "latest"

@@ -8,6 +8,18 @@
       "headers": {
         "x-api-key": "!cat \"$HOME/.config/exa/api-key\""
       }
+    },
+    "rea": {
+      "command": "rea",
+      "args": ["mcp"],
+      "description": "Reverse engineer native binaries, JavaScript/Electron, Android, JVM and .NET apps, firmware, WebAssembly, and websites",
+      "env": {
+        "GHIDRA_INSTALL_DIR": "/opt/ghidra",
+        "JAVA_HOME": "${HOME}/.local/share/mise/installs/java/lts",
+        "REA_JADX_MCP_JAR": "${HOME}/.local/share/rea/jadx-headless-mcp.jar",
+        "REA_WABT_BIN_DIRECTORY": "/usr/bin",
+        "REA_BROWSER_EXECUTABLE": "/usr/bin/helium-browser"
+      }
     }
   }
 }

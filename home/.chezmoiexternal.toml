@@ -1,0 +1,11 @@
+# The JADX build rea pins; it refuses the regular jadx package.
+[".local/share/rea/jadx-headless-mcp.jar"]
+type = "file"
+url = "https://github.com/1013503897/jadx-headless-mcp/releases/download/v0.8.0/jadx-headless-mcp-0.8.0-all.jar"
+checksum.sha256 = "4b9a01c23845c123c217840182d2b5f2c26a7ca20dec3d08810b310fc80a2372"
+
+# The AUR package builds from source with Gradle and a second JDK.
+[".local/share/rea/apktool.jar"]
+type = "file"
+url = "https://github.com/iBotPeaches/Apktool/releases/download/v3.0.3/apktool_3.0.3.jar"
+checksum.sha256 = "dbf930b076c6b9be08d57c449cacefc3bdd6b71ebd59b3066fc0e1f5b14f9423"

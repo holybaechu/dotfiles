@@ -1,0 +1,2 @@
+#!/bin/sh
+exec java -jar "$HOME/.local/share/rea/apktool.jar" "$@"

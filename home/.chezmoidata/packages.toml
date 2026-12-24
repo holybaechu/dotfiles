@@ -113,6 +113,15 @@ pacman = [
   "slirp4netns",
   "helium-browser-bin",
   "spotify-launcher",
+  # Analysis engines the rea MCP server drives: native code, debugging,
+  # Android devices, firmware, WebAssembly, and YARA rules.
+  "ghidra",
+  "rizin",
+  "gdb",
+  "android-tools",
+  "binwalk",
+  "wabt",
+  "yara",
 ]
 aur = [
   "vicinae-bin",
@@ -127,4 +136,6 @@ aur = [
   "docker-rootless-extras",
   "spicetify-cli",
   "discord-phoenix",
+  # Java decompiler. rea releases after 7.2.0 can drive it.
+  "vineflower",
 ]
