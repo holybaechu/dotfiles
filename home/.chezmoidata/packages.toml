@@ -4,6 +4,8 @@ pacman = [
   "linux-cachyos",
   "niri",
   "xwayland-satellite",
+  # Screen sharing and screenshots for apps; niri has no portal of its own.
+  "xdg-desktop-portal-gnome",
   "ghostty",
   "xdg-terminal-exec",
   "xdg-utils",
