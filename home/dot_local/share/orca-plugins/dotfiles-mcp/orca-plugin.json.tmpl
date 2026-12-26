@@ -4,18 +4,10 @@
   "id": "dotfiles-mcp",
   "name": "Dotfiles MCP servers",
   "version": "1.0.0",
-  "description": "Exa web search and the rea reverse engineering tools, managed by chezmoi.",
+  "description": "The rea reverse engineering tools, managed by chezmoi.",
   "engines": { "orca": ">=1.4.276" },
   "contributes": {
     "mcpServers": [
-      {
-        "name": "exa",
-        "command": "/bin/sh",
-        "args": [
-          "-c",
-          "EXA_API_KEY=$(cat \"$HOME/.config/exa/api-key\") exec \"$HOME/.local/share/mise/shims/exa-mcp-server\""
-        ]
-      },
       {
         "name": "rea",
         "command": "{{ .chezmoi.homeDir }}/.local/share/mise/shims/rea",

@@ -8,8 +8,6 @@ java = "lts"
 # Without it, mise's node shim hides the helper frida's install script calls.
 node = "lts"
 npm = "latest"
-# Orca's exa MCP server.
-"npm:exa-mcp-server" = "latest"
 # frida downloads its native binding in an install script, which mise skips by default.
 "npm:rea-agents" = { version = "latest", allow_builds = ["frida"] }
 # The pypi backend installs Python tools with it.
