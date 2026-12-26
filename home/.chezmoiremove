@@ -6,3 +6,5 @@
 .pi/agent/settings.json
 .config/herdr/config.toml
 .config/herdr/local-plugins
+# Orca's Exa MCP server's API key.
+.config/exa

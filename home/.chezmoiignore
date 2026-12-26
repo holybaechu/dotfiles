@@ -4,8 +4,3 @@ Applications/*.AppImage
 .config/chromium
 .config/CitroLabs
 {{ end }}
-{{/* A new machine has no op, or no account in it, until 1Password is set up.
-     Skip the key until then; the next apply after sign-in writes it. */}}
-{{ if not (contains "user_uuid" (output "sh" "-c" "/usr/bin/op account list --format json 2>/dev/null || true")) }}
-.config/exa/api-key
-{{ end }}

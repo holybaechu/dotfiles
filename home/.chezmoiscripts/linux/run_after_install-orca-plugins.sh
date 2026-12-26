@@ -8,7 +8,7 @@ installed=$(orca-ide plugin list --json 2>/dev/null) || {
   exit 0
 }
 
-# Exa and rea. Orca offers a plugin's MCP servers to every agent it launches.
+# The rea MCP server. Orca offers it to every agent it launches.
 plugin="$HOME/.local/share/orca-plugins/dotfiles-mcp"
 stamp="${XDG_STATE_HOME:-$HOME/.local/state}/orca-dotfiles-mcp.sha256"
 hash=$(sha256sum <"$plugin/orca-plugin.json")
