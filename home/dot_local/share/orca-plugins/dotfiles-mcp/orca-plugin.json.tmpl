@@ -1,0 +1,33 @@
+{
+  "manifestVersion": 2,
+  "execution": "declarative",
+  "id": "dotfiles-mcp",
+  "name": "Dotfiles MCP servers",
+  "version": "1.0.0",
+  "description": "Exa web search and the rea reverse engineering tools, managed by chezmoi.",
+  "engines": { "orca": ">=1.4.276" },
+  "contributes": {
+    "mcpServers": [
+      {
+        "name": "exa",
+        "command": "/bin/sh",
+        "args": [
+          "-c",
+          "EXA_API_KEY=$(cat \"$HOME/.config/exa/api-key\") exec \"$HOME/.local/share/mise/shims/exa-mcp-server\""
+        ]
+      },
+      {
+        "name": "rea",
+        "command": "{{ .chezmoi.homeDir }}/.local/share/mise/shims/rea",
+        "args": ["mcp"],
+        "env": {
+          "GHIDRA_INSTALL_DIR": "/opt/ghidra",
+          "JAVA_HOME": "{{ .chezmoi.homeDir }}/.local/share/mise/installs/java/lts",
+          "REA_JADX_MCP_JAR": "{{ .chezmoi.homeDir }}/.local/share/rea/jadx-headless-mcp.jar",
+          "REA_WABT_BIN_DIRECTORY": "/usr/bin",
+          "REA_BROWSER_EXECUTABLE": "/usr/bin/helium-browser"
+        }
+      }
+    ]
+  }
+}

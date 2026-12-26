@@ -1,2 +1,8 @@
-.pi/agent/pstack-models.md
 .local/bin/cider-sid-patch
+# pi's and Herdr's config. Their sessions, logins and logs stay.
+.pi/agent/extensions/herdr-agent-state.ts
+.pi/agent/mcp.json
+.pi/agent/pstack-models.md
+.pi/agent/settings.json
+.config/herdr/config.toml
+.config/herdr/local-plugins
