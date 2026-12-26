@@ -1,0 +1,16 @@
+# Apart from .chezmoiexternal.toml, whose hash re-runs install-pstack.sh.
+# Only each skill's own folder is "exact": others install skills beside them.
+{{ range $skill := .skillRepos }}
+{{   range $agent := list "agents" "claude" }}
+{{     range $path := index $skill $agent }}
+[".{{ $agent }}/skills/{{ base $path }}"]
+type = "archive"
+url = "https://github.com/{{ $skill.repo }}/archive/{{ $skill.ref }}.tar.gz"
+checksum.sha256 = "{{ $skill.sha256 }}"
+exact = true
+# The archive's top folder, then the path.
+stripComponents = {{ add 1 (len (splitList "/" $path)) }}
+include = ["*/{{ $path }}/**"]
+{{     end }}
+{{   end }}
+{{ end }}
