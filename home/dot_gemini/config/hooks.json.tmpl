@@ -1,0 +1,25 @@
+{{- $launcher := joinPath .chezmoi.homeDir ".agents/skills/impeccable/scripts/impeccable" -}}
+{{- $command := printf "[ ! -f '%s' ] || '%s' hook" $launcher $launcher -}}
+{
+  "impeccable": {
+    "PostToolUse": [
+      {
+        "matcher": "write_file|edit_file|write_to_file|replace_file_content|multi_replace_file_content",
+        "hooks": [
+          {
+            "type": "command",
+            "command": {{ $command | toJson }},
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": {{ $command | toJson }},
+        "timeout": 30
+      }
+    ]
+  }
+}

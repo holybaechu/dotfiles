@@ -1,0 +1,26 @@
+# Design skills. ./update-skills.sh moves each ref to upstream's newest.
+# "agents" and "claude" are folders in the repo, installed under
+# ~/.agents/skills (Codex, Antigravity) and ~/.claude/skills.
+[skillRepos.hallmark]
+repo = "Nutlope/hallmark"
+ref = "04977e15f3dfd6ee4b74c887dac3eb52665d6c92"
+sha256 = "8e9aad5c7fc22efa579a03b6c04cfe61352f5ad28e7b610fda335991be963601"
+agents = ["skills/hallmark"]
+claude = ["skills/hallmark"]
+
+# Upstream builds a different copy for each agent.
+[skillRepos.impeccable]
+repo = "pbakaus/impeccable"
+ref = "skill-v4.13.21"
+tagPrefix = "skill-v"
+sha256 = "1c9f067a12b6cde98371aa6baf8223a8a9fc524646cdb18916cff8825ed3b090"
+agents = [".agents/skills/impeccable"]
+claude = [".claude/skills/impeccable"]
+
+[skillRepos.emil]
+repo = "emilkowalski/skills"
+ref = "82d613b20ae1ef6e8c1951232d8f8edabf784f95"
+sha256 = "9e6f8e40cf6bbe99b995119d75e63bacdf2c2b93c513d861a37e6562aad236d8"
+# emil-design-eng links to ../choreograph/SKILL.md.
+agents = ["skills/emil-design-eng", "skills/choreograph"]
+claude = ["skills/emil-design-eng", "skills/choreograph"]
