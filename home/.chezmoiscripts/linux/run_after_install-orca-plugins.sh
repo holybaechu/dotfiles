@@ -26,35 +26,21 @@ if ! grep -q '"local.dotfiles-mcp"' <<<"$installed" || [[ $hash != "$(cat "$stam
   echo "$hash" >"$stamp"
 fi
 
-# pstack. It runs with full user access, so the fingerprint approves only the
-# exact files of this version. To update, bump the tag, run the install without
-# --approve, and copy the new fingerprint and contentIdentity here.
-pstack_ref=v0.1.7
-pstack_approval=ap1-ad4b70854c317b2519cfbfae6ab1a297
-pstack_content=9fc42409aab4fb43dbfaedd8e3dcb3da7ef310690945fc6d0ebcf3a9e3cd2041
-if ! grep -q "\"$pstack_content\"" <<<"$installed"; then
-  orca-ide plugin install "posaune0423/pstack-orca@$pstack_ref" --approve "$pstack_approval"
-fi
-
-# The plugin leaves its skills and subagents to a button in its panel. This
-# calls the same installer; the plugin updates them itself afterwards. Only
-# pstack's own skills, without the other collections it bundles.
-pstack_skills=(
-  architect arena automate-me benchmark-checklist blast-radius bro correct
-  create-formal-verification-skill create-verification-skill figure-it-out how
-  in-your-own-words interrogate ketchup ketchup-video
-  maintain-formal-verification-skill maintain-verification-skill no-comments
-  no-prose poteto-help poteto-mode recall reflect reframe setup-pstack sharpen
-  show-me-your-work statechart swarm tdd teach technical-writing
-  typescript-best-practices unslop why
-)
-if [[ ! -e $HOME/.agents/skills/poteto-mode/.pstack-orca.json ]]; then
-  root="${ORCA_USER_DATA_PATH:-$HOME/.config/orca}/plugins/posaune0423.pstack-orca/$pstack_content"
-  # shellcheck disable=SC2016
-  mise exec -- node --input-type=module -e '
-    const [root, ...names] = process.argv.slice(1);
-    const { install, packagedSkills, summarize } = await import(`${root}/orca/skills.ts`);
-    const principles = packagedSkills().filter((name) => name.startsWith("principle-"));
-    console.log(summarize(install({ skills: [...principles, ...names] })));
-  ' "$root" "${pstack_skills[@]}"
+# pstack now comes from install-pstack.sh, so remove the Orca plugin it
+# replaces. Its own uninstaller goes first, while its code is still there. It
+# keeps any skill that was edited.
+if grep -q '"posaune0423.pstack-orca"' <<<"$installed"; then
+  root="${ORCA_USER_DATA_PATH:-$HOME/.config/orca}/plugins/posaune0423.pstack-orca"
+  skills="$root/$(cat "$root/current" 2>/dev/null || true)/orca/skills.ts"
+  if [[ -e $skills ]]; then
+    # shellcheck disable=SC2016
+    mise exec -- node --input-type=module -e '
+      const { summarize, uninstall } = await import(process.argv[1]);
+      console.log(summarize(uninstall()));
+    ' "$skills"
+  fi
+  # It does not track the links to its skills in ~/.claude/skills, so they are
+  # broken now.
+  find "$HOME/.claude/skills" -lname "$HOME/.agents/skills/*" -xtype l -delete || true
+  orca-ide plugin uninstall posaune0423.pstack-orca
 fi
