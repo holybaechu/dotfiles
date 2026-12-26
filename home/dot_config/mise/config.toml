@@ -3,8 +3,6 @@ antigravity-cli = "latest"
 bun = "latest"
 claude = "latest"
 codex = "latest"
-# The pstack skills for Orca run their helper scripts with it.
-deno = "latest"
 gh = "latest"
 java = "lts"
 # Without it, mise's node shim hides the helper frida's install script calls.
