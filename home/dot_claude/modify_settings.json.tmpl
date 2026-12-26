@@ -1,0 +1,18 @@
+#!/bin/bash
+set -euo pipefail
+
+# Impeccable's design check, as `npx impeccable install` wires it. Claude Code
+# writes to this file too, so this replaces only Impeccable's own hooks.
+launcher={{ joinPath .chezmoi.homeDir ".claude/skills/impeccable/scripts/impeccable" | quote }}
+
+settings=$(cat)
+jq --arg command "[ ! -f '$launcher' ] || '$launcher' hook" '
+  def add($event; $entry; $timeout; $status):
+    .hooks[$event] = [
+      (.hooks[$event] // [])[]
+      | select(any(.hooks[]?; .command // "" | contains("skills/impeccable/scripts/impeccable")) | not)
+    ] + [$entry + {hooks: [{type: "command", command: $command, timeout: $timeout, statusMessage: $status}]}];
+  add("SessionStart"; {}; 5; "Preparing build session")
+  | add("PostToolUse"; {matcher: "Edit|Write"}; 5; "Checking UI changes")
+  | add("Stop"; {}; 30; "Design deep pass")
+' <<<"${settings:-"{}"}"
