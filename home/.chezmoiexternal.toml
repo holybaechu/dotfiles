@@ -9,3 +9,12 @@ checksum.sha256 = "4b9a01c23845c123c217840182d2b5f2c26a7ca20dec3d08810b310fc80a2
 type = "file"
 url = "https://github.com/iBotPeaches/Apktool/releases/download/v3.0.3/apktool_3.0.3.jar"
 checksum.sha256 = "dbf930b076c6b9be08d57c449cacefc3bdd6b71ebd59b3066fc0e1f5b14f9423"
+
+# pstack for Claude Code, Codex and Antigravity; install-pstack.sh installs it
+# in each. "exact" removes the skills a new version drops.
+[".local/share/pstack-claude"]
+type = "archive"
+url = "https://github.com/michael-denyer/pstack-claude/archive/refs/tags/v1.0.2.tar.gz"
+checksum.sha256 = "319fb39269c08bfbebcee75d4a2cc4554a3dbeaf6e315d7481c94bdad357ab1f"
+stripComponents = 1
+exact = true

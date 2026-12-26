@@ -1,0 +1,23 @@
+#!/bin/bash
+set -euo pipefail
+
+# Installs pstack, whose session hooks turn poteto-mode on by themselves.
+# Re-runs whenever its version in .chezmoiexternal.toml changes:
+# externals hash: {{ include ".chezmoiexternal.toml" | sha256sum }}
+pstack="$HOME/.local/share/pstack-claude"
+
+mise exec -- claude plugin marketplace add "$pstack"
+mise exec -- claude plugin install pstack@pstack-claude
+
+mise exec -- codex plugin marketplace add "$pstack"
+mise exec -- codex plugin add pstack@pstack-claude
+
+# Upstream leaves agents/ out for Antigravity, which has its own subagents.
+staged=$(mktemp -d)
+trap 'rm -rf "$staged"' EXIT
+cp -R "$pstack/plugins/pstack" "$staged"
+rm -r "$staged/pstack/agents"
+mise exec -- agy plugin install "$staged/pstack"
+
+# Codex skips a plugin's hook until the user trusts it.
+echo "Codex: approve the pstack hook once in /hooks, or poteto-mode stays off there."
