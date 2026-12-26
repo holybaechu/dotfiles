@@ -138,4 +138,7 @@ aur = [
   "discord-phoenix",
   # Java decompiler. rea releases after 7.2.0 can drive it.
   "vineflower",
+  # Stably's Orca, for running coding agents in parallel. The repos' orca is
+  # the GNOME screen reader.
+  "onorca-bin",
 ]
