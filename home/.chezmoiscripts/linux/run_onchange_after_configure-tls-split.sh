@@ -2,9 +2,11 @@
 set -euo pipefail
 
 # Some networks block HTTPS sites by reading the site name in the first
-# packet of a connection. nfqws splits that packet inside the name, for
-# every site. Only the first few packets of a connection pass through it,
-# so it adds no round trip and leaves transfer speed alone.
+# packet of a connection. nfqws splits that packet after its first byte and
+# inside the name, and sends the pieces in reverse order, for every site.
+# Some filters reassemble the pieces unless the first byte is split off too.
+# Only the first few packets of a connection pass through it, so it adds no
+# round trip and leaves transfer speed alone.
 version=v72.13
 sha256=25c74e6c5f48963fa244c2955e76694a07c39447245a0457e2efdc74b3317e68
 
@@ -37,7 +39,7 @@ After=network-pre.target
 
 [Service]
 ExecStartPre=/usr/bin/nft -f /etc/tls-split.nft
-ExecStart=/usr/local/bin/nfqws --qnum=200 --uid=65534:65534 --dpi-desync=multisplit --dpi-desync-split-pos=midsld
+ExecStart=/usr/local/bin/nfqws --qnum=200 --uid=65534:65534 --dpi-desync=multidisorder --dpi-desync-split-pos=1,midsld
 ExecStopPost=/usr/bin/nft delete table inet tls_split
 Restart=on-failure
 CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_RAW CAP_SETUID CAP_SETGID CAP_SETPCAP
