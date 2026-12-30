@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Not Noctalia: opens Vicinae for Freefall, which can't be told to use it.
+# Freefall tries this exact command before the launchers it knows by name.
+set -euo pipefail
+
+if [[ "$*" != "msg panel-open launcher" ]]; then
+  echo "noctalia: this stand-in only opens the launcher" >&2
+  exit 1
+fi
+# Opening it twice is an error.
+vicinae state open || exec vicinae open

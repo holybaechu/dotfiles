@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Starts or stops a Freefall session, launching the control bar if needed.
+# Freefall has no global hotkeys on Linux, so a niri bind calls this.
+set -euo pipefail
+
+niri msg -j windows | jq -e 'any(.app_id == "freefall-bar")' >/dev/null ||
+  exec freefall --mode linux --bar --auto-connect
+
+# The tray menu is the only outside control for sessions. Its item reads
+# Connect or a stop label depending on state; both click the same toggle.
+while read -r name; do
+  item=$(busctl --user --json=short -- call "$name" /MenuBar com.canonical.dbusmenu \
+    GetLayout iias 0 -1 0 |
+    jq -r 'first(.. | arrays | select(length == 3 and (.[0] | type) == "number")
+      | select(.[1].label.data? // "" | test("^(Connect|Disconnect|Stop|Cancel)")) | .[0]) // empty')
+  [[ -n $item ]] || continue
+  busctl --user call "$name" /MenuBar com.canonical.dbusmenu Event isvu "$item" clicked s "" 0
+  exit
+done < <(busctl --user --json=short list |
+  jq -r '.[] | select(.process == "freefall" and (.name | startswith("org.kde.StatusNotifierItem"))) | .name')
+notify-send Freefall "Could not find the session control in the tray menu."
+exit 1

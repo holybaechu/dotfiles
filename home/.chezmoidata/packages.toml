@@ -29,6 +29,9 @@ pacman = [
   "quickshell",
   "playerctl",
   "wl-clipboard",
+  # Freefall captures the screen with grim and types with wtype on niri.
+  "grim",
+  "wtype",
   "fuse2",
   "mise",
   "greetd",
@@ -141,4 +144,7 @@ aur = [
   # Stably's Orca, for running coding agents in parallel. The repos' orca is
   # the GNOME screen reader.
   "onorca-bin",
+  # Linux client for OpenAI Skydive. The AUR's plain freefall is an unrelated
+  # disk protection daemon.
+  "freefall-bin",
 ]
