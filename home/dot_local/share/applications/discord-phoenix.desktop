@@ -1,0 +1,14 @@
+# Replaces the package's launcher to set INTEL_DEBUG=noccs. On Xe2 and newer
+# Intel GPUs, Discord's screen share otherwise encodes compressed GPU memory as
+# if it were plain pixels, and viewers see green noise.
+[Desktop Entry]
+Type=Application
+Name=Discord Phoenix
+GenericName=Internet Messenger
+Comment=All-in-one voice and text chat for gamers that's free, secure, and works on both your desktop and phone.
+Exec=env INTEL_DEBUG=noccs discord-phoenix %u
+Icon=com.discord.libdiscord
+StartupWMClass=com.discord.libdiscord
+Categories=Network;InstantMessaging;
+StartupNotify=true
+Terminal=false
