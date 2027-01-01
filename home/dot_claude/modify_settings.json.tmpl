@@ -2,7 +2,8 @@
 set -euo pipefail
 
 # Impeccable's design check, as `npx impeccable install` wires it. Claude Code
-# writes to this file too, so this replaces only Impeccable's own hooks.
+# writes to this file too, so this replaces only Impeccable's own hooks and
+# turns off Claude's attribution on commits and pull requests.
 launcher={{ joinPath .chezmoi.homeDir ".claude/skills/impeccable/scripts/impeccable" | quote }}
 
 settings=$(cat)
@@ -15,4 +16,5 @@ jq --arg command "[ ! -f '$launcher' ] || '$launcher' hook" '
   add("SessionStart"; {}; 5; "Preparing build session")
   | add("PostToolUse"; {matcher: "Edit|Write"}; 5; "Checking UI changes")
   | add("Stop"; {}; 30; "Design deep pass")
+  | .attribution = ((.attribution // {}) + {commit: "", pr: ""})
 ' <<<"${settings:-"{}"}"
