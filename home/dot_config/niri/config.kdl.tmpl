@@ -86,6 +86,16 @@ window-rule {
     shadow { off; }
 }
 
+// Freefall's control bar is a pill on a transparent window. It only
+// places itself and drops its borders on Hyprland, so do both here.
+window-rule {
+    match app-id="^freefall-bar$"
+    open-floating true
+    default-floating-position x=0 y=8 relative-to="top"
+    focus-ring { off; }
+    shadow { off; }
+}
+
 environment {
     TERMINAL "ghostty"
     EDITOR "nvim"
@@ -123,6 +133,8 @@ binds {
     Mod+Space  hotkey-overlay-title="Launcher" { spawn "vicinae" "toggle"; }
     Mod+N       hotkey-overlay-title="Notifications"        { spawn "swaync-client" "--toggle-panel"; }
     Mod+Shift+N hotkey-overlay-title="Toggle Do Not Disturb" { spawn "swaync-client" "--toggle-dnd"; }
+    // D for dive. It also stops the session, so apps can't inhibit it.
+    Mod+D      repeat=false allow-inhibiting=false hotkey-overlay-title="Start/Stop Freefall Session" { spawn "freefall-toggle"; }
     // Vicinae views by deeplink; toggle=true closes the view when it is
     // already open, so the same key dismisses it.
     Mod+P      hotkey-overlay-title="Clipboard History" { spawn "vicinae" "vicinae://launch/clipboard/history?toggle=true"; }

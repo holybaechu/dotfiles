@@ -19,8 +19,44 @@ claude = [".claude/skills/impeccable"]
 
 [skillRepos.emil]
 repo = "emilkowalski/skills"
-ref = "82d613b20ae1ef6e8c1951232d8f8edabf784f95"
-sha256 = "9e6f8e40cf6bbe99b995119d75e63bacdf2c2b93c513d861a37e6562aad236d8"
-# emil-design-eng links to ../choreograph/SKILL.md.
-agents = ["skills/emil-design-eng", "skills/choreograph"]
-claude = ["skills/emil-design-eng", "skills/choreograph"]
+ref = "3ee2f065beba5b627beba0217d79d17b9c2a8423"
+sha256 = "0b9b6edcc8ff1203295332cf95a162afa78434c5c5c95788fa62a9dcb6ce46d3"
+# Every skill in the repo. New upstream skills must be added here by hand.
+agents = [
+  "skills/animate-expo",
+  "skills/animation-vocabulary",
+  "skills/apple-design",
+  "skills/ask-emil",
+  "skills/ask-sonner",
+  "skills/break-ui",
+  "skills/choreograph",
+  "skills/emil-design-eng",
+  "skills/fix-layout-shift",
+  "skills/gestures",
+  "skills/improve-animations",
+  "skills/learn-taste",
+  "skills/mobile-native",
+  "skills/pick-ui-library",
+  "skills/prototype",
+  "skills/ui-research",
+  "skills/write-swift",
+]
+claude = [
+  "skills/animate-expo",
+  "skills/animation-vocabulary",
+  "skills/apple-design",
+  "skills/ask-emil",
+  "skills/ask-sonner",
+  "skills/break-ui",
+  "skills/choreograph",
+  "skills/emil-design-eng",
+  "skills/fix-layout-shift",
+  "skills/gestures",
+  "skills/improve-animations",
+  "skills/learn-taste",
+  "skills/mobile-native",
+  "skills/pick-ui-library",
+  "skills/prototype",
+  "skills/ui-research",
+  "skills/write-swift",
+]
