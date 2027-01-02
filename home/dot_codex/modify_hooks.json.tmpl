@@ -1,0 +1,6 @@
+{{- /* Orca adds its own hooks to this file, so this sets only Impeccable's. */ -}}
+{{- $filter := `
+put("PostToolUse"; {matcher: "Edit|Write|apply_patch"}; 5; "Checking UI changes")
+| put("Stop"; {}; 30; "Design deep pass")
+` -}}
+{{ template "merge-json.sh" dict "filter" $filter "launcher" (joinPath .chezmoi.homeDir ".agents/skills/impeccable/scripts/impeccable") }}
