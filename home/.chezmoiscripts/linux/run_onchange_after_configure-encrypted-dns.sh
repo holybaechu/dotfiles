@@ -11,6 +11,9 @@ set -euo pipefail
 # dnsdist checks all of them in the background. dnsproxy and dnscrypt-proxy
 # cannot do this alone: one retries a dead server on every lookup, the other
 # picks servers by speed.
+#
+# The timeouts allow for in-flight Wi-Fi: a round trip over satellite takes
+# about a second, and a first connection needs several of them.
 
 # The homelab's address changes, so it is looked up through AdGuard's
 # unfiltered DoH servers, which are given by address.
@@ -24,7 +27,7 @@ upstream:
 bootstrap:
   - https://94.140.14.140/dns-query
   - https://94.140.14.141/dns-query
-timeout: 2s
+timeout: 10s
 YAML
 
 # A separate process, because dnsproxy's own `http3` option picks whichever
@@ -38,7 +41,7 @@ After=network.target
 DynamicUser=yes
 ProtectHome=yes
 CapabilityBoundingSet=
-ExecStart=/usr/bin/dnsproxy --listen=127.0.0.1 --port=5303 --timeout=2s \
+ExecStart=/usr/bin/dnsproxy --listen=127.0.0.1 --port=5303 --timeout=10s \
   --upstream=https://dns.hchu.me/dns-query \
   --bootstrap=https://94.140.14.140/dns-query \
   --bootstrap=https://94.140.14.141/dns-query
@@ -80,11 +83,12 @@ TOML
 sudo tee /etc/dnsdist.conf >/dev/null <<'LUA'
 setLocal("127.0.0.1:53")
 setSecurityPollSuffix("")
+setUDPTimeout(5)
 
 local function resolver(name, address, order)
   newServer({
     name = name, address = address, order = order,
-    checkName = "example.com.", checkInterval = 2, checkTimeout = 1000,
+    checkName = "example.com.", checkInterval = 2, checkTimeout = 3000,
     maxCheckFailures = 2, rise = 3,
   })
 end
