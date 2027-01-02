@@ -185,6 +185,14 @@ PanelWindow {
                         detail: Theme.dark ? "Dark" : "Light"
                         onClicked: Quickshell.execDetached(["gsettings", "set", "org.gnome.desktop.interface", "color-scheme", Theme.dark ? "prefer-light" : "prefer-dark"])
                     }
+
+                    Stat {
+                        anchors.verticalCenter: parent.verticalCenter
+                        // laptop_off, laptop
+                        icon: Lid.suspends ? "\u{f06e7}" : "\u{f0322}"
+                        detail: Lid.suspends ? "Lid: suspend" : "Lid: screen off only"
+                        onClicked: Lid.toggle()
+                    }
                 }
             }
         }

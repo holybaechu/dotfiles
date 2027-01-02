@@ -121,6 +121,13 @@ hotkey-overlay {
 
 screenshot-path "~/Pictures/Screenshots/%Y-%m-%d_%H-%M-%S.png"
 
+// logind ignores the lid; this script turns the screen off or suspends,
+// as chosen in the bar.
+switch-events {
+    lid-close { spawn "sh" "-c" "exec ~/.local/bin/lid-close"; }
+    lid-open { spawn "niri" "msg" "action" "power-on-monitors"; }
+}
+
 binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
 
