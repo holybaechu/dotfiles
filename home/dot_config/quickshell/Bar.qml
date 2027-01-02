@@ -220,6 +220,24 @@ PanelWindow {
         }
 
         Stat {
+            // weather_night, weather_sunny
+            icon: Theme.dark ? "\u{f0594}" : "\u{f0599}"
+            onClicked: Quickshell.execDetached(["gsettings", "set", "org.gnome.desktop.interface", "color-scheme", Theme.dark ? "prefer-light" : "prefer-dark"])
+        }
+
+        Stat {
+            readonly property var profiles: [PowerProfile.PowerSaver, PowerProfile.Balanced].concat(PowerProfiles.hasPerformanceProfile ? [PowerProfile.Performance] : [])
+
+            // leaf, scale_balance, speedometer
+            icon: ({
+                    [PowerProfile.PowerSaver]: "\u{f032a}",
+                    [PowerProfile.Balanced]: "\u{f05d1}",
+                    [PowerProfile.Performance]: "\u{f04c5}"
+                })[PowerProfiles.profile]
+            onClicked: PowerProfiles.profile = profiles[(profiles.indexOf(PowerProfiles.profile) + 1) % profiles.length]
+        }
+
+        Stat {
             readonly property UPowerDevice battery: UPower.displayDevice
             readonly property int percent: Math.round(battery.percentage * 100)
             readonly property bool charging: battery.state === UPowerDeviceState.Charging
