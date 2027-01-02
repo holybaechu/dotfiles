@@ -1,20 +1,10 @@
-#!/bin/bash
-set -euo pipefail
-
-# Impeccable's design check, as `npx impeccable install` wires it. Claude Code
-# writes to this file too, so this replaces only Impeccable's own hooks and
-# turns off Claude's attribution on commits and pull requests.
-launcher={{ joinPath .chezmoi.homeDir ".claude/skills/impeccable/scripts/impeccable" | quote }}
-
-settings=$(cat)
-jq --arg command "[ ! -f '$launcher' ] || '$launcher' hook" '
-  def add($event; $entry; $timeout; $status):
-    .hooks[$event] = [
-      (.hooks[$event] // [])[]
-      | select(any(.hooks[]?; .command // "" | contains("skills/impeccable/scripts/impeccable")) | not)
-    ] + [$entry + {hooks: [{type: "command", command: $command, timeout: $timeout, statusMessage: $status}]}];
-  add("SessionStart"; {}; 5; "Preparing build session")
-  | add("PostToolUse"; {matcher: "Edit|Write"}; 5; "Checking UI changes")
-  | add("Stop"; {}; 30; "Design deep pass")
-  | .attribution = ((.attribution // {}) + {commit: "", pr: ""})
-' <<<"${settings:-"{}"}"
+{{- /* Impeccable's design check, as `npx impeccable install` wires it. Claude
+Code and Orca write to this file too, so this sets only Impeccable's own hooks
+and turns off Claude's attribution on commits and pull requests. */ -}}
+{{- $filter := `
+put("SessionStart"; {}; 5; "Preparing build session")
+| put("PostToolUse"; {matcher: "Edit|Write"}; 5; "Checking UI changes")
+| put("Stop"; {}; 30; "Design deep pass")
+| .attribution = ((.attribution // {}) + {commit: "", pr: ""})
+` -}}
+{{ template "merge-json.sh" dict "filter" $filter "launcher" (joinPath .chezmoi.homeDir ".claude/skills/impeccable/scripts/impeccable") }}

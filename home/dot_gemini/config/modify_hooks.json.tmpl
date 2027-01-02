@@ -1,0 +1,11 @@
+{{- /* Orca adds its own hooks to this file, so this sets only Impeccable's. */ -}}
+{{- $filter := `
+.impeccable = {
+  PostToolUse: [{
+    matcher: "write_file|edit_file|write_to_file|replace_file_content|multi_replace_file_content",
+    hooks: [{type: "command", command: $command, timeout: 5}]
+  }],
+  Stop: [{type: "command", command: $command, timeout: 30}]
+}
+` -}}
+{{ template "merge-json.sh" dict "filter" $filter "launcher" (joinPath .chezmoi.homeDir ".agents/skills/impeccable/scripts/impeccable") }}
