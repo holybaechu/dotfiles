@@ -17,4 +17,6 @@ PanelWindow {
         right: true
     }
     color: Theme.color.bgDim
+    // Click-through: a click on the bar's own surfaces doesn't close its popover.
+    mask: Region {}
 }

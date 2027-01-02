@@ -6,7 +6,6 @@ import Quickshell.Networking
 import Quickshell.Services.Pipewire
 import Quickshell.Services.SystemTray
 import Quickshell.Services.UPower
-import Quickshell.Widgets
 
 PanelWindow {
     id: bar
@@ -17,6 +16,12 @@ PanelWindow {
     readonly property var activeWorkspace: workspaces.find(w => w.isActive) ?? null
     readonly property var activeWindow: activeWorkspace ? Niri.windows[activeWorkspace.activeWindowId] ?? null : null
 
+    // Tray ids that stay in the bar; the rest go in the popover. xembedsniproxy
+    // uses the X window number as the id, and KakaoTalk is the only app behind it.
+    readonly property var pinnedIds: [/^\d+$/, /^1Password/, /discord/i]
+    readonly property var pinnedTray: [].concat(...pinnedIds.map(id => SystemTray.items.values.filter(i => id.test(i.id))))
+    readonly property var otherTray: SystemTray.items.values.filter(i => !pinnedIds.some(id => id.test(i.id)))
+
     screen: modelData
     anchors {
         top: true
@@ -26,6 +31,11 @@ PanelWindow {
     implicitHeight: Theme.barHeight
     exclusiveZone: Theme.barHeight
     color: Theme.color.bg
+
+    MouseArea {
+        anchors.fill: parent
+        onPressed: more.visible = false
+    }
 
     RowLayout {
         anchors.left: parent.left
@@ -100,11 +110,6 @@ PanelWindow {
 
         Label {
             visible: bar.activeWindow !== null
-            text: bar.activeWindow?.appId.split(".").pop() ?? ""
-            color: Theme.color.fgDim
-        }
-        Label {
-            visible: bar.activeWindow !== null
             Layout.fillWidth: true
             Layout.maximumWidth: Math.ceil(implicitWidth)
             text: bar.activeWindow?.title ?? ""
@@ -131,98 +136,65 @@ PanelWindow {
         anchors.rightMargin: 8
         spacing: Theme.gap
 
-        Row {
-            spacing: 6
+        Stat {
+            id: moreButton
 
-            Repeater {
-                model: SystemTray.items
+            // chevron_up, chevron_down
+            icon: more.visible ? "\u{f0143}" : "\u{f0140}"
+            onClicked: more.visible = !more.visible
 
-                MouseArea {
-                    id: trayItem
+            PopupWindow {
+                id: more
 
-                    required property SystemTrayItem modelData
+                anchor.item: moreButton
+                anchor.rect.x: (moreButton.width - width) / 2
+                anchor.rect.y: moreButton.height + 8
+                // Closes on a click outside.
+                grabFocus: true
+                implicitWidth: moreRow.implicitWidth + 20
+                implicitHeight: moreRow.implicitHeight + 16
+                color: "transparent"
 
-                    implicitWidth: 16
-                    implicitHeight: 16
-                    acceptedButtons: Qt.LeftButton | Qt.RightButton
-                    onClicked: mouse => {
-                        if (mouse.button === Qt.LeftButton && !modelData.onlyMenu) {
-                            modelData.activate();
-                            return;
-                        }
-                        if (modelData.hasMenu) {
-                            const p = mapToItem(null, 0, height);
-                            modelData.display(bar, p.x, p.y);
+                Rectangle {
+                    anchors.fill: parent
+                    radius: 3
+                    color: Theme.color.bg
+                    border.color: Theme.color.border
+                }
+
+                Row {
+                    id: moreRow
+
+                    anchors.centerIn: parent
+                    spacing: Theme.gap
+
+                    Repeater {
+                        model: bar.otherTray
+
+                        TrayIcon {
+                            anchors.verticalCenter: parent.verticalCenter
+                            window: more
+                            onActivated: more.visible = false
                         }
                     }
 
-                    IconImage {
-                        anchors.centerIn: parent
-                        implicitSize: 16
-                        source: trayItem.modelData.icon
+                    Stat {
+                        anchors.verticalCenter: parent.verticalCenter
+                        // weather_night, weather_sunny
+                        icon: Theme.dark ? "\u{f0594}" : "\u{f0599}"
+                        detail: Theme.dark ? "Dark" : "Light"
+                        onClicked: Quickshell.execDetached(["gsettings", "set", "org.gnome.desktop.interface", "color-scheme", Theme.dark ? "prefer-light" : "prefer-dark"])
                     }
                 }
             }
         }
 
-        Stat {
-            readonly property var wifi: Networking.devices.values.find(d => d.type === DeviceType.Wifi && d.connected)
-            readonly property var wired: Networking.devices.values.find(d => d.type === DeviceType.Wired && d.connected)
-            readonly property var network: wifi?.networks.values.find(n => n.connected) ?? null
+        Repeater {
+            model: bar.pinnedTray
 
-            // wifi_strength_outline, _1 … _4
-            readonly property var wifiIcons: ["\u{f092f}", "\u{f091f}", "\u{f0922}", "\u{f0925}", "\u{f0928}"]
-
-            icon: network ? wifiIcons[Math.round(network.signalStrength * 4)] : wired ? "\u{f0200}" : "\u{f092e}"
-            value: network?.name ?? ""
-            valueColor: network || wired ? Theme.color.fg : Theme.color.red
-            onClicked: Quickshell.execDetached(["ghostty", "-e", "nmtui"])
-        }
-
-        Stat {
-            // lan_disconnect, lan_connect, vpn
-            icon: !Tailscale.connected ? "\u{f0319}" : Tailscale.exitNode ? "\u{f0582}" : "\u{f0318}"
-            value: Tailscale.exitNode?.HostName ?? ""
-            valueColor: Tailscale.connected ? Theme.color.fg : Theme.color.red
-            onClicked: Quickshell.execDetached(["ghostty", "-e", "tsui"])
-        }
-
-        Stat {
-            readonly property var adapter: Bluetooth.defaultAdapter
-            readonly property var device: Bluetooth.devices.values.find(d => d.connected) ?? null
-
-            visible: adapter !== null
-            // bluetooth_off, bluetooth_connect, bluetooth
-            icon: !adapter?.enabled ? "\u{f00b2}" : device ? "\u{f00b1}" : "\u{f00af}"
-            value: device?.name ?? ""
-            onClicked: Quickshell.execDetached(["ghostty", "-e", "bluetui"])
-        }
-
-        Stat {
-            readonly property PwNode sink: Pipewire.defaultAudioSink
-            readonly property bool muted: sink?.audio?.muted ?? false
-
-            readonly property real volume: sink?.audio?.volume ?? 0
-
-            // volume_off, _low, _medium, _high
-            icon: !sink?.audio || muted ? "\u{f0581}" : volume < 0.34 ? "\u{f057f}" : volume < 0.67 ? "\u{f0580}" : "\u{f057e}"
-            value: !sink?.audio || muted ? "" : `${Math.round(volume * 100)}%`
-            valueColor: muted ? Theme.color.red : Theme.color.fg
-            onClicked: sink.audio.muted = !muted
-            onWheel: wheel => {
-                const step = wheel.angleDelta.y > 0 ? 0.05 : -0.05;
-                sink.audio.volume = Math.max(0, Math.min(1, sink.audio.volume + step));
+            TrayIcon {
+                window: bar
             }
-
-            PwObjectTracker {
-                objects: [Pipewire.defaultAudioSink]
-            }
-        }
-
-        Stat {
-            // weather_night, weather_sunny
-            icon: Theme.dark ? "\u{f0594}" : "\u{f0599}"
-            onClicked: Quickshell.execDetached(["gsettings", "set", "org.gnome.desktop.interface", "color-scheme", Theme.dark ? "prefer-light" : "prefer-dark"])
         }
 
         Stat {
@@ -234,7 +206,66 @@ PanelWindow {
                     [PowerProfile.Balanced]: "\u{f05d1}",
                     [PowerProfile.Performance]: "\u{f04c5}"
                 })[PowerProfiles.profile]
+            detail: ({
+                    [PowerProfile.PowerSaver]: "Power saver",
+                    [PowerProfile.Balanced]: "Balanced",
+                    [PowerProfile.Performance]: "Performance"
+                })[PowerProfiles.profile]
             onClicked: PowerProfiles.profile = profiles[(profiles.indexOf(PowerProfiles.profile) + 1) % profiles.length]
+        }
+
+        Stat {
+            readonly property var adapter: Bluetooth.defaultAdapter
+            readonly property var device: Bluetooth.devices.values.find(d => d.connected) ?? null
+
+            visible: adapter !== null
+            // bluetooth_off, bluetooth_connect, bluetooth
+            icon: !adapter?.enabled ? "\u{f00b2}" : device ? "\u{f00b1}" : "\u{f00af}"
+            detail: device?.name ?? "Bluetooth"
+            onClicked: Quickshell.execDetached(["ghostty", "-e", "bluetui"])
+        }
+
+        Stat {
+            // lan_disconnect, lan_connect, vpn
+            icon: !Tailscale.connected ? "\u{f0319}" : Tailscale.exitNode ? "\u{f0582}" : "\u{f0318}"
+            detail: Tailscale.exitNode ? `Exit node: ${Tailscale.exitNode.HostName}` : Tailscale.connected ? "Tailscale" : "Tailscale is off"
+            valueColor: Tailscale.connected ? Theme.color.fg : Theme.color.red
+            onClicked: Quickshell.execDetached(["ghostty", "-e", "tsui"])
+        }
+
+        Stat {
+            readonly property var wifi: Networking.devices.values.find(d => d.type === DeviceType.Wifi && d.connected)
+            readonly property var wired: Networking.devices.values.find(d => d.type === DeviceType.Wired && d.connected)
+            readonly property var network: wifi?.networks.values.find(n => n.connected) ?? null
+
+            // wifi_strength_outline, _1 … _4
+            readonly property var wifiIcons: ["\u{f092f}", "\u{f091f}", "\u{f0922}", "\u{f0925}", "\u{f0928}"]
+
+            icon: network ? wifiIcons[Math.round(network.signalStrength * 4)] : wired ? "\u{f0200}" : "\u{f092e}"
+            detail: network?.name ?? (wired ? "Wired" : "Offline")
+            valueColor: network || wired ? Theme.color.fg : Theme.color.red
+            onClicked: Quickshell.execDetached(["ghostty", "-e", "nmtui"])
+        }
+
+        Stat {
+            readonly property PwNode sink: Pipewire.defaultAudioSink
+            readonly property bool muted: sink?.audio?.muted ?? false
+
+            readonly property real volume: sink?.audio?.volume ?? 0
+
+            // volume_off, _low, _medium, _high
+            icon: !sink?.audio || muted ? "\u{f0581}" : volume < 0.34 ? "\u{f057f}" : volume < 0.67 ? "\u{f0580}" : "\u{f057e}"
+            detail: !sink?.audio ? "No output" : muted ? "Muted" : `${Math.round(volume * 100)}%`
+            valueColor: muted ? Theme.color.red : Theme.color.fg
+            onClicked: sink.audio.muted = !muted
+            onWheel: wheel => {
+                const step = wheel.angleDelta.y > 0 ? 0.05 : -0.05;
+                sink.audio.volume = Math.max(0, Math.min(1, sink.audio.volume + step));
+            }
+
+            PwObjectTracker {
+                objects: [Pipewire.defaultAudioSink]
+            }
         }
 
         Stat {
@@ -256,7 +287,8 @@ PanelWindow {
             readonly property var chargingIcons: ["\u{f089f}", "\u{f089c}", "\u{f0086}", "\u{f0087}", "\u{f0088}", "\u{f089d}", "\u{f0089}", "\u{f089e}", "\u{f008a}", "\u{f008b}", "\u{f0085}"]
 
             icon: (charging ? chargingIcons : levelIcons)[Math.round(percent / 10)]
-            value: `${percent}%${discharging && battery.timeToEmpty > 0 ? " " + duration(battery.timeToEmpty) : ""}`
+            value: `${percent}%`
+            detail: discharging && battery.timeToEmpty > 0 ? `${duration(battery.timeToEmpty)} left` : charging && battery.timeToFull > 0 ? `${duration(battery.timeToFull)} to full` : ""
             valueColor: discharging && percent < 15 ? Theme.color.red : discharging && percent < 30 ? Theme.color.yellow : Theme.color.fg
         }
     }
