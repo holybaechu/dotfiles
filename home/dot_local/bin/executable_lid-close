@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Runs when the lid closes, from niri's switch-events. The bar's lid toggle
+# (Lid.qml) writes the state file; without it the laptop stays awake.
+set -euo pipefail
+
+# With an external monitor, niri turns off just the laptop panel by itself.
+(($(niri msg outputs | grep -c '^Output') == 1)) || exit 0
+
+state=${XDG_STATE_HOME:-$HOME/.local/state}/lid-close
+if [[ -e $state && $(<"$state") == suspend ]]; then
+  systemctl suspend
+else
+  niri msg action power-off-monitors
+fi
